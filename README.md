@@ -128,9 +128,11 @@ Published GitHub Releases include `main.pdf`, `preprint_source.tar.gz`, and `SHA
 
 ```bash
 sha256sum -c SHA256SUMS.txt
-gh attestation verify main.pdf --repo Koooki3/oblivious-ocrs
-gh attestation verify preprint_source.tar.gz --repo Koooki3/oblivious-ocrs
+gh attestation verify main.pdf --repo Koooki3/oblivious-ocrs --predicate-type https://github.com/Koooki3/oblivious-ocrs/release-checksums/v1
+gh attestation verify preprint_source.tar.gz --repo Koooki3/oblivious-ocrs --predicate-type https://github.com/Koooki3/oblivious-ocrs/release-checksums/v1
 ```
+
+The release workflow attests to the verified checksums of the published assets; it does not constitute a personal PGP signature or bit-for-bit TeX build provenance.
 
 ---
 
