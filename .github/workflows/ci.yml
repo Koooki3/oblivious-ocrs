@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  stdlib-zero-dependency:
+    name: Pure-Stdlib Certificates & Bundle Static Checks
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.12"
+
+      - name: Verify all 5 exact rational certificates & Appendix H round-trip policies (zero third-party deps)
+        run: |
+          python src/oblivious_ocrs/verify_certificates.py
+          python scripts/export_appendix_h.py --verify-tex
+
+      - name: Negative control - reject Python -O and PYTHONOPTIMIZE=1
+        run: |
+          if python -O src/oblivious_ocrs/verify_certificates.py; then
+            echo "ERROR: verify_certificates.py succeeded under -O"
+            exit 1
+          fi
+          if PYTHONOPTIMIZE=1 python src/oblivious_ocrs/verify_certificates.py; then
+            echo "ERROR: verify_certificates.py succeeded under PYTHONOPTIMIZE=1"
+            exit 1
+          fi
+          if python -O scripts/export_appendix_h.py --verify-tex; then
+            echo "ERROR: export_appendix_h.py succeeded under -O"
+            exit 1
+          fi
+
+      - name: Dry-run static checks on SODA 2028 double-blind and Zenodo/SSRN preprint exporters
+        run: |
+          python scripts/build_soda_submission.py --dry-run
+          python scripts/build_preprint_bundle.py --dry-run
+
+  full-python-and-lean-audit:
+    name: Lean 4.35 Cold Build (31 Axioms) & Full Zero-Mock Pytest Suite
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.12"
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install "pytest>=8,<10" "numpy>=2,<3" "scipy>=1.14,<2"
+
+      - name: Install elan and pinned Lean 4.35.0-rc2 toolchain
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/elan"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan"
+          ELAN_INIT=$(find "$RUNNER_TEMP/elan" -name elan-init -type f | head -n 1)
+          chmod +x "$ELAN_INIT"
+          "$ELAN_INIT" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          TOOLCHAIN=$(tr -d '\r\n' < lean/lean-toolchain)
+          "$HOME/.elan/bin/elan" toolchain install "$TOOLCHAIN"
+
+      - name: Run Lean 4.35 zero-dependency cold build and 31-declaration axiom audit
+        run: python scripts/audit_lean_axioms.py
+
+      - name: Build isolated SODA 2028 double-blind and Zenodo/SSRN signed preprint bundles
+        run: |
+          python scripts/build_soda_submission.py --check --out-dir "$RUNNER_TEMP/soda28_preview"
+          python scripts/build_preprint_bundle.py --check --out-dir "$RUNNER_TEMP/preprint_preview"
+
+      - name: Run full zero-mock pytest regression suite
+        env:
+          PYTHONPATH: src
+        run: python -m pytest -v

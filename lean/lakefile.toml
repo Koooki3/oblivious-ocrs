@@ -1,0 +1,6 @@
+name = "ObliviousOCRS"
+version = "1.0.0"
+defaultTargets = ["ObliviousOCRS"]
+
+[[lean_lib]]
+name = "ObliviousOCRS"

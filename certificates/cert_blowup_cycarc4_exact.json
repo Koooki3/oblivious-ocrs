@@ -1,0 +1,7140 @@
+{
+  "cone_e_d4_orbits": {
+    "orbit_adj_0123": {
+      "certified_min_ratio": [
+        35,
+        97
+      ],
+      "p_u": [
+        [
+          32,
+          291
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          49,
+          291
+        ],
+        [
+          49,
+          291
+        ],
+        [
+          49,
+          291
+        ],
+        [
+          56,
+          291
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          56,
+          291
+        ]
+      ],
+      "tail_cond_accept": [
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 8
+        }
+      ],
+      "tail_order_cone": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "vertices": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    "orbit_mid_1023": {
+      "certified_min_ratio": [
+        35,
+        97
+      ],
+      "p_u": [
+        [
+          32,
+          291
+        ],
+        [
+          41,
+          291
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          291
+        ],
+        [
+          49,
+          291
+        ],
+        [
+          40,
+          291
+        ],
+        [
+          65,
+          291
+        ],
+        [
+          32,
+          291
+        ],
+        [
+          8,
+          97
+        ]
+      ],
+      "tail_cond_accept": [
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            3
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            3
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            1
+          ],
+          "u_idx": 1
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            0
+          ],
+          "u_idx": 3
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            0
+          ],
+          "u_idx": 4
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            1
+          ],
+          "u_idx": 5
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            3
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            1
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            3
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            0
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            1
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            0
+          ],
+          "u_idx": 7
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 8
+        }
+      ],
+      "tail_order_cone": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "vertices": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    "orbit_opp_0213": {
+      "certified_min_ratio": [
+        175,
+        478
+      ],
+      "p_u": [
+        [
+          64,
+          239
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          175,
+          478
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          175,
+          478
+        ]
+      ],
+      "tail_cond_accept": [
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 2,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            1,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            0
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 0,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            1
+          ],
+          "u_idx": 0
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            3,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            3,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            0,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 1,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            3,
+            2,
+            0
+          ],
+          "u_idx": 6
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            1,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            0,
+            2,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            0,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            1,
+            2,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            0,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1
+          ],
+          "u_idx": 8
+        },
+        {
+          "elem": 3,
+          "prob": [
+            1,
+            1
+          ],
+          "tail_prefix": [
+            2,
+            1,
+            0
+          ],
+          "u_idx": 8
+        }
+      ],
+      "tail_order_cone": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "vertices": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  "description": "Connected infinite Model-A separation family: 4 prefix blocks B_0..B_3 of size s each (x_e = 1/2) and 4 tail items t_0..t_3 (y_j = 1/4); maximal feasible sets B_j U B_{(j+1) mod 4} U {t_j} (j=0..3). Certifies 8/23 <= c_OCRS^{obl, A} <= 8/23 + 9/(46*sqrt(s)) and 35/97 <= c_PI,gen^{obl, A} <= min_sigma c_OCRS^{fixed, A} <= 35/97 + 43/(194*sqrt(s)) for ALL s >= 1 (strictly separating for all s >= 227, with exact asymptotic ratio 805/776 = 1.037371... > 44/43).",
+  "family": "BlowUp_s(CycArc(4, 2)_noP)",
+  "finite_s_threshold": 227,
+  "fixed_finite_s_coeff": [
+    43,
+    194
+  ],
+  "fixed_order_0123_dual": {
+    "prefix_block_weights": [
+      [
+        12,
+        97
+      ],
+      [
+        12,
+        97
+      ],
+      [
+        12,
+        97
+      ],
+      [
+        7,
+        97
+      ]
+    ],
+    "tail_exante_weights": [
+      [
+        11,
+        97
+      ],
+      [
+        11,
+        97
+      ],
+      [
+        16,
+        97
+      ],
+      [
+        16,
+        97
+      ]
+    ],
+    "value": [
+      35,
+      97
+    ]
+  },
+  "m": 4,
+  "ocrs_finite_s_coeff": [
+    9,
+    46
+  ],
+  "ocrs_limit_dual": {
+    "cyclic_shifts": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        0
+      ],
+      [
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1,
+        2
+      ]
+    ],
+    "prefix_block_dual_each": [
+      9,
+      92
+    ],
+    "tail_order_dual_weights_on_0123": [
+      [
+        8,
+        23
+      ],
+      [
+        8,
+        23
+      ],
+      [
+        8,
+        23
+      ],
+      [
+        32,
+        23
+      ]
+    ]
+  },
+  "ocrs_limit_primal": {
+    "alaei_rank1_cond_probs_by_seen_count": [
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "p_empty": [
+      7,
+      23
+    ],
+    "p_pair_each": [
+      4,
+      23
+    ]
+  },
+  "ocrs_limit_value": [
+    8,
+    23
+  ],
+  "pi_lower_bound": [
+    35,
+    97
+  ],
+  "r": 2,
+  "schema_version": "r1_blowup_cycarc4_v2",
+  "separation_ratio_limit": [
+    805,
+    776
+  ],
+  "states": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "x_prefix_block": [
+    1,
+    2
+  ],
+  "y_tail": [
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      4
+    ]
+  ]
+}

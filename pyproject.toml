@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oblivious-ocrs"
+version = "1.0.0"
+description = "Order-Oblivious Online Contention Resolution vs. Ex-Ante Prophet Inequalities: Exact Rational Certificates, Lean 4.35 Formalization, and Preprint Tooling"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Zihao Wang", email = "koooki3ovo@gmail.com" },
+]
+keywords = [
+  "online-contention-resolution-schemes",
+  "ocrs",
+  "prophet-inequalities",
+  "oblivious-adversary",
+  "combinatorial-optimization",
+  "lean4",
+]
+
+[project.optional-dependencies]
+engine = ["numpy>=2.0", "scipy>=1.14"]
+dev = ["pytest>=8.0", "numpy>=2.0", "scipy>=1.14", "pymupdf>=1.24"]
+
+[project.urls]
+Homepage = "https://github.com/Koooki3/oblivious-ocrs"
+Repository = "https://github.com/Koooki3/oblivious-ocrs"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

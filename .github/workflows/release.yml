@@ -1,0 +1,31 @@
+name: Sign release checksums
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify published preprint PDF and source archive against release checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$TAG" -p main.pdf -p preprint_source.tar.gz -p SHA256SUMS.txt
+          sha256sum main.pdf preprint_source.tar.gz > actual.txt
+          diff -u SHA256SUMS.txt actual.txt
+      - name: Sign verified release asset digests using GitHub OIDC
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: actual.txt
+          predicate-type: https://github.com/Koooki3/oblivious-ocrs/release-checksums/v1
+          predicate: '{"tag":"${{ github.event.release.tag_name }}","commit":"${{ github.sha }}"}'

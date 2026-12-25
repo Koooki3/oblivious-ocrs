@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Order-Oblivious Online Contention Resolution vs. Ex-Ante Prophet Inequalities: Exact Separations, Connected Amplification, and Structural Boundaries"
+message: "If you use this codebase, exact rational certificates, Lean 4.35 formalization, or manuscript in your research, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-25"
+authors:
+  - family-names: Wang
+    given-names: Zihao
+    email: koooki3ovo@gmail.com
+    affiliation: Independent Researcher
+repository-code: "https://github.com/Koooki3/oblivious-ocrs"
+url: "https://github.com/Koooki3/oblivious-ocrs"
+license: MIT
+keywords:
+  - online contention resolution schemes
+  - OCRS
+  - ex-ante prophet inequalities
+  - oblivious adversary
+  - combinatorial optimization
+  - matroids
+  - bipartite matching
+  - knapsack
+  - exact rational certificates
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Order-Oblivious Online Contention Resolution vs. Ex-Ante Prophet Inequalities: Exact Separations, Connected Amplification, and Structural Boundaries"
+  authors:
+    - family-names: Wang
+      given-names: Zihao
+      email: koooki3ovo@gmail.com
+      affiliation: Independent Researcher
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  url: "https://github.com/Koooki3/oblivious-ocrs"
+  notes: "Preprint and artifact release v1.0.0 targeting GitHub Release + Zenodo DOI + SSRN (CC BY 4.0 manuscript; MIT code/Lean/certificates). Resolves ORdős Problem 64 with five pure-stdlib exact rational certificates and a zero-dependency Lean 4.35 formalization (6 modules, 31 axiom-audited declarations)."

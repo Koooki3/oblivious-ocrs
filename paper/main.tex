@@ -1,0 +1,1996 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in,left=1.02in,right=1.02in,top=1.04in,bottom=1.05in,includefoot,footskip=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[protrusion=false,expansion=true]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage{hyperref}
+
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{4pt plus 1.5pt minus 1.5pt}%
+  \setlength\belowdisplayskip{4pt plus 1.5pt minus 1.5pt}%
+  \setlength\abovedisplayshortskip{2.5pt plus 1pt minus 1pt}%
+  \setlength\belowdisplayshortskip{2.5pt plus 1pt minus 1pt}%
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.9ex \@plus -0.5ex \@minus -0.2ex}{0.9ex \@plus 0.2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.5ex \@plus -0.4ex \@minus -0.2ex}{0.6ex \@plus 0.2ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.0ex \@plus 0.3ex \@minus 0.2ex}{-0.7em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\Pr}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ExAnte}{\mathrm{ExAnte}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\VertSet}{\mathrm{Vert}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\opp}{\operatorname{opp}}
+\newcommand{\rankplus}{\operatorname{rank}_+}
+\newcommand{\cOCRS}{c_{\mathrm{OCRS}}}
+\newcommand{\cPI}{c_{\mathrm{PI}}}
+\newcommand{\cPIBern}{c_{\mathrm{PI,Bern}}}
+\newcommand{\cPIgen}{c_{\mathrm{PI,gen}}}
+
+\title{Order-Oblivious Online Contention Resolution vs.\ Ex-Ante Prophet Inequalities:\\
+Exact Separations, Connected Amplification, and Structural Boundaries}
+\author{Anonymous Submission}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Lee and Singla (ESA~2018) proved via linear-programming duality that under a \emph{known fixed} or \emph{uniformly random} arrival order, optimal $c$-selectable Online Contention Resolution Schemes (OCRSs) match optimal $c$-competitive ex-ante prophet inequalities for every downward-closed family $\F$ and every fractional point $x \in P_\F$. Whether this equivalence persists under an \emph{oblivious adversarial arrival order}---where an adversary chooses a worst-case permutation $\sigma \in S_n$ before realizations without revealing $\sigma$---was posed as an open problem by Will~Ma (ORd\H{o}s Problem~64).
+
+We resolve pointwise equivalence under full reveal (\emph{Model~A}), close exact global equivalence and separation for partition matroids under active-only reveal (\emph{Model~B}), and map the resulting four-axis boundaries across canonical packing classes. Extending the general-to-Bernoulli reduction and applying sequence-form duality, we show that oblivious OCRSs allow arbitrary nonnegative adversary couplings $\Lambda(\sigma, i)$, whereas oblivious ex-ante prophet inequalities confine the adversary to the rank-1 product manifold $\mu(\sigma) w_i$. Under Model~A, exact equivalence holds for all $n \le 3$ families and all partition matroids, yet strict pointwise separation occurs at $x \in P_\F$ across every canonical packing class: minimal $n = 4$ knapsack ($\frac{39}{55} < \frac{21}{29}$), $5$-edge rank-2 graphic/laminar matroid $\mathrm{TP}_5$ ($\frac{8}{13} < \frac{5}{8}$), and bipartite matching $K_{2,3}-e$ ($\frac{1}{2} < \frac{22}{43}$). Breaking the direct-sum ratio barrier ($\frac{44}{43}$), a connected cyclic-arc blow-up $\mathrm{BlowUp}_s(\mathrm{CycArc}(4,2))$ strictly separates for every $s \ge 227$ with exact limit ratio $\frac{805}{776} \approx 1.0374$, whereas scaling to $\mathrm{BlowUp}_s(\mathrm{CycArc}(2k,k))$ gives closed-form limit $c^*(k) = \frac{2k^2}{8k^2-5k+1} \to \frac{1}{4}$ and collapses back to ratio~$1$ under an explicit non-cyclic order. Under Model~B, even rank-1 and partition matroids separate \emph{globally}, achieving exact tight ratio $e/2 \approx 1.3591$ as maximum block size $m_{\max} \to \infty$ (with sharp thresholds $m_{\max} = 1, 2, \ge 3$). Finally, we prove $\cOCRS^{\mathrm{obl}, M} \ge \frac{1}{\min \rankplus(\Lambda^*)} \cPIBern^{\mathrm{obl}, M} \ge \frac{1}{n}\cPIBern^{\mathrm{obl}, M}$, show that size-stratified class-worst global ratios stay $\Theta(1)$ on general downward-closed families, and provide self-contained exact rational certificates together with machine-checked core lemmas.
+\end{abstract}
+
+\clearpage
+
+\section{Introduction}
+\label{sec:intro}
+
+Online Contention Resolution Schemes (OCRSs), introduced by Feldman, Svensson, and Zenklusen~\cite{FeldmanSZ2021} as an online analogue of offline CRSs~\cite{ChekuriVZ2014}, are a foundational tool in online stochastic optimization, prophet inequalities, and Bayesian mechanism design. Given a finite ground set $N = \{0, \dots, n-1\}$, a downward-closed family $\F \subseteq 2^N$, and $x \in P_\F := \operatorname{conv}\{\one_I : I \in \F\}$, each element $i \in N$ is independently \emph{active} with probability $x_i$. Elements arrive online and the algorithm irrevocably accepts or rejects each active element while keeping $S \in \F$; it is $c$-selectable if $\Prb[i \in S] \ge c x_i$ for all $i \in N$.
+
+Lee and Singla~\cite{LeeS2018} inverted the standard OCRS-to-prophet implication via LP duality. For every downward-closed $\F$ and $x \in P_\F$, a $c$-selectable OCRS exists if and only if a $c$-competitive \emph{ex-ante prophet inequality} exists whenever the arrival permutation $\sigma = (\sigma_1, \dots, \sigma_n) \in S_n$ is \emph{known} or \emph{uniformly random}. This duality yields optimal $\frac{1}{2}$-selectable matroid OCRSs from Kleinberg and Weinberg~\cite{KleinbergW2019} and $(1 - 1/e)$-selectable random-order CRSs.
+However, their proof relies on knowing $\sigma$ or its distribution. An \emph{oblivious adversary} instead fixes a worst-case $\sigma \in S_n$ ahead of realizations without revealing it, as studied in online matching~\cite{EzraFGT2022,MacRuryMG2025}, stationary OCRSs~\cite{AminianNN2026}, and matchoid prophet inequalities~\cite{MacRuryNV2027}. Will~Ma~\cite{Ma2025Notes} posed the resulting open problem (ORd\H{o}s Problem~64):
+\begin{quote}
+\emph{Under an oblivious adversarial arrival order, do optimal ex-ante prophet inequalities and optimal OCRSs remain equivalent across downward-closed feasibility families and polytope relaxations?}
+\end{quote}
+
+Beyond this foundational question, two concrete algorithmic bottlenecks motivate the problem. First, MacRury, Nuti, and Vondr\'ak~\cite{MacRuryNV2027} obtain an order-oblivious $\frac{1}{k+1}$-competitive ex-ante prophet inequality for $k$-matchoids over $\cP_\cap$ via static pricing, yet their $\frac{1}{k+1}$-selectable OCRS relies on known-order Lee--Singla duality; order-oblivious OCRSs remain stuck at $\frac{1}{e(k+1)}$. Second, matroid prophet inequalities achieve $\frac{1}{2}$-competitiveness even against strong adversaries~\cite{KleinbergW2019,KalantarzadehP2026,AbdiBHM2026}. However, Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} prove that the matroid $S_8$ is not weakly Rayleigh, leaving a gap to the $\frac{1}{4}$-selectable greedy OCRS of Feldman, Svensson, and Zenklusen~\cite{FeldmanSZ2021}.
+
+\paragraph{Four-axis definition fidelity.}
+Small changes in observability or quantifiers invert equivalence, so we separate four axes explicitly:
+(1)~\emph{Reveal model}: \emph{Model~A} (full reveal~\cite{FeldmanSZ2021,LeeS2018,AminianNN2026}, observing $(e, A_e)$ for every arrival) vs.\ \emph{Model~B} (active-only reveal, observing only active or positive-value arrivals in $\sigma|_A$).
+(2)~\emph{Policy class}: unrestricted adaptive randomized online policies vs.\ stationary OCRSs~\cite{AminianNN2026} or non-adaptive thresholds~\cite{Jiang2026}.
+(3)~\emph{Distribution class}: single-point Bernoulli weights $\{0, w_i\}$ vs.\ general independent nonnegative distributions $D = \prod_i D_i$.
+(4)~\emph{Quantifier scope}: \emph{pointwise} at fixed $(\F, x)$ vs.\ \emph{single-family global} ($\inf_{x \in P_\F}$) vs.\ \emph{class-worst global} ($\inf_{\F \in \mathcal{C}, x \in P_\F}$), distinguishing $P_\F$ from relaxations $P_{\mathrm{LP}}$, $P_{\mathrm{FM}}$, and $\cP_\cap$.
+
+\subsection{Summary of Main Results}
+
+We resolve Model-A pointwise equivalence, close Model-B global separation for partition matroids, and map the four-axis landscape (overview in Section~\ref{sec:overview}, formal statements in Sections~\ref{sec:model}--\ref{sec:rankplus}, full proofs in Appendices~\ref{app:foundations}--\ref{app:policies}):
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Bernoulli Reduction and Rank-1 Dual Manifold (Theorems~\ref{thm:bern-eq} and~\ref{thm:rank1-dual}).}
+  General independent distributions reduce to Bernoulli weights unconditionally in Model~A, and pointwise on $\cD_+(x)$ or unconditionally globally in Model~B. Sequence-form LP duality equates oblivious OCRS to arbitrary nonnegative couplings $\Lambda(\sigma, i)$, whereas ex-ante PI confines the adversary to rank-1 matrices $\mu(\sigma) w_i$.
+
+  \item \textbf{Model-A Equivalence Thresholds (Theorems~\ref{thm:n3-eq} and~\ref{thm:part-eq}).}
+  Under Model~A, exact equivalence $\cOCRS^{\mathrm{obl}, A} = \cPIgen^{\mathrm{obl}, A} = \min_\sigma \cOCRS^{\mathrm{fixed}, A}$ holds for all $n \le 3$ downward-closed families and all partition matroids of arbitrary size $n$.
+
+  \item \textbf{Three-Pillar Model-A Separation (Theorems~\ref{thm:ks4}--\ref{thm:directsum}).}
+  Strict pointwise separation occurs at explicit rational points $x \in P_\F$ across all three canonical packing classes: minimal $n = 4$ knapsack $\F_{\mathrm{KS4}}$ ($\frac{39}{55} < \frac{21}{29}$), rank-2 graphic/laminar/strongly Rayleigh matroid $\mathrm{TP}_5$ ($\frac{8}{13} < \frac{5}{8}$), and bipartite matching $K_{2,3}-e$ ($\frac{1}{2} < \frac{22}{43}$). Two half-simplex strategies indexed by one weight comparison match $\min_\sigma \cOCRS^{\mathrm{fixed}, A}$ for all $w \ge 0$, and $r$-fold direct sums lift each gap to arbitrary $n$.
+
+  \item \textbf{Connected Amplification and Non-Cyclic Collapse (Theorems~\ref{thm:blowup-c4} and~\ref{thm:cycarc-asymp}).}
+  Breaking the $\frac{44}{43}$ direct-sum ceiling, the connected blow-up $\mathrm{BlowUp}_s(\mathrm{CycArc}(4,2))$ separates for every $s \ge 227$ across all $(4s+4)!$ orders with limit ratio $\frac{805}{776} \approx 1.0374$ (a $60.7\%$ relative increase in excess ratio $\cPI/\cOCRS - 1$). Scaling to $\mathrm{BlowUp}_s(\mathrm{CycArc}(2k,k))$ gives closed-form limit $c^*(k) = \frac{2k^2}{8k^2-5k+1} \to \frac{1}{4}$, yet a non-cyclic order collapses the ratio back to~$1$.
+
+  \item \textbf{Model-B Tight Global Separation (Theorems~\ref{thm:modelb-rank1} and~\ref{thm:modelb-tight}).}
+  Under Model~B, a single threshold gives $\inf_{P_\M} \cPIgen^{\mathrm{obl}, B} = \frac{1}{2}$, while symmetrization yields $\cOCRS^{\mathrm{obl}, B}(U_{1,n}, \frac{1}{n}\one) = (1 - \frac{1}{n})^{n-1} \to \frac{1}{e}$. Memoryless thinning $p_i = \frac{1 - e^{-x_i}}{x_i}$ proves selectability $> \frac{1}{e}$ across all $P_\M$, closing exact global ratio $e/2 \approx 1.3591$ as $m_{\max} \to \infty$ (sharp thresholds $m_{\max} = 1, 2, \ge 3$).
+
+  \item \textbf{Nonnegative-Rank Bound and Class Map (Theorem~\ref{thm:rankplus} and Corollary~\ref{cor:landscape}).}
+  For every downward-closed $\F$, $x \in P_\F \cap (0,1]^n$, and $M \in \{A, B\}$, $\cOCRS^{\mathrm{obl}, M} \ge \frac{1}{\min \rankplus(\Lambda^*)} \cPIBern^{\mathrm{obl}, M} \ge \frac{1}{n} \cPIBern^{\mathrm{obl}, M}$. On size-stratified general families $\mathcal{C}_n$, the class-worst global ratio lies in $[1, 4 + o(1)]$ (Table~\ref{tab:landscape}).
+\end{enumerate}
+
+\begin{table}[t!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.48cm}>{\raggedright\arraybackslash}p{1.62cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{3.02cm}>{\raggedright\arraybackslash}p{2.54cm}>{\raggedright\arraybackslash}p{2.58cm}@{}}
+\toprule
+\textbf{Family $\mathcal{C}$} & \textbf{Model / Polytope} & \textbf{Class Pointwise}\newline $\sup_{\F, x} \frac{\cPI}{\cOCRS}$ & \textbf{Single-Family Global}\newline $\sup_{\F \in \mathcal{C}} \frac{\inf_{P(\F)} \cPI}{\inf_{P(\F)} \cOCRS}$ & \textbf{Class-Worst Global}\newline $\frac{\inf_{\F, x} \cPI}{\inf_{\F, x} \cOCRS}$ & \textbf{Exact Source / Theorem} \\
+\midrule
+Rank-1 / Partition & A, $P_\M$ & $= 1$ & $= 1$ ($\forall \M$) & $= 1$ & Thm.~\ref{thm:part-eq} \\
+Rank-1 / Partition & \textbf{B}, $P_\M$ & $>1$ ($m_{\max}\ge 2$); $=1$ ($m_{\max}=1$) & $=1$ ($m_{\max}\le 2$); $>1$ ($m_{\max}\ge 3$) & \textbf{Tight $= e/2 \approx 1.3591$} ($m_{\max}\to\infty$) & Thms.~\ref{thm:modelb-rank1} \&~\ref{thm:modelb-tight} \\
+Weakly Rayleigh Matroids (2-circuit) & A, $P_\M$ & $\in [\frac{65}{64}, 2]$ & $= 1$ (at $\frac{1}{2}$) & $= 1$ (at $\frac{1}{2}$) & Thm.~\ref{thm:tp5}, \cite{AminianNN2026,KleinbergW2019} \\
+General Matroids & A, $P_\M$ & $\in [\frac{65}{64}, 4]$ & $\in [1,2]$ (2-circuit); $\in [1,4]$ (girth $\ge 3$) & $\in [1, 2]$ & Thm.~\ref{thm:tp5}, \cite{FeldmanSZ2021,KleinbergW2019} \\
+Knapsack ($P_{\mathrm{LP}}$) & A, $P_{\mathrm{LP}}$ & $\in [\frac{385}{377}, 3+e^{-2}]$ & $\in [1, 3+e^{-2}]$ (open) & $= 1$ (at $\frac{1}{3+e^{-2}}$) & \cite{JiangMZ2022} (\S4 oblivious) \\
+Knapsack ($P_\F$) & A, $P_\F$ & $\ge \frac{385}{377}$ ($n=4$ min.) & Open & Open & Thm.~\ref{thm:ks4} \\
+Bipartite Matching & A, $P_{\mathrm{FM}}$ & $\in [\frac{44}{43}, 2.619]$ & $\le 1.310$ ($\Delta_{\max}\ge 2$); $=1$ ($\Delta_{\max}\le 1$) & $\in [1, 1.123]$ & Thm.~\ref{thm:k23m}, \cite{AminianNN2026,CorreaCFPW2024} \\
+General Matching & A, $P_{\mathrm{FM}}$ & $\in [\frac{44}{43}, 2.903]$ & $\le 1.452$ ($\Delta_{\max}\ge 2$); $=1$ ($\Delta_{\max}\le 1$) & $\in [1, 1.162]$ & Thm.~\ref{thm:k23m}, \cite{MacRuryMG2025} \\
+$k$-Matroid Int.\ / $k$-Matchoid & A, $\cP_\cap$ & $\le e(k+1)$ & $\le e(k+1)$ & $\le \frac{e(k+1)}{k-1}$ / $\le \frac{e(k+1)}{k-1+1/k}$ & FKG ext.\ of \cite{FeldmanSZ2021}, \cite{ChanL2012,MacRuryNV2027} \\
+General Downward-Closed ($\mathcal{C}_n$) & A, $P_\F$ & $\ge \frac{805}{776}$; $\le \min\{2\sqrt{n}+1,\,$ $\min\rankplus(\Lambda^*)\}$ ($O(1)$ vs.\ $\omega(1)$ open) & Open (finite $P_\F$) & $\in [1,\, 4 + o(1)]$ ($\Theta(1)$ on $\mathcal{C}_n$) & Thms.~\ref{thm:blowup-c4}, \ref{thm:cycarc-asymp}, \ref{thm:rankplus}, \cite{AminianNN2026} \\
+\bottomrule
+\end{tabular}
+\vspace{-4pt}
+\caption{Oblivious-order landscape across three quantifiers ($\cPI := \cPIgen^{\mathrm{obl}, M}$, $\cOCRS := \cOCRS^{\mathrm{obl}, M}$; numerical upper bounds rounded conservatively upward; $\Delta_{\max}$ denotes maximum vertex degree). For bipartite matching, Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} give a $\frac{3-\sqrt{5}}{2}$-selectable S-OCRS (yielding $\frac{3+\sqrt{5}}{2} < 2.619$, $\frac{3+\sqrt{5}}{4} < 1.310$, and $\frac{3(3+\sqrt{5})}{14} < 1.123$). For $k$-matchoids, class-worst bounds require $k=2$ or $k-1$ prime power~\cite{ChanL2012,MacRuryNV2027}; the $\frac{1}{k+1}$ guarantee of MacRury, Nuti, and Vondr\'ak~\cite{MacRuryNV2027} is a lower bound under independent activation. Stratifying by size $n$ ($\mathcal{C}_n$) prevents $0/0$ limits (Appendix~\ref{app:landscape}).}
+\label{tab:landscape}
+\end{table}
+
+\paragraph{Related work.}
+Chekuri, Vondr\'ak, and Zenklusen~\cite{ChekuriVZ2014} introduced offline CRSs, Alaei~\cite{Alaei2014} developed single-item residual-mass schemes, and Feldman, Svensson, and Zenklusen~\cite{FeldmanSZ2021} introduced online CRSs (giving $(b, 1-b)$-selectable greedy matroid and $(b, (1-b)^k)$-selectable $k$-matroid intersection OCRSs). Lee and Singla~\cite{LeeS2018} proved fixed- and random-order OCRS/ex-ante PI duality, while Adamczyk and W\l{}odarczyk~\cite{AdamczykW2018} advanced random-order CRSs. For matchings, Ezra, Feldman, Gravin, and Tang~\cite{EzraFGT2022} and MacRury, Ma, and Grammel~\cite{MacRuryMG2025} gave Model-A oblivious OCRSs of $0.3445$ (general, upper bound $0.4$) and $0.349$ (bipartite, upper bound $3/7$ from Correa, Cristi, Fielbaum, Pollner, and Weinberg~\cite{CorreaCFPW2024}). Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} improved bipartite matchings to $\frac{3-\sqrt{5}}{2}$ via stationary OCRSs, alongside $\frac{1}{2}$ for weakly Rayleigh matroids and $\frac{1}{2\sqrt{n}+1}$ for general families.
+
+For knapsacks over $P_{\mathrm{LP}}$, Jiang, Ma, and Zhang~\cite{JiangMZ2022} gave a tight $\frac{1}{3+e^{-2}}$ order-oblivious Model-A scheme. For matroids, Kalantarzadeh and Pashkovich~\cite{KalantarzadehP2026} gave almost non-adaptive $\frac{1}{2}$-competitive prophets, and Abdi, Banihashem, Hajiaghayi, and Mittal~\cite{AbdiBHM2026} extended $\frac{1}{2}$ to almighty adversaries. Jiang~\cite{Jiang2026} characterized non-adaptive laminar-matroid prophets, Ma, MacRury, and Zhang~\cite{MaMZ2026} analyzed random-element OCRSs, and MacRury, Nuti, and Vondr\'ak~\cite{MacRuryNV2027} proved a $\frac{1}{k+1}$ Model-B oblivious ex-ante PI for $k$-matchoids. Prior work on \emph{unknown probabilities} $x$ studies an orthogonal setting, including the $1/e$ bound of Fu, Lu, Tang, Turkieltaub, Wu, Wu, and Zhang~\cite{FuLTTWWZ2021} and sample-based schemes of Dughmi, Livanos, and Nuti~\cite{DughmiLN2026}; Section~\ref{sec:rankplus} connects instead to nonnegative rank in extended-formulation theory~\cite{Yannakakis1991,FioriniMPTW2012}.
+
+\paragraph{Exact verification and self-contained presentation.}
+Coarse weight sampling can fabricate spurious gaps: uniform weights $w = (1, 1, 1)$ yield a $+\frac{97}{285} \approx +0.3404$ false gap on the $3$-edge path $P_3$ at $x = (\frac{4}{5}, \frac{1}{5}, \frac{1}{2})$, even though Theorem~\ref{thm:n3-eq} proves equality. All finite constants are therefore verified in exact rational arithmetic in Python, while $31$ core lemmas are machine-checked in Lean~4.35 (Appendix~\ref{app:verification}). Appendix~\ref{app:policies} prints every reachable rational policy rule for Theorems~\ref{thm:ks4}, \ref{thm:tp5}, \ref{thm:k23m}, and~\ref{thm:blowup-c4}, making this manuscript fully self-contained.
+
+\section{Technical Overview}
+\label{sec:overview}
+
+Why does Model-A equivalence hold for all $n \le 3$ (Theorem~\ref{thm:n3-eq}) yet fail immediately at $n = 4$ (Theorem~\ref{thm:ks4})? Consider the minimal knapsack $\F_{\mathrm{KS4}} = \mathrm{Knapsack}(1, 1, 1, 2; B = 3)$ at $x = (\frac{1}{3}, \frac{2}{3}, \frac{2}{3}, \frac{2}{3})$ (Figure~\ref{fig:ks4-mechanism}). After shared prefix $(2, 1)$, let $p_{\{1,2\}}$ be the probability of accepting $\{1, 2\}$; by causality, $p_{\{1,2\}}$ must coincide across suffixes $(0, 3)$ and $(3, 0)$. Accepting $\{1, 2\}$ blocks $3$ while leaving $0$ feasible, so suffix $(0, 3)$ penalizes large $p_{\{1,2\}}$ ($16c + 3p_{\{1,2\}} \le 12$) whereas suffix $(3, 0)$ penalizes small $p_{\{1,2\}}$ ($23c - 6p_{\{1,2\}} \le 15$). Eliminating $p_{\{1,2\}}$ locks any oblivious OCRS at $c \le \frac{39}{55}$.
+
+An ex-ante prophet inequality breaks this deadlock using one bit of weight information. In an oblivious OCRS, the dual adversary couples suffix $(0, 3)$ with heavy weight on~$3$ and suffix $(3, 0)$ with heavy weight on~$0$, producing a rank-$2$ coupling $\Lambda(\sigma, i)$. By contrast, an ex-ante prophet inequality fixes $w$ upfront, restricting the adversary to rank-$1$ matrices $\mu(\sigma) w_i$ (Theorem~\ref{thm:rank1-dual}). A weight-aware policy compares $w_0$ against $\frac{3}{2} w_3$ (bisecting edge $e_0 e_3$ of $\Delta_4$ at $m_{03}$); it selects one of two half-simplex strategies tilting $p_{\{1,2\}}$ toward the heavier suffix item to match the fixed-order optimum $\frac{21}{29} > \frac{39}{55}$. Scaling prefix items into $s$-element blocks yields connected cyclic-arc blow-ups reaching ratio $\frac{805}{776}$ (Section~\ref{sec:blowup}), while hiding inactive arrivals in Model~B destroys residual-mass tracking and separates rank-$1$ matroids globally at ratio $e/2$ (Section~\ref{sec:model-b}).
+
+\begin{figure}[t!]
+\centering
+\begin{minipage}[b]{0.485\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=stealth]
+  \node[draw, rounded corners=2pt, fill=blue!6, align=center, inner sep=2.5pt] (pref) at (0, 2.34)
+    {\textbf{Shared prefix $(2, 1)$}\\accepts $\{1,2\}$ with prob.\ $p_{\{1,2\}}$};
+  \node[draw, rounded corners=2pt, fill=red!6, align=center, inner sep=2.5pt] (s03) at (-1.82, 0.96)
+    {\textbf{Suffix $(0, 3)$}\\$16c + 3p_{\{1,2\}} \le 12$\\(penalizes large $p_{\{1,2\}}$)};
+  \node[draw, rounded corners=2pt, fill=red!6, align=center, inner sep=2.5pt] (s30) at (1.82, 0.96)
+    {\textbf{Suffix $(3, 0)$}\\$23c - 6p_{\{1,2\}} \le 15$\\(penalizes small $p_{\{1,2\}}$)};
+  \draw[->, thick] ($(pref.south)+(-0.70, 0)$) -- ($(s03.north)+(0.30, 0)$)
+    node[midway, left=6pt, yshift=2pt] {rank-2};
+  \draw[->, thick] ($(pref.south)+(0.70, 0)$) -- ($(s30.north)+(-0.30, 0)$)
+    node[midway, right=6pt, yshift=2pt] {coupling};
+  \node[draw, dashed, rounded corners=2pt, fill=gray!8, align=center, inner sep=2.5pt] (trap) at (0, -0.26)
+    {Causal lock ($p_{\{1,2\}}$ shared): $55c \le 39 \implies \cOCRS^{\mathrm{obl}, A} \le \frac{39}{55}$};
+  \draw[->, thin] (s03.south) -- ($(trap.north)+(-1.35, 0)$);
+  \draw[->, thin] (s30.south) -- ($(trap.north)+(1.35, 0)$);
+\end{tikzpicture}\\[2pt]
+{\footnotesize\textbf{(a)} Prefix causality deadlock on $\F_{\mathrm{KS4}}$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.485\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=stealth]
+  \coordinate (e0) at (-2.75, 0.0);
+  \coordinate (e3) at (2.75, 0.0);
+  \coordinate (e1) at (-0.20, 2.36);
+  \coordinate (e2) at (0.95, 2.04);
+  \coordinate (m03) at ($(e0)!0.5714!(e3)$);
+
+  \fill[blue!10] (e0) -- (e1) -- (m03) -- cycle;
+  \fill[green!12] (m03) -- (e1) -- (e3) -- cycle;
+  \fill[red!12, fill opacity=0.7] (m03) -- (e1) -- (e2) -- cycle;
+
+  \draw[thick] (e0) -- (e1) -- (e3) -- (e0);
+  \draw[thick] (e1) -- (e2) -- (e3);
+  \draw[thin, dashed, gray!80] (e0) -- (e2);
+  \draw[very thick, red!75!black] (m03) -- (e1);
+  \draw[thick, red!75!black, dashed] (m03) -- (e2);
+
+  \fill[black] (e0) circle (1.5pt) node[below left=1pt] {$e_0$};
+  \fill[black] (e3) circle (1.5pt) node[below right=1pt] {$e_3$};
+  \fill[black] (e1) circle (1.5pt) node[above=1pt] {$e_1$};
+  \fill[black] (e2) circle (1.4pt) node[above right=1pt] {$e_2$};
+  \fill[red!75!black] (m03) circle (1.9pt) node[below=2pt] {$m_{03} = (\frac{3}{7}, 0, 0, \frac{4}{7})$};
+
+  \node[blue!65!black, align=center] at (-0.78, 0.44) {$S_A$: $\pi_A$\\$u_0 \ge \frac{3}{4}u_3$};
+  \node[green!45!black, align=center] at (1.28, 0.42) {$S_B$: $\pi_B$\\$u_0 \le \frac{3}{4}u_3$};
+  \node[red!75!black, align=center] at (2.48, 1.90) {$h^\top u = 0$\\($u_0 = \frac{3}{4} u_3$)};
+  \draw[->, thin, red!75!black] (1.82, 1.78) -- (0.76, 1.44);
+\end{tikzpicture}\\[2pt]
+{\footnotesize\textbf{(b)} 1-bit hyperplane bisection of $\Delta_4$ ($\cPI = \frac{21}{29}$)}
+\end{minipage}
+\vspace{-6pt}
+\caption{Geometric mechanism of Model-A separation on $\F_{\mathrm{KS4}}$ (Theorem~\ref{thm:ks4}): (a)~shared prefix causality locks oblivious OCRSs at $\frac{39}{55}$; (b)~a hyperplane through $e_1, e_2$ bisects edge $e_0 e_3$ at $m_{03}$ so two strategies $\pi_A, \pi_B$ attain $\frac{21}{29}$ for every $w \ge 0$.}
+\label{fig:ks4-mechanism}
+\end{figure}
+
+\section{Model, Four-Axis Definitions, and Dual Manifold Geometry}
+\label{sec:model}
+
+Let $N = \{0, \dots, n-1\}$ be a finite ground set, $\F \subseteq 2^N$ a nonempty downward-closed family, and $P_\F = \operatorname{conv}\{\one_I : I \in \F\}$. Write $\Z_m := \{0, \dots, m-1\}$ for cyclic indexing and $\sigma = (\sigma_1, \dots, \sigma_n) \in S_n$ for $1$-indexed arrival permutations. For any nonzero $x \in P_\F \setminus \{0\}$, let $\supp(x) := \{i \in N : x_i > 0\}$ and $\F|_{\supp(x)} := \{S \in \F : S \subseteq \supp(x)\}$.
+
+Dropping zero coordinates preserves exact optima under both reveal models. For $(\ge)$, every $i \notin \supp(x)$ contributes $\nu_i(0) = 0$ to $\ExAnte(D, x)$; ignoring arrivals outside $\supp(x)$ runs an optimal policy on $(\F|_{\supp(x)}, x|_{\supp(x)})$ without loss. For $(\le)$, we set $D_i = \delta_0$ for all $i \notin \supp(x)$ and place $N \setminus \supp(x)$ last in $\sigma$ in a fixed order; this preserves ex-ante optimality while supplying zero value and zero information on $\supp(x)$. Throughout, $\inf_{x \in P_\F}$ ranges over $P_\F \setminus \{0\}$, and without loss of generality we restrict to $x \in P_\F \cap (0, 1]^n$. For OCRSs, each $i \in N$ is independently active with probability $x_i$ ($A \sim R(x)$, $A_i = \one_{i \in A} \sim \mathrm{Bern}(x_i)$); for ex-ante prophet inequalities, let $D = \prod_{i \in N} D_i$ be an independent product of nonnegative distributions with $\nu_i(z_i) := \int_0^{z_i} F_i^{-1}(1-t)\,dt$ and $\ExAnte(D, z) := \sum_{i \in N} \nu_i(z_i) > 0$.
+
+\begin{definition}[Model~A vs.\ Model~B Oblivious Selection]
+\label{def:models}
+An adversary fixes a worst-case arrival permutation $\sigma = (\sigma_1, \dots, \sigma_n) \in S_n$ independently of realizations; the online algorithm does not know $\sigma$ in advance and makes irrevocable accept/reject decisions maintaining $S \in \F$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Model~A (Full Reveal):} All $n$ elements arrive along $\sigma$. Upon arrival of $e$, the algorithm observes $(e, A_e)$ in OCRS, or $(e, V_e)$ (including $V_e = 0$) in ex-ante PI. Denote the class of adaptive randomized history-dependent policies by $\Pi_A$ (and $\Pi_A^{\mathrm{gen}}$ for general values).
+  \item \textbf{Model~B (Active-Only / Positive-Value Reveal):} Only elements with $A_e = 1$ (in OCRS) or $V_e > 0$ (in ex-ante PI) arrive in the induced subsequence order, revealing $e$ (or $(e, V_e)$); inactive or zero-value elements are never observed. Denote the corresponding adaptive randomized policy classes by $\Pi_B$ and $\Pi_B^{\mathrm{gen}}$.
+\end{itemize}
+For $M \in \{A, B\}$, define:
+\begin{align*}
+  \cOCRS^{\mathrm{obl}, M}(\F, x) &:= \sup_{\pi \in \Pi_M} \min_{\sigma \in S_n} \min_{i \in N} \frac{\Prb_\pi[i \in S \mid \sigma]}{x_i}, \\
+  \cPIBern^{\mathrm{obl}, M}(\F, x) &:= \inf_{w \in \R_{\ge 0}^n \setminus \{0\}} \sup_{\pi \in \Pi_M} \min_{\sigma \in S_n} \frac{\sum_{i \in N} w_i \Prb_\pi[i \in S \mid \sigma]}{\sum_{i \in N} w_i x_i}, \\
+  \cPIgen^{\mathrm{obl}, M}(\F, x) &:= \inf_{\substack{D = \prod_i D_i:\ \ExAnte(D, x) > 0 \\ x \in \arg\max_{z \in P_\F} \ExAnte(D, z)}} \sup_{\pi \in \Pi_M^{\mathrm{gen}}} \min_{\sigma \in S_n} \frac{\E_{V \sim D}[\ALG^\pi(V, \sigma)]}{\ExAnte(D, x)}.
+\end{align*}
+Let $\cOCRS^{\mathrm{fixed}, M}(\F, x, \sigma)$ denote the known-order optimum when $\sigma$ is revealed to the algorithm before arrivals.
+\end{definition}
+
+Our first two structural results extend the Bernoulli reduction and duality of Lee and Singla~\cite{LeeS2018} to the order-oblivious setting, pinpointing the exact algebraic mechanism behind separation. Full proofs appear in Appendix~\ref{app:foundations}.
+
+\begin{theorem}[General-to-Bernoulli Reduction under Oblivious Order]
+\label{thm:bern-eq}
+For every finite downward-closed family $\F$ and every $x \in P_\F \cap (0, 1]^n$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \emph{Model~A (unconditional):} $\cPIgen^{\mathrm{obl}, A}(\F, x) = \cPIBern^{\mathrm{obl}, A}(\F, x)$ over all independent nonnegative distributions (allowing arbitrary discrete atoms and ties).
+  \item \emph{Model~B (positive-support and global boundary):} Restricting to $\cD_+(x) := \{D : \Prb[V_i > 0] \ge x_i \text{ for all } i\}$ yields $\cPIgen^{\mathrm{obl}, B}(\F, x; \cD_+(x)) = \cPIBern^{\mathrm{obl}, B}(\F, x)$. Globally over the polytope (allowing arbitrary zero atoms), $\inf_{x \in P_\F} \cPIgen^{\mathrm{obl}, B}(\F, x) = \inf_{x \in P_\F} \cPIBern^{\mathrm{obl}, B}(\F, x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Rank-1 Dual Manifold Characterization]
+\label{thm:rank1-dual}
+For any finite downward-closed $\F$, $x \in P_\F \cap (0, 1]^n$, and $M \in \{A, B\}$, let $\cR_M \subset \R_{\ge 0}^{d_M}$ be the compact convex polytope of sequence-form realization plans for $\Pi_M$, let $q_{\sigma, i}(R) := \Prb_R[i \in S \mid \sigma]$ be its linear selection probabilities, and set $F_M(\Lambda) := \max_{R \in \cR_M} \sum_{\sigma \in S_n} \sum_{i \in N} \Lambda(\sigma, i)\, q_{\sigma, i}(R)$. Then:
+\begin{align}
+  \cOCRS^{\mathrm{obl}, M}(\F, x) &= \min_{\substack{\Lambda \in \R_{\ge 0}^{S_n \times N} \\ \sum_{\sigma, i} \Lambda(\sigma, i) x_i = 1}} F_M(\Lambda), \label{eq:ocrs-dual} \\
+  \cPIBern^{\mathrm{obl}, M}(\F, x) &= \min_{\substack{\mu \in \Delta(S_n),\ w \in \R_{\ge 0}^n \\ w^\top x = 1}} F_M(\mu w^\top). \label{eq:pi-dual}
+\end{align}
+Consequently, $\cOCRS^{\mathrm{obl}, M}(\F, x) \le \cPIBern^{\mathrm{obl}, M}(\F, x) \le \min_{\sigma \in S_n} \cOCRS^{\mathrm{fixed}, M}(\F, x, \sigma)$, with equality whenever an optimal OCRS dual matrix $\Lambda^*$ has nonnegative rank $1$.
+\end{theorem}
+
+Theorem~\ref{thm:rank1-dual} pins down why order-obliviousness breaks known-order equivalence: an oblivious OCRS adversary may correlate which element $i$ is tested with which permutation $\sigma$ is chosen ($\rankplus(\Lambda^*) \ge 2$), whereas an ex-ante prophet inequality fixes $w$ before arrivals and confines the dual adversary to rank-1 matrices $\mu w^\top$.
+
+\section{Exact Equivalence vs.\ Three-Pillar Separation in Model~A}
+\label{sec:model-a}
+
+We first locate the exact boundary where Model-A equivalence holds unconditionally (proofs in Appendix~\ref{app:model-a-eq}).
+
+\begin{theorem}[Exact Equivalence for $n \le 3$]
+\label{thm:n3-eq}
+For every $n \le 3$, every downward-closed $\F \subseteq 2^N$, and every $x \in P_\F \cap (0, 1]^n$,
+\[
+  \cOCRS^{\mathrm{obl}, A}(\F, x) = \cPIgen^{\mathrm{obl}, A}(\F, x) = \min_{\sigma \in S_n} \cOCRS^{\mathrm{fixed}, A}(\F, x, \sigma).
+\]
+\end{theorem}
+
+\begin{theorem}[Exact Equivalence for Partition Matroids in Model~A]
+\label{thm:part-eq}
+For every $n \ge 1$, every partition matroid $\M = \bigoplus_{j=1}^k U_{1, B_j}$, and every $x \in P_\M \cap (0, 1]^n$,
+\[
+  \cOCRS^{\mathrm{obl}, A}(\M, x) = \cPIgen^{\mathrm{obl}, A}(\M, x) = \min_{\sigma \in S_n} \cOCRS^{\mathrm{fixed}, A}(\M, x, \sigma) = \min_{1 \le j \le k} \frac{1}{1 + \sum_{i \in B_j} x_i - \min_{i \in B_j} x_i}.
+\]
+\end{theorem}
+
+Under Model~A with $n=3$, observing the first two arrivals uniquely determines $\sigma$, so virtual-acceptance coupling after step~1 matches $\min_\sigma \cOCRS^{\mathrm{fixed}, A}$. At $n \ge 4$, a shared prefix can branch into two competing suffixes that pull prefix acceptances in opposite directions.
+
+\paragraph{Concave simplex-partition certification.}
+Map $w \in \R_{\ge 0}^n \setminus \{0\}$ to $u_i := w_i x_i / (w^\top x) \in \Delta_n \subset \R_{\ge 0}^n$. For any $\pi \in \Pi_A$, $g_\pi(u) := \min_{\sigma \in S_n} \sum_i u_i (\Prb_\pi[i \in S \mid \sigma]/x_i)$ is concave on $\Delta_n$. We bisect $\Delta_n$ by one non-constant hyperplane $h^\top u = 0$ through $n - 2$ vertices (bisecting a single edge) into $S_A, S_B$ whose projected $(n-1)$-dimensional volumes sum to $\frac{1}{(n-1)!}$; testing two rational policies $\pi_A, \pi_B$ at $n$ vertices each then certifies a lower bound for all $w \ge 0$ (Lemma~\ref{lem:concave-part}).
+
+\begin{theorem}[Minimal $n=4$ Knapsack Separation in Model~A]
+\label{thm:ks4}
+Consider the knapsack family $\F_{\mathrm{KS4}} = \mathrm{Knapsack}(1,1,1,2; B=3)$ (maximal feasible sets $\{0,1,2\}, \{0,3\}, \{1,3\}, \{2,3\}$) and $x = (\frac{1}{3}, \frac{2}{3}, \frac{2}{3}, \frac{2}{3}) = \frac{1}{3}(\one_{\{0,1,2\}} + \one_{\{1,3\}} + \one_{\{2,3\}}) \in P_{\F_{\mathrm{KS4}}}$. Under Model~A,
+\[
+  \cOCRS^{\mathrm{obl}, A}(\F_{\mathrm{KS4}}, x) = \frac{39}{55} \;<\; \frac{21}{29} = \cPIgen^{\mathrm{obl}, A}(\F_{\mathrm{KS4}}, x) = \min_{\sigma \in S_4} \cOCRS^{\mathrm{fixed}, A}(\F_{\mathrm{KS4}}, x, \sigma),
+\]
+with exact separation ratio $\frac{385}{377} \approx 1.02122$. By Theorem~\ref{thm:n3-eq}, $n=4$ is the exact minimum ground-set size for Model-A separation.
+\end{theorem}
+
+\begin{theorem}[$5$-Edge Rank-2 Graphic / Laminar Matroid Separation in Model~A]
+\label{thm:tp5}
+Let $\mathrm{TP}_5$ be the $5$-element rank-2 truncated partition matroid with blocks $\{0,1\} \le 1$, $\{2,3\} \le 1$, $\{4\} \le 1$, and $|S| \le 2$ (simultaneously a graphic, laminar, regular, transversal, and strongly Rayleigh matroid), and let $x = (\frac{1}{2}, \frac{1}{5}, \frac{1}{5}, \frac{1}{2}, \frac{3}{5}) \in P_{\mathrm{TP}_5}$. Under Model~A,
+\[
+  \cOCRS^{\mathrm{obl}, A}(\mathrm{TP}_5, x) = \frac{8}{13} \;<\; \frac{5}{8} = \cPIgen^{\mathrm{obl}, A}(\mathrm{TP}_5, x) = \min_{\sigma \in S_5} \cOCRS^{\mathrm{fixed}, A}(\mathrm{TP}_5, x, \sigma),
+\]
+with exact separation ratio $\frac{65}{64} = 1.015625$.
+\end{theorem}
+
+\begin{theorem}[$5$-Edge Bipartite Matching Separation in Model~A]
+\label{thm:k23m}
+Let $\F_{K_{2,3}-e}$ be the matching family of $K_{2,3}-e$ with $5$ edges $0=(u_0,v_2)$, $1=(u_0,v_3)$, $2=(u_0,v_4)$, $3=(u_1,v_2)$, $4=(u_1,v_3)$, and let $x = (\frac{1}{4}, \frac{1}{4}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}) \in P_{\F_{K_{2,3}-e}}$. Under Model~A,
+\[
+  \cOCRS^{\mathrm{obl}, A}(\F_{K_{2,3}-e}, x) = \frac{1}{2} \;<\; \frac{22}{43} = \cPIgen^{\mathrm{obl}, A}(\F_{K_{2,3}-e}, x) = \min_{\sigma \in S_5} \cOCRS^{\mathrm{fixed}, A}(\F_{K_{2,3}-e}, x, \sigma),
+\]
+with exact separation ratio $\frac{44}{43} \approx 1.023256$.
+\end{theorem}
+
+\paragraph{Unified mechanism.}
+Each pillar admits a $5$--$6$ line algebraic proof isolating a shared prefix with two conflicting suffixes (such as $16c + 3p_{\{1,2\}} \le 12$ and $23c - 6p_{\{1,2\}} \le 15$ on $\F_{\mathrm{KS4}}$). A 1-bit weight comparison ($u_0 \gtrless \frac{3}{4} u_3$, $w_1 \gtrless w_2$, or $w_0 \gtrless w_1$) lets the PI policy tilt prefix acceptance toward the heavier suffix element (Appendices~\ref{app:model-a-sep} and~\ref{app:policies}).
+
+\begin{theorem}[Class-Preserving Direct-Sum Scaling]
+\label{thm:directsum}
+If $(\F_0, x_0)$ exhibits Model-A separation $c_1 = \cOCRS^{\mathrm{obl}, A}(\F_0, x_0) < c_2 = \cPIgen^{\mathrm{obl}, A}(\F_0, x_0)$, then for every integer $r \ge 1$ the $r$-fold direct sum $(\F_0^{\oplus r}, x_0^{\oplus r})$ satisfies $\cOCRS^{\mathrm{obl}, A}(\F_0^{\oplus r}, x_0^{\oplus r}) = c_1 < c_2 = \cPIgen^{\mathrm{obl}, A}(\F_0^{\oplus r}, x_0^{\oplus r})$.
+\end{theorem}
+
+\section{Connected Amplification and Non-Cyclic Collapse}
+\label{sec:blowup}
+
+Direct sums keep the separation ratio frozen at $\frac{44}{43} \approx 1.0233$. To amplify the gap on a \emph{connected} family and probe asymptotic behavior, we introduce cyclic-arc blow-ups.
+
+\begin{definition}[Cyclic-Arc Blow-Up Family $\mathrm{BlowUp}_s(\mathrm{CycArc}(2k, k))$]
+\label{def:blowup}
+For integers $k \ge 2$ and $s \ge 1$, define a connected downward-closed family $\F_{k, s}$ on $n = 2k(s + 1)$ elements consisting of $2k$ disjoint prefix blocks $B_0, \dots, B_{2k-1}$ of size $s$ each and $2k$ tail items $t_0, \dots, t_{2k-1}$. Its $2k$ maximal feasible sets are
+\[
+  M_j := \left(\bigcup_{d=0}^{k-1} B_{(j+d)\bmod 2k}\right) \cup \{t_j\} \qquad (j \in \Z_{2k}),
+\]
+with fractional point $x^{(k, s)} := \frac{1}{2k}\sum_{j=0}^{2k-1} \one_{M_j} \in P_{\F_{k, s}}$ (so $x_e = \frac{1}{2}$ for all $e \in \bigcup_i B_i$ and $y_j := x_{t_j} = \frac{1}{2k}$ for all $j \in \Z_{2k}$).
+\end{definition}
+
+When $s$ is large, accepting even one element from block $B_i$ commits the policy to the block-support indicator $i \in U(S_P) := \{i \in \Z_{2k} : S_P \cap B_i \ne \emptyset\}$. Independent concentration of $|A \cap B_i| \sim \mathrm{Bin}(s, \frac{1}{2})$ then forces any adaptive policy with selectability $c$ in $B_i$ to open $B_i$ with probability at least $c - \frac{1}{2\sqrt{s}}$ (via Cauchy--Schwarz on $\operatorname{Cov}(|A \cap B_i|, \one_{S_P \cap B_i \ne \emptyset})$). For $k=2$, this yields our strongest certified connected separation.
+
+\begin{theorem}[Connected Amplified Separation for $\mathrm{BlowUp}_s(\mathrm{CycArc}(4, 2))$]
+\label{thm:blowup-c4}
+For every integer $s \ge 1$, the connected family $(\F_{2, s}, x^{(2, s)})$ on $n = 4s + 4$ elements satisfies under Model~A:
+\begin{align*}
+  \frac{8}{23} \;\le\; &\cOCRS^{\mathrm{obl}, A}\bigl(\F_{2, s}, x^{(2, s)}\bigr) \;\le\; \frac{8}{23} + \frac{9}{46\sqrt{s}}, \\
+  \frac{35}{97} \;\le\; &\cPIgen^{\mathrm{obl}, A}\bigl(\F_{2, s}, x^{(2, s)}\bigr) \;\le\; \min_{\sigma \in S_{4s+4}} \cOCRS^{\mathrm{fixed}, A}\bigl(\F_{2, s}, x^{(2, s)}, \sigma\bigr) \;\le\; \frac{35}{97} + \frac{43}{194\sqrt{s}}.
+\end{align*}
+In particular, strict Model-A separation holds for every finite $s \ge 227$ (since $227 \cdot 58^2 = 763{,}628 > 762{,}129 = 873^2$), and as $s \to \infty$ the exact separation ratio converges to $\frac{35/97}{8/23} = \frac{805}{776} \approx 1.037371$.
+\end{theorem}
+
+\paragraph{Proof overview (Appendix~\ref{app:blowup}).}
+Pre-sampling gives the OCRS lower bound $\frac{8}{23}$ for all $s \ge 1$ and all $(4s+4)!$ orders: sample $U = \emptyset$ with probability $\frac{7}{23}$ (running Alaei's scheme~\cite{Alaei2014} on the $4$ tails) and each adjacent pair $\{i, i+1\}$ ($i \in \Z_4$) with probability $\frac{4}{23}$. The upper bound $\frac{8}{23} + \frac{9}{46\sqrt{s}}$ uses a pointwise dual over $4$ cyclic tail shifts ($\alpha = \frac{9}{92}$, shifted tail weights $(\frac{8}{23},\frac{8}{23},\frac{8}{23},\frac{32}{23})$) plus block Cauchy--Schwarz. For $\cPIgen^{\mathrm{obl}, A} \ge \frac{35}{97}$, aggregating block weights maps $w$ into $\Delta_8$, whose $24$ tail-order $7$-simplices fall into $3$ orbits under $D_4$ (classified by the index of $\opp(\tau_0)$ with $\opp(j) := (j + 2) \bmod 4$). Three explicit \texttt{Pre-Sample-$U$ + Rank-1-on-$T(U)$} policies (Appendix~\ref{app:policies}) are then certified over exact rationals for all $s \ge 1$.
+
+\begin{figure}[t!]
+\centering
+\begin{minipage}[b]{0.38\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=stealth]
+  \draw[dashed, gray!55] (0, 0) circle (0.96cm);
+  \node[draw, circle, fill=blue!12, minimum size=15pt, inner sep=1pt] (B0) at (90:0.96) {$B_0$};
+  \node[draw, circle, fill=blue!12, minimum size=15pt, inner sep=1pt] (B1) at (0:0.96) {$B_1$};
+  \node[draw, circle, fill=blue!12, minimum size=15pt, inner sep=1pt] (B2) at (-90:0.96) {$B_2$};
+  \node[draw, circle, fill=blue!12, minimum size=15pt, inner sep=1pt] (B3) at (180:0.96) {$B_3$};
+  \node[draw, rounded corners=2pt, fill=orange!15, inner sep=2pt] (t0) at (45:1.58) {$t_0$};
+  \node[draw, rounded corners=2pt, fill=orange!15, inner sep=2pt] (t1) at (-45:1.58) {$t_1$};
+  \node[draw, rounded corners=2pt, fill=orange!15, inner sep=2pt] (t2) at (-135:1.58) {$t_2$};
+  \node[draw, rounded corners=2pt, fill=orange!15, inner sep=2pt] (t3) at (135:1.58) {$t_3$};
+  \draw[thick, blue!55!black] (t0) -- (B0); \draw[thick, blue!55!black] (t0) -- (B1);
+  \draw[thick, gray!70] (t1) -- (B1); \draw[thick, gray!70] (t1) -- (B2);
+  \draw[thick, gray!70] (t2) -- (B2); \draw[thick, gray!70] (t2) -- (B3);
+  \draw[thick, gray!70] (t3) -- (B3); \draw[thick, gray!70] (t3) -- (B0);
+  \node[align=center, font=\tiny, text=blue!65!black] at (0, 0) {$|B_i| = s$\\$x_e = \frac{1}{2}$\\$y_j = \frac{1}{4}$};
+  \node[font=\scriptsize, blue!65!black] at (45:2.02) {$M_0$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize\textbf{(a)} $\mathrm{BlowUp}_s(\mathrm{CycArc}(4, 2))$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.60\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=stealth]
+  \draw[->] (0, 0) -- (6.85, 0) node[right=1pt] {$k$};
+  \draw[->] (0, 0) -- (0, 2.52) node[above right=-1pt and -4pt] {ratio $\cOCRS^{\mathrm{fixed}} / c^*(k)$};
+
+  \draw[dashed, gray!70] (0, 0.26) -- (6.65, 0.26);
+  \foreach \r/\yl in {1.00/0.26, 1.02/0.74, 1.04/1.22, 1.06/1.70, 1.08/2.18} {
+    \draw (-0.07, \yl) -- (0.07, \yl);
+    \node[left=1pt] at (-0.07, \yl) {\tiny \r};
+  }
+  \foreach \kv/\xl in {2/0.00, 4/0.77, 6/1.54, 8/2.31, 10/3.09, 12/3.86, 16/5.40} {
+    \draw (\xl, -0.07) -- (\xl, 0.07);
+    \node[below=1pt] at (\xl, -0.07) {\tiny \kv};
+  }
+  \node[below=1pt, gray!75!black] at (6.50, -0.07) {\tiny $\infty$};
+
+  \draw[thick, red!75!black]
+    (0.00, 1.16) -- (0.39, 1.43) -- (0.77, 1.62) -- (1.16, 1.73) --
+    (1.54, 1.80) -- (2.31, 1.85) -- (3.09, 1.87) -- (3.86, 1.87) -- (5.40, 1.85);
+  \foreach \x/\y in {0.00/1.16, 0.39/1.43, 0.77/1.62, 1.16/1.73, 1.54/1.80, 2.31/1.85, 3.09/1.87, 3.86/1.87, 5.40/1.85} {
+    \fill[red!75!black] (\x, \y) circle (1.5pt);
+  }
+  \node[red!75!black, anchor=west] at (1.30, 2.18) {\scriptsize Cyclic shifts only (mirage $>1.067$)};
+
+  \draw[thick, blue!70!black]
+    (0.00, 1.16) -- (0.39, 1.01) -- (0.77, 1.62) -- (1.16, 1.28) --
+    (1.54, 1.80) -- (2.31, 1.85) -- (3.09, 1.63) -- (3.86, 1.67) -- (5.40, 1.63);
+  \foreach \x/\y in {0.00/1.16, 0.39/1.01, 0.77/1.62, 1.16/1.28, 1.54/1.80, 2.31/1.85, 3.09/1.63, 3.86/1.67, 5.40/1.63} {
+    \fill[blue!70!black] (\x, \y) circle (1.4pt);
+  }
+  \draw[thick, blue!70!black, dashed, ->] (5.40, 1.63) .. controls (5.92, 1.32) and (6.24, 0.68) .. (6.52, 0.30);
+  \node[blue!70!black, align=left, anchor=west] at (0.35, 0.74) {\scriptsize Best tested (cyclic / even-odd / $\sigma_{\mathrm{NC}}$)\\[-1pt]\scriptsize Thm.~\ref{thm:cycarc-asymp}: $\sigma_{\mathrm{NC}} \to 1.00$ as $k, s \to \infty$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize\textbf{(b)} Cyclic-shift mirage vs.\ non-cyclic collapse ($s \to \infty$)}
+\end{minipage}
+\vspace{-6pt}
+\caption{Connected cyclic-arc blow-up and asymptotic collapse: (a)~ring topology of $\mathrm{BlowUp}_s(\mathrm{CycArc}(4, 2))$; (b)~exact $s \to \infty$ ratios showing the rising cyclic-shift mirage ($> 1.067$) versus the best tested order (cyclic, even-odd, and $\sigma_{\mathrm{NC}}$) and asymptotic collapse of $\sigma_{\mathrm{NC}}$ to $1$ (Theorem~\ref{thm:cycarc-asymp}).}
+\label{fig:blowup-collapse}
+\end{figure}
+
+Can scaling $k \to \infty$ push the separation ratio of $\mathrm{BlowUp}_s(\mathrm{CycArc}(2k, k))$ to $\omega(1)$? Evaluating only $2k$ cyclic tail shifts creates a rising mirage above $1.067$ (Figure~\ref{fig:blowup-collapse}(b)), yet our next theorem gives a closed-form oblivious limit while proving that one non-cyclic order collapses the full-permutation ratio back to~$1$.
+
+\begin{lemma}[Contiguous-Arc Dominance]
+\label{lem:arc-dom}
+Let $m \ge 3$ and $1 \le r \le m/2$, with cyclic arcs $A_j := \{(j+d)\bmod m : 0 \le d < r\}$. For every nonempty $U \subseteq \Z_m$ contained in at least one $A_j$, there exists a \emph{unique} inclusion-minimal contiguous cyclic arc of length $\le r$ (equivalently, unique shortest contiguous cyclic arc) $\overline{U}$ containing $U$, and $T(U) := \{j \in \Z_m : U \subseteq A_j\} = T(\overline{U})$. (By convention, $\overline{\emptyset} := \emptyset$.)
+\end{lemma}
+
+\begin{theorem}[Closed-Form Oblivious Limit and Non-Cyclic Collapse]
+\label{thm:cycarc-asymp}
+For every $k \ge 2$ and $s \ge 1$, let $c^*(k) := \frac{2k^2}{8k^2 - 5k + 1} = \frac{1}{2 + (2 - \frac{1}{2k})(1 - \frac{1}{k})}$. Under Model~A:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Exact Oblivious OCRS Bounds (for every $k \ge 2$ and $s \ge 1$):}
+  \[
+    c^*(k) \;\le\; \cOCRS^{\mathrm{obl}, A}\bigl(\F_{k, s}, x^{(k, s)}\bigr) \;\le\; c^*(k) + \frac{(2k-1)^2}{2(8k^2 - 5k + 1)\sqrt{s}} \;\xrightarrow{k, s \to \infty}\; \frac{1}{4}.
+  \]
+  \item \emph{Non-Cyclic Collapse (for every $k \ge 4$ and $s \ge 1$):} Set $m := \lfloor \sqrt{k} \rfloor \ge 2$, heavy tails $H := \{\lfloor 2kr/m \rfloor : 0 \le r < m\} \subset \Z_{2k}$, and light tails $L := \Z_{2k} \setminus H$. On the single non-cyclic arrival order $\sigma_{\mathrm{NC}} = (\tau_P, L, H)$ (all light tails before all heavy tails),
+  \[
+    \cPIgen^{\mathrm{obl}, A}\bigl(\F_{k, s}, x^{(k, s)}\bigr) \;\le\; \cOCRS^{\mathrm{fixed}, A}(\sigma_{\mathrm{NC}}) \;\le\; \frac{\frac{1}{4} + \frac{1}{4k} + \frac{1}{4\lfloor \sqrt{k} \rfloor} + \frac{1}{4\sqrt{s}}}{1 - \frac{\lfloor \sqrt{k} \rfloor}{8k}} \;\xrightarrow{k, s \to \infty}\; \frac{1}{4}.
+  \]
+  Consequently, $\lim_{k, s \to \infty} \frac{\min_\sigma \cOCRS^{\mathrm{fixed}, A}(\F_{k, s}, x^{(k, s)}, \sigma)}{\cOCRS^{\mathrm{obl}, A}(\F_{k, s}, x^{(k, s)})} = 1$.
+\end{enumerate}
+\end{theorem}
+
+Appendix~\ref{app:blowup} proves both parts via monotonicity of $g(L) := \frac{k+L-1}{L}(1 - \frac{1}{2k})^{k-L+1}$ and lattice-point counting for $\xi_r = 2kr/m$ (spacing $\delta := 2k/m$).
+
+\section{Tight Global Separation under Active-Only Reveal (Model~B)}
+\label{sec:model-b}
+
+In contrast to Theorem~\ref{thm:part-eq}, hiding inactive arrivals (Model~B) breaks equivalence \emph{globally} on rank-1 and partition matroids (proofs in Appendix~\ref{app:model-b}).
+
+\begin{theorem}[Model-B Rank-1 Upper Bound and Global Separation]
+\label{thm:modelb-rank1}
+Under Model~B, for every integer $n \ge 3$ and the rank-1 matroid $U_{1, n}$:
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+  \item $\inf_{x \in P_{U_{1, n}}} \cPIgen^{\mathrm{obl}, B}(U_{1, n}, x) = \frac{1}{2}$ over all independent nonnegative distributions (including arbitrary zero atoms, independently of Theorem~\ref{thm:bern-eq}).
+  \item At the symmetric point $x = (\frac{1}{n}, \dots, \frac{1}{n}) \in P_{U_{1, n}}$, $\cOCRS^{\mathrm{obl}, B}(U_{1, n}, x) = (1 - \frac{1}{n})^{n-1} \to \frac{1}{e} < \frac{1}{2}$ as $n \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+Symmetrizing over $S_n$ caps Model-B policies at the $\mathrm{Bin}(n-1, 1/n)$ mode $(1 - 1/n)^{n-1}$; memoryless thinning closes the global ratio.
+
+\begin{theorem}[Exact Global Tightness for Rank-1 and Partition Matroids in Model~B]
+\label{thm:modelb-tight}
+Under Model~B, for every partition matroid $\M = \bigoplus_{j=1}^k U_{1, B_j}$ and every $x \in P_\M \cap (0, 1]^n$, the memoryless policy that independently accepts the first active arrival $i$ in each block with probability $p_i := \frac{1 - e^{-x_i}}{x_i} \in [1 - 1/e, 1)$ satisfies $\cOCRS^{\mathrm{obl}, B}(\M, x) \ge \min_{i \in N} \frac{e^{x_i} - 1}{e x_i} > \frac{1}{e}$. Let $m_{\max}(\M) := \max_{1 \le j \le k} |B_j|$. Combined with Theorem~\ref{thm:modelb-rank1}:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item For every sequence $(\M_t)_{t \ge 1}$ of partition matroids with $m_{\max}(\M_t) \to \infty$ (in particular $U_{1, n}$), $\lim_{t \to \infty} \inf_{x \in P_{\M_t}} \cOCRS^{\mathrm{obl}, B}(\M_t, x) = \frac{1}{e} < \frac{1}{2} = \inf_{x \in P_{\M_t}} \cPIgen^{\mathrm{obl}, B}(\M_t, x)$, closing the exact global separation ratio $\frac{e}{2} \approx 1.359141$.
+  \item Exact block-size thresholds: $m_{\max} = 1$ has ratio~$1$ pointwise and globally; $m_{\max} = 2$ separates pointwise (for instance, $\frac{1}{2} < \frac{2}{3}$ on $U_{1,2}$ at $(\frac{1}{2}, \frac{1}{2})$) yet has global ratio~$1$ (both infima equal $\frac{1}{2}$); global strict separation holds if and only if $m_{\max} \ge 3$.
+\end{itemize}
+\end{theorem}
+
+\section{Universal Nonnegative-Rank Bound and Open Problems}
+\label{sec:rankplus}
+
+Theorem~\ref{thm:rank1-dual} ties separation to the nonnegative rank $\rankplus(\Lambda^*)$, mirroring LP extension complexity~\cite{Yannakakis1991,FioriniMPTW2012}.
+
+\begin{theorem}[Universal Nonnegative-Rank Approximate Equivalence]
+\label{thm:rankplus}
+For every finite downward-closed family $\F \subseteq 2^N$, every $x \in P_\F \cap (0, 1]^n$, and every reveal model $M \in \{A, B\}$, let $\cD_{\mathrm{OCRS}}^{*, M}(\F, x)$ denote the set of normalized optimal dual matrices achieving~\eqref{eq:ocrs-dual}. Then
+\[
+  \cOCRS^{\mathrm{obl}, M}(\F, x) \;\ge\; \frac{1}{\min_{\Lambda^* \in \cD_{\mathrm{OCRS}}^{*, M}(\F, x)} \rankplus(\Lambda^*)} \cdot \cPIBern^{\mathrm{obl}, M}(\F, x) \;\ge\; \frac{1}{n} \cdot \cPIBern^{\mathrm{obl}, M}(\F, x).
+\]
+In Model~A, $\cPIBern^{\mathrm{obl}, A}(\F, x) = \cPIgen^{\mathrm{obl}, A}(\F, x)$ unconditionally by Theorem~\ref{thm:bern-eq}.
+\end{theorem}
+
+Appendix~\ref{app:landscape} splits a rank-$r_+$ factorization of $\Lambda^*$ into normalized rank-1 terms ($\sum_t \alpha_t = 1$) and selects the heaviest weight $\alpha_{t^*} \ge 1/r_+ \ge 1/n$.
+
+\begin{remark}[Comparison with $O(\sqrt{n})$ S-OCRS bounds and $\ell_1$-stability]
+\label{rem:rankplus-compare}
+Under Model~A alone, Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} imply $\cPIgen^{\mathrm{obl}, A} / \cOCRS^{\mathrm{obl}, A} \le 2\sqrt{n} + 1$, which improves on $n$ when $\rankplus(\Lambda^*) \gg \sqrt{n}$. Conversely, Theorem~\ref{thm:rankplus} covers both Model~A and Model~B and is instance-adaptive, yielding $O(1)$ whenever $\Lambda^*$ has constant nonnegative rank. The proof is also $\ell_1$-stable: if $\Lambda^* \ge \sum_{t=1}^r \alpha_t \mu^{(t)} (w^{(t)})^\top$ with $\alpha_t \ge 0$, $\mu^{(t)} \in \Delta(S_n)$, $(w^{(t)})^\top x = 1$, and $\sum_{t=1}^r \alpha_t = 1 - \varepsilon$ ($\varepsilon \in [0, 1)$), averaging yields $\cOCRS^{\mathrm{obl}, M} \ge \frac{1 - \varepsilon}{r} \cPIBern^{\mathrm{obl}, M}$.
+\end{remark}
+
+\begin{corollary}[Complete Combinatorial Class Map]
+\label{cor:landscape}
+Combining Theorems~\ref{thm:part-eq}--\ref{thm:rankplus} with primary-source bounds~\cite{FeldmanSZ2021,KleinbergW2019,ChanL2012,JiangMZ2022,CorreaCFPW2024,MacRuryMG2025,AminianNN2026,MacRuryNV2027} yields Table~\ref{tab:landscape} (FKG extension, matching/$\mathcal{C}_n$ proofs, and empirical survey in Appendix~\ref{app:landscape}).
+\end{corollary}
+
+\paragraph{Open problems.} Two structural questions remain open under Model~A:
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+  \item \textbf{Global polytope separation:} Does any finite downward-closed $\F$ satisfy $\inf_{P_\F} \cOCRS^{\mathrm{obl}, A} < \inf_{P_\F} \cPIgen^{\mathrm{obl}, A}$? Across $16$ finite polytopes (Appendix~\ref{app:landscape}), minimizing $\cOCRS^{\mathrm{obl}, A}$ over $P_\F$ always degenerated to a boundary face where $\cOCRS^{\mathrm{obl}, A} = \min_\sigma \cOCRS^{\mathrm{fixed}, A}$. We leave open corner degeneration on $P_\F$, matroid OCRSs past $\frac{1}{4}$ ($S_8$~\cite{AminianNN2026}), and $k$-matchoids past $\frac{1}{e(k+1)}$~\cite{MacRuryNV2027}.
+  \item \textbf{Asymptotic pointwise ratio:} Is $\sup_{\F,\, x \in P_\F} (\cPIgen^{\mathrm{obl}, A} / \cOCRS^{\mathrm{obl}, A}) = O(1)$ across all downward-closed families (sharpening $\min\{2\sqrt{n} + 1,\, \min \rankplus(\Lambda^*)\}$), or can multi-layer non-additive gadgets drive the ratio to $\omega(1)$?
+\end{enumerate}
+
+\clearpage
+\appendix
+
+\section{Full Proofs for Section~\ref{sec:model} (Foundations and Duality)}
+\label{app:foundations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bern-eq}]
+\textbf{Part (1) --- Model~A:}
+For $(\le)$, take any $w \in \R_{\ge 0}^n \setminus \{0\}$ and set $D_i = w_i \mathrm{Bern}(x_i)$. For every $z \in P_\F \subseteq [0, 1]^n$, $\nu_i(z_i) = w_i \min(z_i, x_i) \le w_i x_i = \nu_i(x_i)$; hence $x$ is an ex-ante maximizer with $\ExAnte(D, x) = w^\top x > 0$, giving $\cPIgen^{\mathrm{obl}, A}(\F, x) \le \cPIBern^{\mathrm{obl}, A}(\F, x)$.
+
+For $(\ge)$, fix any independent nonnegative distribution $D = \prod_{i \in N} D_i$ having $x$ as an ex-ante maximizer with $\ExAnte(D, x) > 0$. For each $i \in N$, define the upper $x_i$-quantile $\theta_i$ and explicit tie-breaking probability (extending Lee and Singla~\cite{LeeS2018}):
+\[
+  \theta_i := \inf\{t \ge 0 : \Prb[V_i > t] \le x_i\}, \qquad
+  p_i^{\mathrm{tie}} := \begin{cases}
+    \dfrac{x_i - \Prb[V_i > \theta_i]}{\Prb[V_i = \theta_i]}, & \Prb[V_i = \theta_i] > 0, \\
+    0, & \Prb[V_i = \theta_i] = 0.
+  \end{cases}
+\]
+By right-continuity of $t \mapsto \Prb[V_i > t]$, we have $0 \le x_i - \Prb[V_i > \theta_i] \le \Prb[V_i = \theta_i]$ and hence $p_i^{\mathrm{tie}} \in [0, 1]$. Draw independent uniforms $U_i \sim \mathrm{Unif}[0, 1]$, set $E_i := \{V_i > \theta_i\} \cup \{V_i = \theta_i,\, U_i \le p_i^{\mathrm{tie}}\}$, and define $\widetilde{A}_i := \one_{E_i}$. Direct calculation gives $\Prb[\widetilde{A}_i = 1] = x_i$ and $\E[V_i \widetilde{A}_i] = \nu_i(x_i)$. Setting $w_i := \nu_i(x_i)/x_i \ge 0$ ensures $w^\top x = \ExAnte(D, x) > 0$.
+
+Given $\varepsilon > 0$, choose a Model-A Bernoulli policy $\pi_w \in \Pi_A$ attaining at least $(\cPIBern^{\mathrm{obl}, A}(\F, x) - \varepsilon) w^\top x$ on every $\sigma \in S_n$. Define $\widetilde{\pi} \in \Pi_A^{\mathrm{gen}}$ as follows: upon observing $(i, V_i)$ (including $V_i = 0$), sample $U_i$, compute $\widetilde{A}_i$, feed $(i, \widetilde{A}_i)$ to $\pi_w$, and follow its accept/reject decision. Because $\widetilde{A}_0, \dots, \widetilde{A}_{n-1}$ are independent $\mathrm{Bern}(x_i)$ and, conditional on $\widetilde{A}_i = 1$, $V_i$ is independent of $(\widetilde{A}_{-i}, \text{internal coins of } \pi_w)$ with mean $w_i$, we obtain for every $\sigma \in S_n$:
+\begin{align*}
+  \E\bigl[\ALG^{\widetilde{\pi}}(V, \sigma)\bigr]
+  &= \sum_{i \in N} \Prb_{\pi_w}[i \in S \mid \sigma, \widetilde{A}_i = 1] \cdot x_i \cdot \E[V_i \mid \widetilde{A}_i = 1] \\
+  &= \sum_{i \in N} w_i \Prb_{\pi_w}[i \in S \mid \sigma] \ge \bigl(\cPIBern^{\mathrm{obl}, A} - \varepsilon\bigr)\ExAnte(D, x).
+\end{align*}
+Letting $\varepsilon \to 0^+$ establishes Part~(1).
+
+\textbf{Part (2) --- Model~B:}
+For $(\le)$, take any strictly positive $w \in \R_{>0}^n$; then $D_i = w_i \mathrm{Bern}(x_i)$ satisfies $V_i > 0$ if and only if $A_i = 1$, hence $\Pi_B^{\mathrm{gen}}$ and $\Pi_B$ observe identical sequences. Since $w \mapsto \max_{R \in \cR_B} \min_{\sigma} \frac{\sum_i w_i q_{\sigma, i}(R)}{w^\top x}$ is continuous on $\R_{\ge 0}^n \setminus \{0\}$, its infimum over the dense subset $\R_{>0}^n$ equals $\cPIBern^{\mathrm{obl}, B}(\F, x)$.
+For $(\ge)$ on $\cD_+(x)$, $\Prb[V_i > 0] \ge x_i$ implies $\theta_i \ge 0$, and whenever $\theta_i = 0$ we have $x_i = \Prb[V_i > 0]$ and hence $p_i^{\mathrm{tie}} = 0$; therefore $E_i \subseteq \{V_i > 0\}$ almost surely. The coupled policy $\widetilde{\pi} \in \Pi_B^{\mathrm{gen}}$ inspects only arrivals with $V_i > 0$, samples $U_i$ to check $E_i$, and silently ignores arrivals in $\{V_i > 0\} \setminus E_i$, feeding $\pi_w$ the exact induced subsequence $\sigma|_{\{i : \widetilde{A}_i = 1\}}$ without observing zero realizations.
+
+For the global polytope equality over all independent nonnegative distributions $D$, set $x'_i := \min(x_i, \Prb[V_i > 0])$. Because $\F$ is downward-closed, $0 \le x' \le x \in P_\F$ implies $x' \in P_\F$; truncating zero mass preserves $\nu_i(x'_i) = \nu_i(x_i)$, ensuring that $x'$ is also ex-ante optimal for $D$ with $D \in \cD_+(x')$ on $\supp(x')$. Applying the zero-coordinate reduction from Section~\ref{sec:model} to drop all $i \notin \supp(x')$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank1-dual}]
+For any finite ground set $N$ and reveal model $M \in \{A, B\}$, every decision node of an online algorithm records the exact history of past observations and past accept/reject decisions. Consequently, the underlying extensive-form decision problem satisfies perfect recall. Kuhn's theorem and the sequence-form representation therefore establish a bijection between adaptive randomized behavior policies $\Pi_M$ and the compact convex realization-plan polytope $\cR_M$, on which each selection probability $q_{\sigma, i}(R)$ is linear.
+
+Equation~\eqref{eq:ocrs-dual} follows immediately from strong LP duality applied to $\max \{c : R \in \cR_M,\ q_{\sigma, i}(R) \ge c x_i \text{ for all } \sigma, i\}$.
+For~\eqref{eq:pi-dual}, fix any $w \in \R_{\ge 0}^n$ with $w^\top x = 1$. The inner zero-sum game
+\[
+  \max_{R \in \cR_M} \min_{\sigma \in S_n} \sum_{i \in N} w_i q_{\sigma, i}(R)
+\]
+is bilinear over compact convex sets $\cR_M$ and $\Delta(S_n)$; von Neumann's minimax theorem equates it to $\min_{\mu \in \Delta(S_n)} F_M(\mu w^\top)$. Taking the outer infimum over $w$ yields~\eqref{eq:pi-dual}. The chain of inequalities follows because $\{\mu w^\top\}$ is a subset of all normalized nonnegative matrices and contains every single-row matrix $\mathbf{e}_\sigma w^\top$, whose minimum over $w$ equals $\cOCRS^{\mathrm{fixed}, M}(\F, x, \sigma)$ by fixed-order duality~\cite{LeeS2018}.
+\end{proof}
+
+\section{Full Proofs for Section~\ref{sec:model-a} (Model-A Equivalence)}
+\label{app:model-a-eq}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n3-eq}]
+For $n \le 2$, the first arrival uniquely determines $\sigma$. Let $n = 3$ and $c := \min_{\sigma \in S_3} \cOCRS^{\mathrm{fixed}, A}(\F, x, \sigma)$. If $c = 1$, then every element with $x_i > 0$ must be accepted whenever active, forcing $N \in \F$ and trivially giving selectability~$1$. Assume $c < 1$. For each $\sigma = (\sigma_1, \sigma_2, \sigma_3) \in S_3$, fix a known-order $c$-selectable scheme $\pi_\sigma$ and let $p^\sigma := \Prb_{\pi_\sigma}[\sigma_1 \in S \mid \sigma_1 \in A] \in [c, 1]$. Define the Model-A oblivious policy $\pi^*$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Step 1:} Observe $(\sigma_1, A_{\sigma_1})$. If $A_{\sigma_1} = 1$, physically accept $\sigma_1$ with probability $c$; otherwise reject.
+  \item \emph{Step 2:} Upon observing $\sigma_2$, the entire permutation $\sigma = (\sigma_1, \sigma_2, \sigma_3)$ is uniquely identified. Construct a virtual step-1 history $\widetilde{h}_1$: if $A_{\sigma_1} = 0$, set $\widetilde{h}_1 = ((\sigma_1, 0, 0))$; if $\sigma_1$ was physically accepted, set $\widetilde{h}_1 = ((\sigma_1, 1, 1))$; if $A_{\sigma_1} = 1$ and $\sigma_1$ was physically rejected (conditional probability $1 - c > 0$), independently set $\widetilde{h}_1 = ((\sigma_1, 1, 1))$ with probability $\frac{p^\sigma - c}{1 - c} \in [0, 1]$ and $\widetilde{h}_1 = ((\sigma_1, 1, 0))$ otherwise. Execute $\pi_\sigma$ from virtual state $\widetilde{h}_1$ at steps~2 and~3.
+\end{itemize}
+The virtual step-1 acceptance probability is $c + (1 - c)\frac{p^\sigma - c}{1 - c} = p^\sigma$, so the virtual state distribution entering step~2 matches $\pi_\sigma$ identically. Because the physically accepted set is always a subset of the virtually accepted set, feasibility follows from downward closure, and every element achieves selectability at least $c$ under every $\sigma \in S_3$. Theorem~\ref{thm:rank1-dual} gives equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:part-eq}]
+Partition blocks decouple independently, reducing to a single rank-1 matroid $U_{1, m}$ with $\sum_{i=0}^{m-1} x_i \le 1$. Placing $e^* \in \arg\min_i x_i$ last in $\sigma^*$ forces any $c$-selectable OCRS to satisfy $c \le 1 - c(\|x\|_1 - x_{e^*})$, namely $c \le c^* := \frac{1}{1 + \|x\|_1 - \min_i x_i}$. Conversely, under Model~A (adapting Alaei's residual-mass scheme~\cite{Alaei2014}), when an active element $e$ arrives and no prior element has been accepted, the algorithm observes the exact set $H \subseteq N \setminus \{e\}$ of previously arrived (active or inactive) elements and accepts $e$ with conditional probability $q(H, e) := \frac{c^*}{1 - c^* \sum_{u \in H} x_u}$. Because $\sum_{u \in H} x_u \le \|x\|_1 - \min_i x_i = \frac{1 - c^*}{c^*}$, we have $q(H, e) \in [0, 1]$ on every prefix of every permutation $\sigma$, and induction on arrival position $r \in \{1, \dots, m\}$ shows $\Prb[e \in S \mid \sigma] = c^* x_e$ identically.
+\end{proof}
+
+\section{Full Proofs for Section~\ref{sec:model-a} (Three-Pillar Model-A Separation)}
+\label{app:model-a-sep}
+
+\begin{lemma}[Concave Simplex-Partition Certification]
+\label{lem:concave-part}
+Suppose the closed simplex $\Delta_n = \{u \in \R_{\ge 0}^n : \sum_i u_i = 1\} \subset \R_{\ge 0}^n$ is partitioned into two full-dimensional closed simplices $S_A, S_B$ separated by a nonzero, non-constant hyperplane $h \in \R^n$ passing through $n - 2$ vertices of $\Delta_n$ (bisecting a single edge), meaning $S_A \subset \{h^\top u \ge 0\}$, $S_B \subset \{h^\top u \le 0\}$, and the projected $(n-1)$-dimensional volumes onto the first $n - 1$ coordinates satisfy $\mathrm{Vol}_{n-1}(S_A), \mathrm{Vol}_{n-1}(S_B) > 0$ and $\mathrm{Vol}_{n-1}(S_A) + \mathrm{Vol}_{n-1}(S_B) = \frac{1}{(n-1)!}$. If explicit policies $\pi_A, \pi_B \in \Pi_A$ satisfy
+\[
+  \min_{v \in \VertSet(S_\ell)} \min_{\sigma \in S_n} \sum_{i=0}^{n-1} v_i \frac{\Prb_{\pi_\ell}[i \in S \mid \sigma]}{x_i} \ge c_{\mathrm{LB}} \qquad (\ell \in \{A, B\}),
+\]
+then $\cPIgen^{\mathrm{obl}, A}(\F, x) = \cPIBern^{\mathrm{obl}, A}(\F, x) \ge c_{\mathrm{LB}}$.
+\end{lemma}
+
+\begin{proof}
+Since $S_A, S_B \subseteq \Delta_n$ have disjoint interiors and projected $(n-1)$-dimensional volumes summing to $\mathrm{Vol}_{n-1}(\Delta_n)$, we have $S_A \cup S_B = \Delta_n$. For any $w \in \R_{\ge 0}^n \setminus \{0\}$, the normalized ex-ante vector $u_i := w_i x_i / (w^\top x)$ lies in some $S_\ell$. The function $g_\ell(u') := \min_{\sigma \in S_n} \sum_i u'_i (\Prb_{\pi_\ell}[i \in S \mid \sigma]/x_i)$ is concave on the convex set $S_\ell$, hence attains its minimum at a vertex of $S_\ell$, giving at least $c_{\mathrm{LB}}$. Theorem~\ref{thm:bern-eq}(1) lifts this bound to all general independent distributions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ks4}]
+\textbf{Upper bound $\cOCRS^{\mathrm{obl}, A} \le \frac{39}{55}$.} Let $\pi \in \Pi_A$ be any $c$-selectable oblivious OCRS. Examine the accepted subset $S_{12} \subseteq \{1, 2\}$ after prefix $(2, 1)$, with prefix selectabilities $\tilde{r}_1, \tilde{r}_2 \ge c$, pair probability $p_{\{1,2\}} := \Prb[S_{12} = \{1, 2\}]$, singleton probability $p_{\mathrm{sing}} := \Prb[|S_{12}| = 1] = \tilde{r}_1 x_1 + \tilde{r}_2 x_2 - 2 p_{\{1,2\}}$, and empty probability $p_\emptyset := \Prb[S_{12} = \emptyset] = 1 - (\tilde{r}_1 x_1 + \tilde{r}_2 x_2) + p_{\{1,2\}}$. By causality, $S_{12}$ has identical distribution across both continuations $(2, 1, 0, 3)$ and $(2, 1, 3, 0)$. Conditioning on $S_{12}$: $\{1, 2\}$ allows only $0$; $|S_{12}| = 1$ makes $\{0, 3\}$ rank-1 exclusive; $\emptyset$ allows $\{0, 3\}$ jointly. Hence on $(2, 1, 0, 3)$ and $(2, 1, 3, 0)$ with suffix selectabilities $\ge c$:
+\begin{align*}
+  x_0 r_0^{(03)} + r_3^{(03)} &\le x_0 p_{\{1,2\}} + p_{\mathrm{sing}} + (1 + x_0) p_\emptyset \implies 16 c + 3 p_{\{1,2\}} \le 12, \\
+  r_0^{(30)} + x_3 r_3^{(30)} &\le p_{\{1,2\}} + p_{\mathrm{sing}} + (1 + x_3) p_\emptyset \implies 23 c - 6 p_{\{1,2\}} \le 15,
+\end{align*}
+upon substituting $x = (\frac{1}{3}, \frac{2}{3}, \frac{2}{3}, \frac{2}{3})$. Adding twice the first inequality to the second cancels $p_{\{1,2\}}$ and gives $55c \le 39$; hence $c \le \frac{39}{55}$. The exact rational primal policy printed in Appendix~\ref{app:policies-ks4} and a $3$-row sparse dual verify $\cOCRS^{\mathrm{obl}, A} = \frac{39}{55}$.
+
+\textbf{Lower bound $\cPIgen^{\mathrm{obl}, A} \ge \frac{21}{29}$ and matching upper bound.} Bisect $\Delta_4$ along $h = (1, 0, 0, -\frac{3}{4})$ (edge intersection $m_{03} = (\frac{3}{7}, 0, 0, \frac{4}{7})$) into $S_A = \operatorname{conv}(e_0, e_1, e_2, m_{03})$ and $S_B = \operatorname{conv}(m_{03}, e_1, e_2, e_3)$ (projected volumes $\frac{2}{21} + \frac{1}{14} = \frac{1}{6}$). The two explicit rational policies $\pi_A, \pi_B$ in Appendix~\ref{app:policies-ks4} are verified over all $4! \times 2^4 = 384$ states to attain $\frac{21}{29}$ on every vertex, yielding $\cPIgen^{\mathrm{obl}, A} \ge \frac{21}{29}$ by Lemma~\ref{lem:concave-part}. Conversely, on the single permutation $(2, 1, 3, 0)$, combining $23c - 6p_{\{1,2\}} \le 15$ with $c \le r_3^{(30)} \le 1 - p_{\{1,2\}}$ yields $29c \le 21$, matching $\frac{21}{29}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tp5}]
+\textbf{Upper bound $\cOCRS^{\mathrm{obl}, A} \le \frac{8}{13}$.} After prefix $(0, 3, 4)$, let $S_{034} \subseteq \{0, 3, 4\}$ have pair probabilities $p_{03}, p_{04}, p_{34}$, singleton probabilities $s_0, s_3, s_4$, empty probability $s_\emptyset$, and prefix selectabilities $\tilde{r}_0, \tilde{r}_3, \tilde{r}_4 \ge c$. On suffixes $(0,3,4,1,2)$ and $(0,3,4,2,1)$ with $x_1 = x_2 = \frac{1}{5}$:
+\[
+  \tfrac{1}{5} r_1^{(12)} + r_2^{(12)} \le \tfrac{1}{5} s_3 + s_0 + s_4 + \tfrac{6}{5} s_\emptyset, \qquad
+  r_1^{(21)} + \tfrac{1}{5} r_2^{(21)} \le s_3 + \tfrac{1}{5} s_0 + s_4 + \tfrac{6}{5} s_\emptyset.
+\]
+Summing both inequalities cancels $p_{03}$ identically, leaving
+\[
+  \tfrac{1}{5} r_1^{(12)} + r_2^{(12)} + r_1^{(21)} + \tfrac{1}{5} r_2^{(21)} + \tfrac{6}{5}(\tilde{r}_0 x_0 + \tilde{r}_3 x_3) + \tfrac{2}{5}\tilde{r}_4 x_4 + \tfrac{4}{5}(p_{04} + p_{34}) \le \tfrac{12}{5}.
+\]
+By step-by-step online independence during prefix $(0, 3, 4)$, $\{0 \in S_{034}\}$ is decided before $A_3$ is revealed, implying $p_{03} \le \tilde{r}_0 x_0 x_3 = \frac{1}{4}\tilde{r}_0$; similarly $\{S \cap \{0, 3\} = \emptyset\}$ is decided before $A_4$, implying $s_4 \le \frac{3}{5}(1 - \frac{1}{2}\tilde{r}_0 - \frac{1}{2}\tilde{r}_3 + p_{03})$. Hence $p_{04} + p_{34} = \frac{3}{5}\tilde{r}_4 - s_4 \ge \frac{3}{5}\tilde{r}_4 - \frac{3}{5} + \frac{3}{20}\tilde{r}_0 + \frac{3}{10}\tilde{r}_3$. Substituting into the summed inequality gives all positive coefficients on selectabilities and yields $\frac{117}{25} c \le \frac{72}{25}$; thus $c \le \frac{8}{13}$.
+
+\textbf{Lower bound $\cPIgen^{\mathrm{obl}, A} \ge \frac{5}{8}$ and matching fixed-order dual.} Bisect $\Delta_5$ along $h = (0, 1, -1, 0, 0)$ using the exact automorphism $(0 \leftrightarrow 3, 1 \leftrightarrow 2, 4 \leftrightarrow 4)$ (projected volumes $\frac{1}{48} + \frac{1}{48} = \frac{1}{24}$). The exact rational policy $\pi_+$ (printed in Appendix~\ref{app:policies-tp5}) and its mirror $\pi_-$ achieve $\frac{5}{8}$ across all $5! \times 2^5 = 3{,}840$ states, while the OCRS primal in Appendix~\ref{app:policies-tp5} achieves $\frac{8}{13}$. Conversely, on the single fixed permutation $(0, 3, 4, 1, 2)$, we expand the first suffix inequality $\frac{1}{5} r_1 + r_2 \le \frac{1}{5} s_3 + s_0 + s_4 + \frac{6}{5} s_\emptyset$. This cancels $p_{03}$ and $p_{34}$ identically and gives $\frac{1}{5} r_1 + r_2 + \frac{1}{10} r_0 + \frac{1}{2} r_3 + \frac{3}{25} r_4 + \frac{4}{5} p_{04} \le \frac{6}{5}$, which implies $\frac{48}{25} c \le \frac{6}{5}$ and thus $c \le \frac{5}{8}$ (equivalently certified by the $w^\top x = 1$-normalized single-permutation dual $w = (\frac{5}{48}, \frac{25}{48}, \frac{125}{48}, \frac{25}{48}, \frac{5}{48})$ via exact tree-DP).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k23m}]
+\textbf{Upper bound $\cOCRS^{\mathrm{obl}, A} \le \frac{1}{2}$.} After prefix $(3, 2, 4)$, let $s_3 := \frac{1}{2}\tilde{r}_3 - p_{23}$ and $s_4 := \frac{1}{2}\tilde{r}_4 - p_{24}$. On suffixes $(3,2,4,0,1)$ and $(3,2,4,1,0)$ ($x_0 = x_1 = \frac{1}{4}$):
+\[
+  \tfrac{1}{4} r_0^{(01)} + r_1^{(01)} \le 1 - \tfrac{1}{2}\tilde{r}_2 - \tfrac{3}{4} s_4, \qquad
+  r_0^{(10)} + \tfrac{1}{4} r_1^{(10)} \le 1 - \tfrac{1}{2}\tilde{r}_2 - \tfrac{3}{4} s_3.
+\]
+Adding $\frac{1}{3}$ times the first inequality and $\frac{1}{6}$ times the second yields
+\[
+  \tfrac{1}{12} r_0^{(01)} + \tfrac{1}{6} r_0^{(10)} + \tfrac{1}{3} r_1^{(01)} + \tfrac{1}{24} r_1^{(10)} \le \tfrac{1}{2} - \tfrac{1}{4}\tilde{r}_2 - \tfrac{1}{8}\tilde{r}_4 - \tfrac{1}{16}\tilde{r}_3 + \tfrac{1}{4} p_{24} + \tfrac{1}{8} p_{23}.
+\]
+After step~2, event $E = \{2 \in S, 3 \notin S\}$ is irrevocably determined and independent of $A_4$. Since $\{3, 4\}$ cannot both be selected, $\Prb[E] = \frac{1}{2}\tilde{r}_2 - p_{23}$ and $\{S_{324} = \{2, 4\}\} \subseteq E \cap \{A_4 = 1\}$, giving $p_{24} \le x_4(\frac{1}{2}\tilde{r}_2 - p_{23}) = \frac{1}{4}\tilde{r}_2 - \frac{1}{2} p_{23}$. Thus $\frac{1}{4}p_{24} + \frac{1}{8}p_{23} \le \frac{1}{16}\tilde{r}_2$ ($p_{23}$ cancels exactly), leaving $1 \cdot c \le \frac{1}{2}$.
+
+\textbf{Lower bound $\cPIgen^{\mathrm{obl}, A} \ge \frac{22}{43}$ and matching fixed-order dual.} Bisect $\Delta_5$ along $h = (1, -1, 0, 0, 0)$ with automorphism $(0 \leftrightarrow 1, 3 \leftrightarrow 4, 2 \leftrightarrow 2)$ (projected volumes $\frac{1}{48} + \frac{1}{48} = \frac{1}{24}$). The exact policy $\pi_+$ (printed in Appendix~\ref{app:policies-k23m}) and its mirror $\pi_-$ certify $\ge \frac{22}{43}$ across all $3{,}840$ states (while the OCRS primal achieves $\frac{1}{2}$), and the $w^\top x = 1$-normalized single-permutation dual $w = (\frac{40}{43}, \frac{64}{43}, \frac{16}{43}, \frac{6}{43}, \frac{12}{43})$ on $(2,3,4,0,1)$ certifies $\min_\sigma \cOCRS^{\mathrm{fixed}, A} \le \frac{22}{43}$ via exact tree-DP.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:directsum}]
+For OCRS, place all $n_0$ elements of copy~$1$ as a prefix before copies $2, \dots, r$. Any overall $c$-selectable policy then induces a $c$-selectable Model-A policy on copy~$1$, forcing $\cOCRS^{\mathrm{obl}, A} \le c_1$; running the optimal base OCRS independently on each copy achieves $c_1$. For ex-ante PI, by Theorem~\ref{thm:bern-eq}(1) fix any $w = (w^{(1)}, \dots, w^{(r)}) \ge 0$; running each copy's optimal oblivious policy for $w^{(j)}$ independently (observing only arrivals in copy~$j$) achieves $\ge c_2 (w^{(j)})^\top x_0$ under every interleaved permutation, summing to $\ge c_2 w^\top x_0^{\oplus r}$. Setting $w^{(2)} = \dots = w^{(r)} = 0$ gives the matching upper bound $\le c_2$.
+\end{proof}
+
+\section{Full Proofs for Section~\ref{sec:blowup} (Connected Amplification and Non-Cyclic Collapse)}
+\label{app:blowup}
+
+\begin{lemma}[Block Cauchy--Schwarz Selectability Bound]
+\label{lem:block-cs}
+Let $B_i$ be a block of $s \ge 1$ elements each independently active with probability $\frac{1}{2}$, and let $S_P \subseteq A \cap B_i$ be the accepted subset produced by any adaptive randomized policy. Let $E_i := \{S_P \cap B_i \ne \emptyset\}$ and $p_i := \Prb[E_i]$. Then
+\[
+  \frac{2}{s}\E\bigl[|S_P \cap B_i|\bigr] \;\le\; p_i + \frac{1}{2\sqrt{s}}.
+\]
+In particular, if every $e \in B_i$ has selectability at least $c$, then $p_i \ge c - \frac{1}{2\sqrt{s}}$.
+\end{lemma}
+
+\begin{proof}
+Let $N_i := |A \cap B_i| \sim \mathrm{Bin}(s, \frac{1}{2})$, which has mean $\frac{s}{2}$ and variance $\frac{s}{4}$. Since $|S_P \cap B_i| \le N_i \one_{E_i}$ deterministically on every sample path, Cauchy--Schwarz on centered variables gives
+\begin{align*}
+  \E[|S_P \cap B_i|] \le \E[N_i \one_{E_i}]
+  &= \frac{s}{2} p_i + \operatorname{Cov}(N_i, \one_{E_i}) \\
+  &\le \frac{s}{2} p_i + \sqrt{\operatorname{Var}(N_i)\operatorname{Var}(\one_{E_i})}
+  = \frac{s}{2} p_i + \sqrt{\frac{s}{4} p_i(1-p_i)} \le \frac{s}{2} p_i + \frac{\sqrt{s}}{4}.
+\end{align*}
+Dividing by $\frac{s}{2}$ yields the claim.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:arc-dom}]
+We first show that if $I, J \subseteq \Z_m$ are two intersecting contiguous cyclic arcs of length at most $r \le m/2$, then $I \cap J$ is a single contiguous cyclic arc. Indeed, if $I \cap J$ consisted of two disconnected components, then $I \cup J = \Z_m$ and $|I \cap J| \ge 2$, forcing $|I| + |J| = |I \cup J| + |I \cap J| \ge m + 2 > 2r$, a contradiction.
+By induction on the finite cardinality $|T(U)| \ge 1$, every intermediate intersection is a contiguous arc of length $\le r$, so $\overline{U} := \bigcap_{j \in T(U)} A_j$ is a single contiguous arc of length $L \le r$ satisfying $U \subseteq \overline{U}$ and $T(\overline{U}) = T(U)$. Moreover, if $I^*$ is any inclusion-minimal contiguous arc of length $\le r$ containing $U$, both endpoints of $I^*$ must lie in $U$; for every $j \in T(U)$, $I^* \cap A_j$ is connected (since $|I^*| + |A_j| \le 2r \le m$) and contains both endpoints of $I^*$, forcing $I^* \subseteq A_j$. Thus $I^* \subseteq \overline{U}$, and minimality forces $I^* = \overline{U}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycarc-asymp}]
+\textbf{Part (1) --- Exact Oblivious OCRS Bounds.}
+Let $c^* := c^*(k) = \frac{2k^2}{8k^2 - 5k + 1}$.
+\emph{Primal lower bound ($\ge c^*$ for all $k \ge 2, s \ge 1$ and all $(2k(s+1))!$ orders):}
+Before arrivals, sample $U = \emptyset$ with probability $p_0 = 1 - 2c^*$ and each full length-$k$ arc $A_j$ ($j \in \Z_{2k}$) with probability $c^*/k$ (total probability $1 - 2c^* + 2k(c^*/k) = 1$). Accept every active prefix element $e \in B_i$ if and only if $i \in U$; since each block belongs to $k$ arcs $A_j$, its selectability is $k(c^*/k) = c^*$. On the tails (ignoring all prefix positions and bits): if $U = A_j$, accept $t_j$ if and only if active; if $U = \emptyset$, run Theorem~\ref{thm:part-eq}'s Model-A Alaei rank-1 OCRS on the $2k$ tails ($y_j = \frac{1}{2k}$), guaranteeing selectability $\frac{1}{2 - 1/(2k)}$ on every tail order. Total tail selectability is $\frac{c^*}{k} + \frac{1 - 2c^*}{2 - 1/(2k)} = c^*$ identically.
+
+\emph{Sample-path dual upper bound ($\le c^* + \frac{(2k-1)^2}{2(8k^2-5k+1)\sqrt{s}}$):}
+Fix any prefix order $\tau_P$ preceding all $2k$ tails and consider the $2k$ cyclic tail shifts $\sigma_r = (\tau_P, t_r, t_{r+1}, \dots, t_{r+2k-1})$ ($r \in \Z_{2k}$). Assign prefix-block dual weight $\alpha := \frac{(2k-1)^2}{4k^3} c^*$ to each block $B_i$, and in each shift $\sigma_r$ assign tail weights $c^*$ to tail positions $1, \dots, 2k-1$ and $2k c^*$ to the final tail position $2k$. Check normalization:
+\[
+  2k \alpha + \frac{1}{2k}\bigl((2k-1)c^* + 2k c^*\bigr) = \frac{(2k-1)^2 + k(4k-1)}{2k^2} c^* = \frac{8k^2 - 5k + 1}{2k^2} c^* = 1.
+\]
+Fix any realized prefix history $h_P$ (identical in distribution across all $\sigma_r$ by causality) with block-support $U = U(S_P)$, and let $L := |\overline{U}| \in \{0, \dots, k\}$ by Lemma~\ref{lem:arc-dom} (with $\overline{\emptyset} = \emptyset, L = 0$). Conditional on $h_P$, the residual tail constraint is rank-1 on $T(U) = T(\overline{U})$, so even an oracle-informed tail policy cannot exceed the known-order Bellman optimum $V_{\mathrm{tail}}(\sigma_r, U)$.
+If $L = 0$, then $V_{\mathrm{tail}}(\sigma_r, \emptyset) = c^*$ on every shift. If $1 \le L \le k$, then $|T(\overline{U})| = t := k - L + 1$: in $t$ shifts the final tail position falls in $T(\overline{U})$ (giving Bellman value $c^*$), while in $2k - t$ shifts every compatible tail has weight $c^*$ (giving $c^*(1 - (1 - \frac{1}{2k})^t)$). Hence
+\[
+  \alpha |U| + \frac{1}{2k}\sum_{r=0}^{2k-1} V_{\mathrm{tail}}(\sigma_r, U) \le c^* + \alpha L - \frac{k + L - 1}{2k}\left(1 - \frac{1}{2k}\right)^{k - L + 1} c^*.
+\]
+Define $g(L) := \frac{k+L-1}{L}(1 - \frac{1}{2k})^{k-L+1}$ for $1 \le L \le k$. For $1 \le L \le k - 1$,
+\[
+  \frac{g(L)}{g(L+1)} = \left(1 + \frac{k-1}{L(k+L)}\right)\left(1 - \frac{1}{2k}\right) \ge 1 \iff L(k + L) \le (k - 1)(2k - 1),
+\]
+which holds with exact equality at $L = k - 1$ and strictly for $1 \le L \le k - 2$. Therefore $g(1) > \dots > g(k-1) = g(k) = \frac{(2k-1)^2}{2k^2} = \frac{2k\alpha}{c^*}$, establishing the pointwise bound $\le c^*$ for every feasible $U$. Taking expectations over $h_P$ and applying Lemma~\ref{lem:block-cs} to each block $B_i$ yields
+\[
+  2k\alpha\left(c - \frac{1}{2\sqrt{s}}\right) + (1 - 2k\alpha) c \le c^* \implies c \le c^* + \frac{k\alpha}{\sqrt{s}} = c^* + \frac{(2k-1)^2}{2(8k^2-5k+1)\sqrt{s}}.
+\]
+
+\textbf{Part (2) --- Non-Cyclic Collapse.}
+On $\sigma_{\mathrm{NC}} = (\tau_P, L, H)$ with $m := \lfloor \sqrt{k} \rfloor \ge 2$, assign block ex-ante weight $\frac{1}{4k}$ (item weight $\frac{1}{2ks}$), light tail weight $v_L = \frac{1}{4}$, and heavy tail weight $v_H = \frac{k}{2m} \ge 1 > \frac{1}{4}$. Total ex-ante value is $\ExAnte = \frac{1}{2} + \frac{2k-m}{8k} + \frac{1}{4} = 1 - \frac{m}{8k}$.
+For real lattice points $\xi_r := \frac{2kr}{m}$ (spacing $\delta := \frac{2k}{m}$), $h_r = \lfloor \xi_r \rfloor$ lies in any cyclic interval $\{a, \dots, a+t-1\} \pmod{2k}$ if and only if $\xi_r \in [a, a+t) \pmod{2k}$, so the number of heavy tails in any contiguous $t$-tail arc satisfies $n_H(t) \le \lceil \frac{mt}{2k} \rceil < \frac{mt}{2k} + 1$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For $U = \emptyset$: $V_H(\emptyset) = \frac{k}{2m}(1 - (1 - \frac{1}{2k})^m) \le \frac{1}{4}$. Each backward step through a light tail of weight $\frac{1}{4}$ applies the convex update $V \mapsto \frac{1}{2k}\cdot\frac{1}{4} + (1 - \frac{1}{2k})V$, preserving $V_{\mathrm{tail}}(\sigma_{\mathrm{NC}}, \emptyset) \le \frac{1}{4}$.
+  \item For $U \ne \emptyset$ with $\ell = |\overline{U}| \in \{1, \dots, k\}$ and $t = k - \ell + 1$: $V_H(U) \le v_H \frac{n_H(t)}{2k} = \frac{n_H(t)}{4m} \le \frac{t}{8k} + \frac{1}{4m}$. If $V_H(U) > \frac{1}{4}$, the optimal stopping rule skips all light tails, giving $V_{\mathrm{tail}} = V_H(U) \le \frac{t}{4k} + \frac{1}{4m}$; if $V_H(U) \le \frac{1}{4}$, accepting light tails adds at most $\frac{1}{4}\cdot\frac{n_L}{2k} \le \frac{t}{8k}$, again giving $V_{\mathrm{tail}}(\sigma_{\mathrm{NC}}, U) \le \frac{t}{4k} + \frac{1}{4m}$. Adding prefix weight $\frac{|U|}{4k} \le \frac{\ell}{4k}$ gives $\frac{|U|}{4k} + V_{\mathrm{tail}}(\sigma_{\mathrm{NC}}, U) \le \frac{1}{4} + \frac{1}{4k} + \frac{1}{4m}$.
+\end{itemize}
+Applying Lemma~\ref{lem:block-cs} adds $\frac{1}{2}\cdot\frac{1}{2\sqrt{s}} = \frac{1}{4\sqrt{s}}$; dividing by $\ExAnte = 1 - \frac{m}{8k}$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blowup-c4}]
+Instantiating Theorem~\ref{thm:cycarc-asymp}(1) at $k = 2$ yields $\frac{8}{23} \le \cOCRS^{\mathrm{obl}, A}(\F_{2, s}, x^{(2, s)}) \le \frac{8}{23} + \frac{9}{46\sqrt{s}}$ for all $s \ge 1$.
+For the fixed-order upper bound, consider $\sigma^* = (\tau_P, t_0, t_1, t_2, t_3)$ with block ex-ante weights $w_P = (\frac{12}{97}, \frac{12}{97}, \frac{12}{97}, \frac{7}{97})$ (total $\frac{43}{97}$) and tail ex-ante weights $w_T = (\frac{11}{97}, \frac{11}{97}, \frac{16}{97}, \frac{16}{97})$ (total $\frac{54}{97}$, item weights $v_j = 4 w_{T, j}$). Direct backward Bellman evaluation on all $9$ feasible states $U \in \{\emptyset, \{i\}, \{i, i+1\}\}$ verifies $\sum_{i \in U} w_{P, i} + V_{\mathrm{tail}}(\sigma^*, U) \le \frac{35}{97}$ (tight on all states except $\{1\}$, which yields $\frac{125}{388} < \frac{35}{97}$). By Lemma~\ref{lem:block-cs}, any policy on $\sigma^*$ attains at most $\frac{35}{97} + \frac{43/97}{2\sqrt{s}} = \frac{35}{97} + \frac{43}{194\sqrt{s}}$.
+
+For the universal ex-ante PI lower bound $\cPIgen^{\mathrm{obl}, A}(\F_{2, s}, x^{(2, s)}) \ge \frac{35}{97}$ across \emph{all} finite $s \ge 1$ and \emph{all} $(4s+4)!$ orders, apply Theorem~\ref{thm:bern-eq}(1) and aggregate any normalized Bernoulli weights into $u \in \Delta_8$ via $u_i := \frac{1}{2}\sum_{e \in B_i} w_e$ ($i \in \Z_4$) and $u_{4+j} := \frac{1}{4} w_{t_j}$ ($j \in \Z_4$). Sorting the four tail weights into a $0$-indexed cone ordering $\tau = (\tau_0, \tau_1, \tau_2, \tau_3)$ with $u_{4+\tau_0} \le u_{4+\tau_1} \le u_{4+\tau_2} \le u_{4+\tau_3}$ places $u$ in the $7$-simplex $S_\tau$, spanned by $e_0, e_1, e_2, e_3$ and the four suffix averages $\frac{1}{4-k}\sum_{j=k}^3 e_{4+\tau_j}$ via
+\[
+  u = \sum_{i=0}^3 u_i e_i + \sum_{k=0}^3 (4-k)(u_{4+\tau_k} - u_{4+\tau_{k-1}}) \cdot \frac{1}{4-k}\sum_{j=k}^3 e_{4+\tau_j} \qquad (u_{4+\tau_{-1}} := 0).
+\]
+The order-$8$ dihedral group $D_4 = \langle R, F \rangle$ ($R: B_i \mapsto B_{i+1}, t_j \mapsto t_{j+1}$; $F: B_i \mapsto B_{-i}, t_j \mapsto t_{3-j}$) preserves every $M_j$ and $x^{(2, s)}$, acting freely on the $24$ orderings $\tau \in S_4$ with exactly $3$ orbits represented by $(0,1,2,3)$, $(0,2,1,3)$, and $(1,0,2,3)$ (classified by the index of $\opp(\tau_0)$, where $\opp(j) := (j + 2) \bmod 4$). For each representative, a \texttt{Pre-Sample-$U$ + Rank-1-on-$T(U)$} policy samples $U$ before arrivals from Table~\ref{tab:blowup-policies} and accepts active $e \in B_i$ if and only if $i \in U$. This attains exact prefix payoff $\sum_i u_i \Prb[i \in U]$ for arbitrary heterogeneous block weights and arbitrary interleaving, while running a rank-1 stopping rule on $T(U)$ using only tail identities and $\sigma|_T \in S_4$. Simulating all $8$ vertices $\times 24$ tail permutations $\times 16$ active tail masks over exact rationals certifies minima $\frac{35}{97}$, $\frac{175}{478}$, and $\frac{35}{97}$ (Appendix~\ref{app:policies-blowup}). Finally, $\frac{8}{23} + \frac{9}{46\sqrt{s}} < \frac{35}{97}$ holds if and only if $\sqrt{s} > \frac{9 \cdot 97}{2 \cdot 29} = \frac{873}{58}$, which holds for every integer $s \ge 227$.
+\end{proof}
+
+\section{Full Proofs for Section~\ref{sec:model-b} (Model-B Global Tightness)}
+\label{app:model-b}
+
+\begin{proof}[Proof of Theorem~\ref{thm:modelb-rank1}]
+\textbf{Part (1):} Fix any $x \in P_{U_{1, n}}$ ($\sum_i x_i \le 1$) and any independent nonnegative $D = \prod_i D_i$ with $\ExAnte(D, x) > 0$ (allowing arbitrary zero atoms). Set static threshold $\tau := \frac{1}{2}\ExAnte(D, x) > 0$ and accept the first arrival with $V_i \ge \tau$. Because $\tau > 0$, this rule belongs to $\Pi_B^{\mathrm{gen}}$ and is order-oblivious. Let $q$ be the probability that some item is selected. We combine Samuel-Cahn's single-threshold decomposition~\cite{SamuelCahn1984} with the top-$x_i$ quantile event $E_i$ from Theorem~\ref{thm:bern-eq}; since $(V_i - \tau)^+ \ge (V_i - \tau)\one_{E_i}$, every $\sigma \in S_n$ satisfies:
+\begin{align*}
+  \E[\ALG(V, \sigma)]
+  &\ge q\tau + (1 - q)\sum_{i=0}^{n-1} \E[(V_i - \tau)^+] \\
+  &\ge q\tau + (1 - q)\Bigl(\ExAnte(D, x) - \tau \sum_{i=0}^{n-1} x_i\Bigr) \ge \tau = \frac{1}{2}\ExAnte(D, x).
+\end{align*}
+The matching upper bound $\frac{1}{2}$ follows from $(1-\varepsilon, \varepsilon, 0, \dots, 0)$.
+
+\textbf{Part (2):} At $x = (\frac{1}{n}, \dots, \frac{1}{n})$, apply a uniform random relabeling $\rho \sim \mathrm{Unif}(S_n)$ to any $c$-selectable Model-B policy $\pi \in \Pi_B$. The symmetrized policy $\bar{\pi} \in \Pi_B$ ignores element IDs and is fully described by stopping probabilities $q_k \ge 0$ ($\sum_{k=0}^{n-1} q_k \le 1$), where $q_k$ is the joint probability of rejecting the first $k$ active arrivals and accepting the $(k+1)$-st. Conditioning on the last element $\sigma_n$ being active, the count $K$ of preceding active arrivals follows $\mathrm{Bin}(n-1, 1/n)$, so
+\[
+  c \le \Prb_{\bar{\pi}}[\sigma_n \in S \mid \sigma_n \in A] = \sum_{k=0}^{n-1} q_k \Prb[K = k] \le \max_{0 \le k \le n-1} \binom{n-1}{k}\left(\frac{1}{n}\right)^k \left(1 - \frac{1}{n}\right)^{n-1-k}.
+\]
+The adjacent ratio $\frac{\Prb[K=k+1]}{\Prb[K=k]} = \frac{n-1-k}{(k+1)(n-1)}$ equals $1$ at $k=0$ and is strictly less than $1$ for $k \ge 1$; hence the maximum is $(1 - \frac{1}{n})^{n-1}$. Conversely, accepting the first active arrival ($q_0 = 1$) achieves $(1 - \frac{1}{n})^{r-1} \ge (1 - \frac{1}{n})^{n-1}$ at every $1$-indexed arrival position $r \in \{1, \dots, n\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:modelb-tight}]
+Partition blocks operate independently, reducing to $U_{1, m}$ with $\sum_{j=0}^{m-1} x_j \le 1$. Set $p_i := \frac{1 - e^{-x_i}}{x_i}$. For $t \in (0, 1]$, $0 < 1 - e^{-t} < t$ and $t \mapsto \frac{1 - e^{-t}}{t}$ is decreasing, which guarantees $p_i \in [1 - 1/e, 1)$. Accepting each active arrival $i$ independently with probability $p_i$ (if nothing has yet been accepted) belongs to $\Pi_B$ and satisfies $1 - p_j x_j = e^{-x_j}$. Hence for every $\sigma \in S_m$ and every $i$:
+\[
+  \Prb[i \in S \mid i \in A, \sigma] = p_i \prod_{j \prec_\sigma i} (1 - p_j x_j) = \frac{1 - e^{-x_i}}{x_i} e^{-\sum_{j \prec_\sigma i} x_j} \ge \frac{1 - e^{-x_i}}{x_i} e^{-(1 - x_i)} = \frac{e^{x_i} - 1}{e x_i} > \frac{1}{e},
+\]
+using $\sum_{j \prec_\sigma i} x_j \le 1 - x_i$ and $e^t - 1 > t$ for $t > 0$.
+When $m_{\max}(\M_t) \to \infty$, embedding the symmetric point of Theorem~\ref{thm:modelb-rank1}(2) on a block of size $m_{\max}$ gives $\inf_{x \in P_{\M_t}} \cOCRS^{\mathrm{obl}, B}(\M_t, x) \le (1 - \frac{1}{m_{\max}})^{m_{\max}-1} \to \frac{1}{e}$, while running the single-threshold $\frac{1}{2}$ algorithm independently per block attains $\inf \cPIgen^{\mathrm{obl}, B} = \frac{1}{2}$.
+
+We now establish the global block-size boundaries. For $m_{\max} = 1$, the matroid is free and both sides equal~$1$. For $m_{\max} = 2$, consider any $U_{1,2}$ block with $0 < x_0 \le x_1$ and $x_0 + x_1 \le 1$ (hence $x_0 \le \frac{1}{2}$). The memoryless Model-B policy setting $p_0 = 1$ and $p_1 = \frac{1}{2(1-x_0)} \in [\frac{1}{2}, 1]$ achieves selectability at least $\frac{1}{2}$ for both elements under both orders, proving $\inf_{x \in P_{U_{1,2}}} \cOCRS^{\mathrm{obl}, B}(U_{1,2}, x) = \frac{1}{2} = \inf_{x \in P_{U_{1,2}}} \cPIgen^{\mathrm{obl}, B}(U_{1,2}, x)$ (global ratio~$1$). For $m_{\max} \ge 3$, we obtain $(1 - \frac{1}{m_{\max}})^{m_{\max}-1} \le \frac{4}{9} < \frac{1}{2}$.
+
+Pointwise at $x = (\frac{1}{2}, \frac{1}{2})$ on $U_{1,2}$, strict separation still holds with $\cOCRS^{\mathrm{obl}, B} = \frac{1}{2} < \frac{2}{3} = \cPIgen^{\mathrm{obl}, B}$. Indeed, $w = (2, 1)$ on $(1, 0)$ witnesses the upper bound $\frac{2}{3}$. For the lower bound $\frac{2}{3}$ over all independent $D$ maximizing at $x = (\frac{1}{2}, \frac{1}{2})$, distributions in $\cD_+(x)$ reduce to Bernoulli via Theorem~\ref{thm:bern-eq}(2). If instead $D \notin \cD_+(x)$, say $p_0 := \Prb[V_0 > 0] < \frac{1}{2}$, pick any $0 < \varepsilon \le \frac{1}{2} - p_0$; then $\nu_0(\frac{1}{2} - \varepsilon) = \nu_0(\frac{1}{2})$, and since $(\frac{1}{2} - \varepsilon, \frac{1}{2} + \varepsilon) \in P_{U_{1,2}}$ while $(\frac{1}{2}, \frac{1}{2})$ maximizes $\ExAnte(D, \cdot)$, we must have $\nu_1(\frac{1}{2} + \varepsilon) \le \nu_1(\frac{1}{2})$, which implies $p_1 := \Prb[V_1 > 0] \le \frac{1}{2}$ as well. The three Model-B policies ``accept only $0$'', ``accept only $1$'', and ``accept first positive arrival'' then achieve $\max(u_0, u_1, \min(u_0 + (1-p_0)u_1, (1-p_1)u_0 + u_1)) \ge \frac{2}{3}$ for every $u_0 + u_1 = 1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:rankplus}, Class Bounds, and Empirical Survey}
+\label{app:landscape}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rankplus}]
+Fix $\Lambda^* \in \cD_{\mathrm{OCRS}}^{*, M}(\F, x)$ with $r_+ := \rankplus(\Lambda^*) \le n$ (since $\Lambda^*$ has $n$ columns). Write $\Lambda^* = \sum_{t=1}^{r_+} a^{(t)} (b^{(t)})^\top$ with $a^{(t)} \in \R_{\ge 0}^{S_n} \setminus \{0\}$ and $b^{(t)} \in \R_{\ge 0}^N \setminus \{0\}$. Because $x \in (0, 1]^n$, we have $(b^{(t)})^\top x > 0$ and $\|a^{(t)}\|_1 > 0$; setting $\mu^{(t)} := a^{(t)} / \|a^{(t)}\|_1 \in \Delta(S_n)$, $w^{(t)} := b^{(t)} / ((b^{(t)})^\top x)$, and $\alpha_t := \|a^{(t)}\|_1 ((b^{(t)})^\top x) > 0$ yields $\Lambda^* = \sum_{t=1}^{r_+} \alpha_t \mu^{(t)} (w^{(t)})^\top$ with $\sum_{t=1}^{r_+} \alpha_t = \sum_{\sigma, i} \Lambda^*(\sigma, i) x_i = 1$. For each $t$, choose $R_t^* \in \arg\max_{R \in \cR_M} \langle \mu^{(t)} (w^{(t)})^\top, q(R) \rangle$. By nonnegativity and Theorem~\ref{thm:rank1-dual},
+\[
+  \cOCRS^{\mathrm{obl}, M}(\F, x) = F_M(\Lambda^*) \ge \langle \Lambda^*, q(R_t^*) \rangle \ge \alpha_t F_M\bigl(\mu^{(t)} (w^{(t)})^\top\bigr) \ge \alpha_t \cPIBern^{\mathrm{obl}, M}(\F, x).
+\]
+Taking $t^* \in \arg\max_t \alpha_t$ gives $\alpha_{t^*} \ge \frac{1}{r_+} \ge \frac{1}{n}$, completing the proof.
+\end{proof}
+
+\paragraph{Bipartite and general matching derivations.}
+For any graph $G$ with matching polytope relaxation $P_{\mathrm{FM}} = \{x \in \R_{\ge 0}^E : \sum_{e \in \delta(v)} x_e \le 1\text{ for all } v\}$, if $\Delta_{\max}(G) \le 1$ then edges are pairwise disjoint and both $\cOCRS^{\mathrm{obl}, A}$ and $\cPIgen^{\mathrm{obl}, A}$ equal~$1$. If $\Delta_{\max}(G) \ge 2$, fix two edges $e_0, e_1$ incident to a common vertex $v$ and assign $x_{e_0} = 1 - \varepsilon$, $x_{e_1} = \varepsilon$, and $x_e = 0$ elsewhere; restricting to $\{e_0, e_1\}$ embeds $U_{1,2}$ and implies $\inf_{x \in P_{\mathrm{FM}}} \cPIgen^{\mathrm{obl}, A}(G, x) \le \frac{1}{2}$. For bipartite graphs, Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} (Section~5.2) construct a $\frac{3-\sqrt{5}}{2}$-selectable Model-A stationary OCRS, while Correa, Cristi, Fielbaum, Pollner, and Weinberg~\cite{CorreaCFPW2024} establish a fixed-order class upper bound of $\frac{3}{7}$. Consequently, the class-pointwise ratio is at most $\frac{2}{3-\sqrt{5}} = \frac{3+\sqrt{5}}{2} < 2.619$, the single-family global ratio for $\Delta_{\max}(G) \ge 2$ is at most $\frac{1/2}{(3-\sqrt{5})/2} = \frac{3+\sqrt{5}}{4} < 1.310$, and the class-worst global ratio is at most $\frac{3/7}{(3-\sqrt{5})/2} = \frac{3(3+\sqrt{5})}{14} < 1.123$. For general graphs, MacRury, Ma, and Grammel~\cite{MacRuryMG2025} give an oblivious OCRS lower bound of $0.3445$ and a class upper bound of $0.4$, yielding $2.903$, $1.452$, and $1.162$.
+
+\paragraph{Knapsack relaxation $P_{\mathrm{LP}}$ vs.\ exact hull $P_\F$.}
+Over the standard knapsack LP relaxation $P_{\mathrm{LP}} = \{x \in [0, 1]^n : \sum_i s_i x_i \le B\}$, Jiang, Ma, and Zhang~\cite{JiangMZ2022} give a tight $\frac{1}{3+e^{-2}}$-selectable algorithm whose capacity-distribution invariant is already order-oblivious in Model~A, locking the class-worst global ratio at $1$. Their tight hardness instance places fractional mass on two items of size exceeding $B/2$, which lies outside the exact integer hull $P_\F$; hence global separation over $P_\F$ remains open.
+
+\paragraph{$k$-Matchoid FKG extension.}
+Let $(\M_h)_{h \in H}$ be a $k$-matchoid over $N$ and $x \in \cP_\cap := \bigcap_{h \in H} P_{\M_h}$, where each element $e \in N$ belongs to $H(e) \subseteq H$ with $|H(e)| \le k$. Subsample each active element independently with probability $b \in (0, 1)$ to obtain $A' \sim R(bx)$, and run the $(b, 1-b)$-selectable deterministic greedy matroid OCRS of Feldman, Svensson, and Zenklusen~\cite{FeldmanSZ2021} independently on each local matroid $\M_h$, accepting $e \in A'$ if and only if it is accepted in every $h \in H(e)$. Because each deterministic greedy matroid OCRS has a downward-monotone acceptance event in $A' \setminus \{e\}$, the FKG inequality shows that conditioned on $e \in A'$, element $e$ is simultaneously accepted across all $|H(e)| \le k$ matroids with probability at least $(1 - b)^{|H(e)|} \ge (1 - b)^k$. Setting $b = \frac{1}{k+1}$ gives a Model-A oblivious OCRS with selectability at least $\frac{1}{k+1}(1 - \frac{1}{k+1})^k \ge \frac{1}{e(k+1)}$. Combining this bound with $\cPI \le 1$ and the independent-activation integrality gaps of $\cP_\cap$ ($\frac{1}{k-1}$ for $k$-matroid intersection and $\frac{1}{k-1+1/k}$ for $k$-matchoids when $k=2$ or $k-1$ is a prime power~\cite{ChanL2012,MacRuryNV2027}) establishes the $k$-matchoid row of Table~\ref{tab:landscape}.
+
+\paragraph{Size-stratified class-worst global bound on general downward-closed families $\mathcal{C}_n$.}
+Let $\mathcal{C}_n$ be the class of all downward-closed families on $n$ elements. For any $n \ge 1$, set $m := \lfloor \sqrt{n} \rfloor \ge 1$, and adapt the disjoint-block impossibility instance of Aminian, Niazadeh, and Nuti~\cite{AminianNN2026}: partition $m^2$ elements of $N$ into $m$ disjoint blocks $B_1, \dots, B_m$ of size $m$ each, define $\F := \{S \subseteq N : S \subseteq B_j \text{ for some } 1 \le j \le m\}$, and set $x_e := \frac{1}{m}$ for $e \in \bigcup_{j=1}^m B_j$ and $x_e := 0$ elsewhere ($x = \frac{1}{m}\sum_{j=1}^m \one_{B_j} \in P_\F$). Under unit Bernoulli weights $V_e = \mathrm{Bern}(x_e)$, we have $\ExAnte = m^2 \cdot \frac{1}{m} = m$.
+
+Fix any arrival order $\sigma \in S_n$ and any feasible online policy. We adapt the first-accepted-item stopping argument of Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} to the unit-weight ex-ante prophet inequality. Once the algorithm accepts its first element $e^* \in B_{j^*}$, feasibility restricts all subsequent acceptances to elements in $B_{j^*}$ arriving after $e^*$; these arrive independently of accepting $e^*$ and contribute expected count at most $(m - 1) / m$. Hence $\E[|S|] \le \Prb[S \ne \emptyset](1 + \frac{m-1}{m}) \le 2 - \frac{1}{m}$, proving $\inf_{\F \in \mathcal{C}_n, x \in P_\F} \cPIgen^{\mathrm{obl}, A}(\F, x) \le \frac{2 - 1/m}{m}$. Pairing this upper bound with the $\frac{1}{2\sqrt{n}+1}$-selectable Model-A S-OCRS of Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} gives
+\[
+  1 \;\le\; \frac{\inf_{\F \in \mathcal{C}_n,\, x \in P_\F} \cPIgen^{\mathrm{obl}, A}(\F, x)}{\inf_{\F \in \mathcal{C}_n,\, x \in P_\F} \cOCRS^{\mathrm{obl}, A}(\F, x)} \;\le\; \frac{(2\sqrt{n} + 1)(2m - 1)}{m^2} \;=\; 4 + O\!\left(\frac{1}{\sqrt{n}}\right).
+\]
+
+\paragraph{Empirical boundary-degeneration summary across $16$ finite polytopes.}
+Table~\ref{tab:polytope-survey} reports a deterministic Model-A global minimization survey across $16$ finite packing polytopes. We test minimal-circuit and $2$/$3$-face boundary points together with fixed-seed Dirichlet samples in $P_\F$, dropping zero coordinates per Section~\ref{sec:model}. Whenever $|\supp(x^*)| \le 5$, both columns are evaluated over all $|\supp(x^*)|!$ permutations; on larger supports (marked~$^\dagger$), both columns use an explicit $5$--$7$ permutation structured test set $\Sigma_{\mathrm{test}}$ (suffix-tree or cyclic tail shifts plus reverse/tail-first orders). These structured evaluations give valid upper bounds on the global infimum while preserving exact subfamily monotonicity ($K_{2,3} \le K_{2,3}-e$, $F_7 \le M(K_4)$, $F_7 + \mathrm{par} \le \frac{1}{2}$). In all $16$ families, minimizing $\cOCRS^{\mathrm{obl}, A}$ over $P_\F$ drives $x^*$ to a boundary face where suffix ambiguity collapses and $\cOCRS^{\mathrm{obl}, A}$ matches $\min_\sigma \cOCRS^{\mathrm{fixed}, A}$.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrr|llrrrr@{}}
+\toprule
+\textbf{Family} & \textbf{Class} & $n$ & $\cOCRS$ & $\cOCRS^{\mathrm{fix}}$ & \textbf{Gap} & \textbf{Family} & \textbf{Class} & $n$ & $\cOCRS$ & $\cOCRS^{\mathrm{fix}}$ & \textbf{Gap} \\
+\midrule
+$\F_{\mathrm{KS4}}$ & Knapsack $P_\F$ & 4 & 0.6000 & 0.6000 & 0.0000 & $K_{2,3}$ & Bip.\ Match & 6 & 0.4446 & 0.4446 & 0.0000 \\
+$\mathrm{KS5}(1^4,2;3)$ & Knapsack $P_\F$ & 5 & 0.5457 & 0.5457 & 0.0000 & $\mathrm{TP}_5 \cap \mathrm{TP}_5'$ & 2-Mat.\ Int. & 5 & 0.4911 & 0.4911 & 0.0000 \\
+$\mathrm{KS5}(1^2,2^2,3;4)$ & Knapsack $P_\F$ & 5 & 0.4763 & 0.4763 & 0.0000 & $H_3(K_{2,2,2})^\dagger$ & 3-Unif.\ Match & 8 & 0.3797 & 0.3797 & 0.0000 \\
+$\mathrm{TP}_5$ & Matroid $P_\M$ & 5 & 0.5000 & 0.5000 & 0.0000 & $\mathrm{Anti3}^\dagger$ & Down.-Closed & 6 & 0.4002 & 0.4002 & 0.0000 \\
+$M(K_4)^\dagger$ & Matroid $P_\M$ & 6 & 0.6587 & 0.6587 & 0.0000 & $\mathrm{CompAnti3}^\dagger$ & Down.-Closed & 6 & 0.4446 & 0.4446 & 0.0000 \\
+Fano $F_7^\dagger$ & Non-WR Mat. & 7 & 0.6587 & 0.6587 & 0.0000 & $\mathrm{CycArc}(3,2)^\dagger$ & Cyclic-Arc & 6 & 0.4446 & 0.4446 & 0.0000 \\
+$F_7 + \mathrm{par}$ & Non-WR Mat. & 8 & 0.5000 & 0.5000 & 0.0000 & $\mathrm{CycArc}(4,2)^\dagger$ & Cyclic-Arc & 8 & 0.3970 & 0.3970 & 0.0000 \\
+$K_{2,3}-e$ & Bip.\ Match & 5 & 0.4446 & 0.4446 & 0.0000 & $\mathrm{CycArc}(5,3)^\dagger$ & Cyclic-Arc & 10 & 0.4012 & 0.4012 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\caption{Deterministic Model-A empirical global minimization across $16$ finite polytopes. Unmarked rows evaluate exact full $S_{|\supp(x^*)|}$ ($|\supp(x^*)| \le 5$); rows marked~$^\dagger$ evaluate both columns over an explicit structured $5$--$7$ permutation set $\Sigma_{\mathrm{test}}$ ($|\supp(x^*)| \ge 6$). In all $16$ families, $\cOCRS^{\mathrm{obl}, A}$ and $\min_\sigma \cOCRS^{\mathrm{fixed}, A}$ agree to four decimal places at the lowest-selectability boundary point $x^*$.}
+\label{tab:polytope-survey}
+\end{table}
+
+\section{Rational Certificates and Lean~4 Verification}
+\label{app:verification}
+
+All finite separation constants in Theorems~\ref{thm:ks4}, \ref{thm:tp5}, \ref{thm:k23m}, \ref{thm:blowup-c4}, and~\ref{thm:modelb-rank1} are independently verified in exact rational arithmetic (arbitrary-precision integers and fractions, without floating-point arithmetic or external LP solvers, rejecting optimized execution modes that omit runtime checks). The accompanying verification suite (provided with the anonymous supplemental material and cross-checked verbatim against the explicit policy tables printed in Appendix~\ref{app:policies}) certifies:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Theorem~\ref{thm:ks4} ($\F_{\mathrm{KS4}}$):} $n=4$ full $4! \times 2^4 = 384$ state simulation, sparse tree-DP dual, and exact projected volume sum $\frac{1}{6}$ certifying $\frac{39}{55} < \frac{21}{29}$.
+  \item \textbf{Theorem~\ref{thm:tp5} ($\mathrm{TP}_5$):} $n=5$ full $5! \times 2^5 = 3{,}840$ state simulation, sparse tree-DP dual, exact automorphism, and volume sum $\frac{1}{24}$ certifying $\frac{8}{13} < \frac{5}{8}$.
+  \item \textbf{Theorem~\ref{thm:k23m} ($K_{2,3}-e$):} $n=5$ full $3{,}840$ state simulation, sparse tree-DP dual, single-permutation dual, and volume sum $\frac{1}{24}$ certifying $\frac{1}{2} < \frac{22}{43}$.
+  \item \textbf{Theorem~\ref{thm:blowup-c4} ($\mathrm{BlowUp}_s(\mathrm{CycArc}(4,2))$):} exact OCRS primal ($\frac{8}{23}$), $9$-state $4$-cyclic-shift pointwise dual ($\frac{8}{23}$, coefficient $\frac{9}{46}$), fixed-order dual ($\frac{35}{97}$, coefficient $\frac{43}{194}$), explicit $D_4$ coverage of all $24$ tail orderings, $3$-orbit exact simulation over $8 \times 24 \times 16$ realizations ($\ge \frac{35}{97}$), and integer threshold $s \ge 227$.
+  \item \textbf{Theorem~\ref{thm:modelb-rank1} ($U_{1,n}$):} Model-B primal and active-only tree-DP dual verify $n=3$ ($\frac{4}{9}$) and $n=4$ ($\frac{27}{64}$).
+\end{itemize}
+
+In parallel, $31$ core algebraic and combinatorial declarations are formally machine-checked in standalone Lean~4.35 (without external mathematical libraries, without unfinished proofs, and audited via \texttt{\#print axioms} to depend solely on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}):
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \texttt{ObliviousOCRS.ConcavePartition}: simplex convex-combination preservation of linear and min-over-permutations lower bounds (Lemma~\ref{lem:concave-part}).
+  \item \texttt{ObliviousOCRS.RankPlus}: finite nonnegative-rank decomposition approximate equivalence (Theorem~\ref{thm:rankplus}).
+  \item \texttt{ObliviousOCRS.PillarAlgebra}: exact rational elimination bounds for $\mathrm{KS4}$ ($\frac{39}{55}, \frac{21}{29}$), $\mathrm{TP}_5$ ($\frac{8}{13}, \frac{5}{8}$), $K_{2,3}-e$ ($\frac{1}{2}$), and exact binomial-mode monotonicity for Model-B $U_{1, n}$ (Theorems~\ref{thm:ks4}, \ref{thm:tp5}, \ref{thm:k23m}, \ref{thm:modelb-rank1}).
+  \item \texttt{ObliviousOCRS.CyclicArc}: contiguous-arc intersection connectivity on $\Z_m$ for $r \le m/2$, finite-intersection induction, and exact $g(L)/g(L+1) \ge 1$ monotonicity (Lemma~\ref{lem:arc-dom} and Theorem~\ref{thm:cycarc-asymp}).
+  \item \texttt{ObliviousOCRS.BlowUpAndModelB}: discrete block Cauchy--Schwarz squared inequality, exact integer separation threshold $227 \cdot 58^2 > 873^2$ (with $226 \cdot 58^2 \le 873^2$ and exact threshold ratio $(9/46)/(29/2231) = 873/58$), exact survival-product substitution, the $U_{1,2}$ global $\frac{1}{2}$ boundary, and the positive Taylor partial-sum bound $\sum_{r=1}^M \frac{x^r}{r!} > x$ (Lemma~\ref{lem:block-cs}, Theorem~\ref{thm:blowup-c4}, and Theorem~\ref{thm:modelb-tight}).
+\end{enumerate}
+
+\section{Explicit Rational Policies for Theorems~\ref{thm:ks4}, \ref{thm:tp5}, \ref{thm:k23m}, and~\ref{thm:blowup-c4}}
+\label{app:policies}
+
+To make this manuscript completely self-contained without requiring external files, this appendix lists all reachable exact rational primal and lower-bound policies certifying Theorems~\ref{thm:ks4}, \ref{thm:tp5}, \ref{thm:k23m}, and~\ref{thm:blowup-c4}. Every rational entry below is generated directly from the verified exact certificates and round-trip checked back against full exact simulation with zero transcription error.
+
+% BEGIN AUTO-GENERATED APPENDIX H POLICIES (scripts/export_appendix_h.py)
+\subsection{Explicit Policies for Theorem~\ref{thm:blowup-c4} ($\mathrm{BlowUp}_s(\mathrm{CycArc}(4, 2))$)}
+\label{app:policies-blowup}
+
+\paragraph{Oblivious OCRS primal policy (\texttt{BLOWUP-OCRS}; selectability $\frac{8}{23}$ for all $s \ge 1$).}
+Before arrivals, sample the active block support $U$ with $p_\emptyset = \texttt{7/23}$ and $p_{\{i, i+1\}} = \texttt{4/23}$ for each $i \in \Z_4$. Accept every active element $e \in B_b$ whenever $b \in U$. When $U = \{i, i+1\}$, accept tail $t_i$ whenever it is active. When $U = \emptyset$, run Alaei's rank-1 rule on the four tails: if no tail has been accepted and exactly $k \in \{0, 1, 2, 3\}$ prior tails have arrived, accept the arriving active tail with probability $\texttt{[4/7, 2/3, 4/5, 1]}_k$.
+
+\paragraph{Ex-ante PI policies on the three $D_4$ orbits (\texttt{BLOWUP-PI-ORBITS}; ratio $\ge \frac{35}{97}$ for all $s \ge 1$).}
+Fix a canonical tail-weight cone representative $\tau = (\tau_0, \tau_1, \tau_2, \tau_3)$ with $u_{4+\tau_0} \le u_{4+\tau_1} \le u_{4+\tau_2} \le u_{4+\tau_3}$. Pre-sample a feasible prefix support $U$ from $p_U$ in Table~\ref{tab:blowup-policies}, and accept every active prefix element in $\bigcup_{b \in U} B_b$. On the tails, greedily accept the first active compatible tail in $T(U)$ with conditional probability $\texttt{1}$. The remaining $21$ cones in $\Delta_8$ follow by $D_4$ symmetry.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Orbit (Cone)} & $\emptyset$ & $\{0\}$ & $\{1\}$ & $\{2\}$ & $\{3\}$ & $\{0,1\}$ & $\{1,2\}$ & $\{2,3\}$ & $\{3,0\}$ & \textbf{Min ratio} \\
+\midrule
+\texttt{adj (0,1,2,3)} & \texttt{32/291} & \texttt{0} & \texttt{0} & \texttt{49/291} & \texttt{49/291} & \texttt{49/291} & \texttt{56/291} & \texttt{0} & \texttt{56/291} & \texttt{35/97} \\
+\texttt{mid (1,0,2,3)} & \texttt{32/291} & \texttt{41/291} & \texttt{0} & \texttt{8/291} & \texttt{49/291} & \texttt{40/291} & \texttt{65/291} & \texttt{32/291} & \texttt{8/97} & \texttt{35/97} \\
+\texttt{opp (0,2,1,3)} & \texttt{64/239} & \texttt{0} & \texttt{0} & \texttt{0} & \texttt{0} & \texttt{0} & \texttt{175/478} & \texttt{0} & \texttt{175/478} & \texttt{175/478} \\
+\bottomrule
+\end{tabular}
+\caption{Exact rational pre-sampling distributions $p_U$ for the three $D_4$-orbit ex-ante PI policies of Theorem~\ref{thm:blowup-c4}. On all three orbits, every reachable compatible active tail is accepted deterministically (conditional probability~$1$).}
+\label{tab:blowup-policies}
+\end{table}
+
+\subsection{Compact Encoding for Theorems~\ref{thm:ks4}--\ref{thm:k23m}}
+\label{app:policies-encoding}
+We encode each ordered history $h$ as a string of two-character tokens, writing \texttt{emp} for the empty history. Token \texttt{e-} records inactive arrival $(e, 0, 0)$, \texttt{e0} records active rejection $(e, 1, 0)$, and \texttt{e1} records active acceptance $(e, 1, 1)$. Each entry \texttt{e:p} gives acceptance probability $p \in [0, 1) \cap \mathbb{Q}$ when active element $e$ arrives after history $h$ with $S(h) \cup \{e\} \in \F$. Every unlisted reachable feasible pair $(h, e)$ is accepted with probability~$1$, and every infeasible pair is rejected with probability~$0$.
+
+\subsection{Explicit Policies for Theorem~\ref{thm:ks4} ($\F_{\mathrm{KS4}}$, $n = 4$)}
+\label{app:policies-ks4}
+
+\goodbreak
+\paragraph{Oblivious OCRS primal policy, selectability $\frac{39}{55}$ (\texttt{KS4-OCRS}; 51 non-unit histories).}
+\par\nopagebreak\vspace{3pt}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{emp} & \texttt{0:39/55, 1:39/55, 2:39/55, 3:39/55} & \texttt{2-} & \texttt{0:7/55, 1:31/55} \\
+\texttt{0-} & \texttt{1:51/55, 2:31/55, 3:36/55} & \texttt{2-01} & \texttt{1:0} \\
+\texttt{0-11} & \texttt{2:33/68, 3:23/34} & \texttt{2-11} & \texttt{0:0} \\
+\texttt{0-20} & \texttt{1:19/24} & \texttt{2-31} & \texttt{1:101/275} \\
+\texttt{0-21} & \texttt{1:0, 3:37/62} & \texttt{2001} & \texttt{1:0, 3:0} \\
+\texttt{0-30} & \texttt{2:37/76} & \texttt{2011} & \texttt{0:0} \\
+\texttt{0-31} & \texttt{1:97/144, 2:97/144} & \texttt{2031} & \texttt{0:0} \\
+\texttt{00} & \texttt{1:0} & \texttt{21} & \texttt{1:9/13, 3:31/65} \\
+\texttt{002-} & \texttt{3:0} & \texttt{210-} & \texttt{1:33/52} \\
+\texttt{01} & \texttt{3:29/39} & \texttt{2101} & \texttt{1:5/13} \\
+\texttt{011-} & \texttt{2:0} & \texttt{211-} & \texttt{0:10/13} \\
+\texttt{013-} & \texttt{1:0} & \texttt{2110} & \texttt{3:1/4} \\
+\texttt{1-01} & \texttt{3:0} & \texttt{213-} & \texttt{0:181/195} \\
+\texttt{1-21} & \texttt{0:46/55} & \texttt{3-} & \texttt{0:9/11, 1:43/55, 2:161/165} \\
+\texttt{1-31} & \texttt{2:31/55} & \texttt{3-01} & \texttt{1:11/45, 2:43/45} \\
+\texttt{10} & \texttt{0:11/16, 2:1/4} & \texttt{3-20} & \texttt{0:0} \\
+\texttt{100-} & \texttt{2:35/64, 3:25/64} & \texttt{300-} & \texttt{2:0} \\
+\texttt{1000} & \texttt{3:0} & \texttt{3001} & \texttt{1:0} \\
+\texttt{1001} & \texttt{2:0} & \texttt{302-} & \texttt{1:0} \\
+\texttt{103-} & \texttt{2:0} & \texttt{31} & \texttt{0:20/39, 1:7/13, 2:47/117} \\
+\texttt{11} & \texttt{0:20/39, 2:9/13, 3:5/13} & \texttt{3100} & \texttt{1:0, 2:0} \\
+\texttt{110-} & \texttt{2:101/156} & \texttt{311-} & \texttt{2:3/13} \\
+\texttt{1100} & \texttt{2:0} & \texttt{3110} & \texttt{0:1/6} \\
+\texttt{112-} & \texttt{0:0, 3:7/13} & \texttt{312-} & \texttt{0:0, 1:43/117} \\
+\texttt{1120} & \texttt{0:0} & \texttt{3120} & \texttt{0:139/140} \\
+\texttt{1130} & \texttt{0:1/8, 2:23/24} &  &  \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+\endgroup
+
+\goodbreak
+\paragraph{Ex-ante PI policy $\pi_A$ on $S_A$ ($u_0 \ge \frac{3}{4} u_3$), ratio $\frac{21}{29}$ (\texttt{KS4-PI-SA}; 40 non-unit histories).}
+\par\nopagebreak\vspace{3pt}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{emp} & \texttt{1:21/29, 2:21/29, 3:21/29} & \texttt{11} & \texttt{2:6/7, 3:3/7} \\
+\texttt{0-} & \texttt{1:17/29, 2:18/29, 3:3/5} & \texttt{110-} & \texttt{2:2/7} \\
+\texttt{0-10} & \texttt{2:0} & \texttt{1120} & \texttt{0:0} \\
+\texttt{0-11} & \texttt{3:29/68} & \texttt{113-} & \texttt{0:19/21} \\
+\texttt{0-20} & \texttt{3:5/44} & \texttt{2-} & \texttt{1:21/29} \\
+\texttt{0-21} & \texttt{1:0} & \texttt{2-11} & \texttt{0:1/5} \\
+\texttt{0-30} & \texttt{2:0} & \texttt{2-31} & \texttt{0:27/29, 1:11/29} \\
+\texttt{01} & \texttt{3:64/145} & \texttt{20} & \texttt{0:41/54, 1:0} \\
+\texttt{011-} & \texttt{3:0} & \texttt{200-} & \texttt{1:0} \\
+\texttt{012-} & \texttt{3:0} & \texttt{2000} & \texttt{1:0} \\
+\texttt{013-} & \texttt{1:0} & \texttt{2001} & \texttt{1:0, 3:0} \\
+\texttt{1-} & \texttt{0:21/29, 2:177/406} & \texttt{2031} & \texttt{0:0} \\
+\texttt{1-00} & \texttt{2:0, 3:0} & \texttt{21} & \texttt{3:3/7} \\
+\texttt{1-21} & \texttt{0:0} & \texttt{210-} & \texttt{3:79/84} \\
+\texttt{1-31} & \texttt{2:11/29} & \texttt{3-} & \texttt{0:11/29} \\
+\texttt{10} & \texttt{0:0, 2:201/224} & \texttt{31} & \texttt{0:6/7, 1:3/7, 2:3/7} \\
+\texttt{100-} & \texttt{2:7/8} & \texttt{310-} & \texttt{1:9/14, 2:9/14} \\
+\texttt{1000} & \texttt{3:0} & \texttt{3100} & \texttt{1:0, 2:0} \\
+\texttt{1020} & \texttt{0:0} & \texttt{311-} & \texttt{0:1/7, 2:1/7} \\
+\texttt{1031} & \texttt{0:0} & \texttt{312-} & \texttt{0:1/7, 1:1/7} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+\endgroup
+
+\goodbreak
+\paragraph{Ex-ante PI policy $\pi_B$ on $S_B$ ($u_0 \le \frac{3}{4} u_3$), ratio $\frac{21}{29}$ (\texttt{KS4-PI-SB}; 51 non-unit histories).}
+\par\nopagebreak\vspace{3pt}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{emp} & \texttt{0:21/29, 1:21/29, 2:21/29, 3:523/609} & \texttt{2-00} & \texttt{3:0} \\
+\texttt{0-} & \texttt{1:17/29, 2:17/29, 3:95/116} & \texttt{2-31} & \texttt{0:15/29} \\
+\texttt{0-10} & \texttt{2:3/4} & \texttt{200-} & \texttt{3:23/32} \\
+\texttt{0-11} & \texttt{2:2/17} & \texttt{2001} & \texttt{1:0, 3:0} \\
+\texttt{0-20} & \texttt{1:3/4} & \texttt{2011} & \texttt{0:1/16} \\
+\texttt{0-21} & \texttt{1:2/17, 3:67/68} & \texttt{2031} & \texttt{0:0} \\
+\texttt{0-30} & \texttt{2:0} & \texttt{21} & \texttt{0:65/84, 1:3/7, 3:5/7} \\
+\texttt{0-31} & \texttt{1:316/475, 2:316/475} & \texttt{210-} & \texttt{1:179/336} \\
+\texttt{002-} & \texttt{3:0} & \texttt{2100} & \texttt{1:0} \\
+\texttt{01} & \texttt{3:16/35} & \texttt{211-} & \texttt{0:0} \\
+\texttt{011-} & \texttt{3:0} & \texttt{2130} & \texttt{1:1/2} \\
+\texttt{012-} & \texttt{3:0} & \texttt{3-} & \texttt{0:395/609, 1:5210/5481} \\
+\texttt{013-} & \texttt{1:0} & \texttt{30} & \texttt{1:343/516, 2:27/43} \\
+\texttt{1-} & \texttt{0:21/29} & \texttt{3010} & \texttt{0:0} \\
+\texttt{1-00} & \texttt{2:0, 3:0} & \texttt{3011} & \texttt{2:0} \\
+\texttt{1-01} & \texttt{3:0} & \texttt{302-} & \texttt{1:0} \\
+\texttt{1-21} & \texttt{0:0} & \texttt{3020} & \texttt{1:0} \\
+\texttt{1-31} & \texttt{2:2/3} & \texttt{3021} & \texttt{0:0} \\
+\texttt{10} & \texttt{0:0, 3:167/192} & \texttt{31} & \texttt{0:214/523, 1:2834/4707, 2:303/523} \\
+\texttt{100-} & \texttt{2:7/8} & \texttt{310-} & \texttt{1:813/1046, 2:813/1046} \\
+\texttt{1031} & \texttt{0:0} & \texttt{3100} & \texttt{1:0, 2:0} \\
+\texttt{11} & \texttt{2:3/7, 3:79/126} & \texttt{311-} & \texttt{0:1136/1569, 2:4600/4707} \\
+\texttt{110-} & \texttt{2:2/7} & \texttt{3110} & \texttt{0:0} \\
+\texttt{1120} & \texttt{0:17/24} & \texttt{312-} & \texttt{0:429/523} \\
+\texttt{113-} & \texttt{0:17/28} & \texttt{3120} & \texttt{0:0} \\
+\texttt{2-} & \texttt{0:1/2} &  &  \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+\endgroup
+
+\subsection{Explicit Policies for Theorem~\ref{thm:tp5} ($\mathrm{TP}_5$, $n = 5$)}
+\label{app:policies-tp5}
+For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained identically from $\pi_+$ by applying the exact matroid and marginal automorphism $(0 \leftrightarrow 3,\, 1 \leftrightarrow 2,\, 4 \leftrightarrow 4)$ to all element indices.
+
+\goodbreak
+\paragraph{Oblivious OCRS primal policy, selectability $\frac{8}{13}$ (\texttt{TP5-OCRS}; 469 non-unit histories).}
+\par\nopagebreak\vspace{3pt}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{emp} & \texttt{0:8/13, 1:8/13, 2:8/13, 3:8/13, 4:8/13} & \texttt{0-4011} & \texttt{3:0} \\
+\texttt{0-} & \texttt{1:11/13, 2:10/13, 3:3/13, 4:37/39} & \texttt{0-402-} & \texttt{1:0} \\
+\texttt{0-1-} & \texttt{2:17/26, 3:49/52} & \texttt{0-41} & \texttt{1:27/37, 2:30/37, 3:22/185} \\
+\texttt{0-1-20} & \texttt{3:0, 4:0} & \texttt{0-411-} & \texttt{2:129/148} \\
+\texttt{0-1-30} & \texttt{2:1/3, 4:0} & \texttt{0-412-} & \texttt{3:0} \\
+\texttt{0-1-31} & \texttt{4:92/147} & \texttt{0-4120} & \texttt{3:0} \\
+\texttt{0-1-4-} & \texttt{2:0, 3:0} & \texttt{0-413-} & \texttt{1:147/185} \\
+\texttt{0-1-41} & \texttt{2:71/78} & \texttt{00} & \texttt{2:0, 4:8/15} \\
+\texttt{0-10} & \texttt{3:0} & \texttt{001-2-} & \texttt{4:0} \\
+\texttt{0-102-} & \texttt{3:0} & \texttt{001-21} & \texttt{4:0} \\
+\texttt{0-1021} & \texttt{4:0} & \texttt{001-4-} & \texttt{2:0} \\
+\texttt{0-1030} & \texttt{2:0} & \texttt{0011} & \texttt{3:0, 4:0} \\
+\texttt{0-104-} & \texttt{2:0} & \texttt{00112-} & \texttt{3:0, 4:0} \\
+\texttt{0-1041} & \texttt{2:0} & \texttt{00113-} & \texttt{2:0, 4:0} \\
+\texttt{0-11} & \texttt{4:0} & \texttt{001130} & \texttt{4:0} \\
+\texttt{0-112-} & \texttt{3:0, 4:0} & \texttt{00114-} & \texttt{2:0} \\
+\texttt{0-113-} & \texttt{2:0, 4:0} & \texttt{002-} & \texttt{1:1/2, 3:0} \\
+\texttt{0-114-} & \texttt{2:0} & \texttt{002-1-} & \texttt{4:0} \\
+\texttt{0-2-} & \texttt{4:25/52} & \texttt{002-10} & \texttt{4:0} \\
+\texttt{0-2-11} & \texttt{3:0, 4:0} & \texttt{002-11} & \texttt{4:0} \\
+\texttt{0-2-31} & \texttt{4:31/52} & \texttt{002-41} & \texttt{3:5/12} \\
+\texttt{0-2-40} & \texttt{1:31/81, 3:77/81} & \texttt{0020} & \texttt{3:0, 4:0} \\
+\texttt{0-203-} & \texttt{4:0} & \texttt{00201-} & \texttt{3:0} \\
+\texttt{0-2031} & \texttt{4:0} & \texttt{002030} & \texttt{4:0} \\
+\texttt{0-204-} & \texttt{3:0} & \texttt{00204-} & \texttt{3:0} \\
+\texttt{0-2041} & \texttt{3:0} & \texttt{003-} & \texttt{2:11/15} \\
+\texttt{0-21} & \texttt{4:0} & \texttt{003-1-} & \texttt{2:0} \\
+\texttt{0-211-} & \texttt{4:0} & \texttt{003-11} & \texttt{4:0} \\
+\texttt{0-213-} & \texttt{1:0, 4:0} & \texttt{003-2-} & \texttt{1:23/30, 4:0} \\
+\texttt{0-2130} & \texttt{1:0, 4:0} & \texttt{003-20} & \texttt{4:0} \\
+\texttt{0-3-} & \texttt{2:31/39} & \texttt{003-21} & \texttt{4:0} \\
+\texttt{0-3-11} & \texttt{4:0} & \texttt{0031} & \texttt{1:4/5, 4:0} \\
+\texttt{0-3-21} & \texttt{1:0} & \texttt{003110} & \texttt{4:0} \\
+\texttt{0-3-41} & \texttt{1:25/39} & \texttt{003120} & \texttt{1:0, 4:0} \\
+\texttt{0-3011} & \texttt{4:0} & \texttt{004-1-} & \texttt{2:0} \\
+\texttt{0-3021} & \texttt{4:0} & \texttt{004-11} & \texttt{3:0} \\
+\texttt{0-3041} & \texttt{2:8/15} & \texttt{0041} & \texttt{2:0, 3:0} \\
+\texttt{0-31} & \texttt{1:0, 4:2/3} & \texttt{00412-} & \texttt{1:5/8} \\
+\texttt{0-311-} & \texttt{4:0} & \texttt{00413-} & \texttt{1:0} \\
+\texttt{0-3110} & \texttt{4:0} & \texttt{004130} & \texttt{2:1/20} \\
+\texttt{0-312-} & \texttt{4:0} & \texttt{01} & \texttt{4:1/8} \\
+\texttt{0-4-1-} & \texttt{2:0, 3:0} & \texttt{011-} & \texttt{2:0, 3:0, 4:13/48} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{011-2-} & \texttt{3:5/8, 4:43/64} & \texttt{1-2130} & \texttt{0:0} \\
+\texttt{011-3-} & \texttt{4:19/24} & \texttt{1-214-} & \texttt{0:0} \\
+\texttt{011-30} & \texttt{4:0} & \texttt{1-3-} & \texttt{4:25/39} \\
+\texttt{011-4-} & \texttt{3:0} & \texttt{1-3-01} & \texttt{4:25/39} \\
+\texttt{011-40} & \texttt{3:19/35} & \texttt{1-3-21} & \texttt{4:0} \\
+\texttt{0110} & \texttt{3:0} & \texttt{1-3-41} & \texttt{2:1/2} \\
+\texttt{01102-} & \texttt{3:0} & \texttt{1-300-} & \texttt{4:26/75} \\
+\texttt{01103-} & \texttt{4:0} & \texttt{1-3001} & \texttt{4:0} \\
+\texttt{012-} & \texttt{3:25/32} & \texttt{1-3021} & \texttt{4:0} \\
+\texttt{012-1-} & \texttt{3:9/16, 4:15/16} & \texttt{1-304-} & \texttt{0:2/5} \\
+\texttt{012-10} & \texttt{3:0} & \texttt{1-3041} & \texttt{0:0} \\
+\texttt{012-30} & \texttt{4:0} & \texttt{1-31} & \texttt{0:1/9, 4:35/81} \\
+\texttt{013-} & \texttt{4:1/4} & \texttt{1-312-} & \texttt{4:5/54} \\
+\texttt{013-1-} & \texttt{4:5/8} & \texttt{1-3120} & \texttt{4:0} \\
+\texttt{014-} & \texttt{2:5/16} & \texttt{1-4-0-} & \texttt{2:0, 3:71/104} \\
+\texttt{014-10} & \texttt{2:0} & \texttt{1-4-01} & \texttt{2:51/52} \\
+\texttt{0140} & \texttt{2:0, 3:73/105} & \texttt{1-400-} & \texttt{2:0} \\
+\texttt{01401-} & \texttt{3:0} & \texttt{1-4001} & \texttt{3:0} \\
+\texttt{014010} & \texttt{2:0} & \texttt{1-402-} & \texttt{0:0, 3:0} \\
+\texttt{014030} & \texttt{2:0} & \texttt{1-41} & \texttt{0:1/18, 2:0, 3:0} \\
+\texttt{1-} & \texttt{0:35/52, 2:8/13, 3:27/52, 4:15/26} & \texttt{1-4100} & \texttt{3:0} \\
+\texttt{1-0-} & \texttt{3:99/416, 4:31/39} & \texttt{1-412-} & \texttt{0:28/45, 3:137/180} \\
+\texttt{1-0-30} & \texttt{2:176/317} & \texttt{1-413-} & \texttt{0:4/9} \\
+\texttt{1-0-31} & \texttt{4:0} & \texttt{1-4130} & \texttt{0:0} \\
+\texttt{1-0-4-} & \texttt{2:0, 3:0} & \texttt{10} & \texttt{2:0} \\
+\texttt{1-002-} & \texttt{3:3/17} & \texttt{100-2-} & \texttt{3:0, 4:0} \\
+\texttt{1-004-} & \texttt{2:0} & \texttt{100-31} & \texttt{4:0} \\
+\texttt{1-01} & \texttt{4:1/3} & \texttt{10012-} & \texttt{3:0, 4:1/2} \\
+\texttt{1-012-} & \texttt{4:0} & \texttt{102-} & \texttt{0:0, 3:0} \\
+\texttt{1-013-} & \texttt{4:67/280} & \texttt{102-0-} & \texttt{3:0, 4:0} \\
+\texttt{1-014-} & \texttt{2:12/35, 3:0} & \texttt{102-00} & \texttt{3:0, 4:0} \\
+\texttt{1-2-} & \texttt{0:11/16, 3:11/16, 4:7/16} & \texttt{102-3-} & \texttt{0:0} \\
+\texttt{1-2-00} & \texttt{3:0, 4:0} & \texttt{102-30} & \texttt{0:0} \\
+\texttt{1-2-30} & \texttt{0:0} & \texttt{102-4-} & \texttt{0:0} \\
+\texttt{1-2-31} & \texttt{4:3/143} & \texttt{10200-} & \texttt{3:0} \\
+\texttt{1-2-40} & \texttt{3:37/351} & \texttt{102001} & \texttt{3:0, 4:0} \\
+\texttt{1-200-} & \texttt{3:0, 4:0} & \texttt{10203-} & \texttt{4:0} \\
+\texttt{1-2001} & \texttt{3:17/20} & \texttt{102031} & \texttt{4:0} \\
+\texttt{1-2031} & \texttt{0:19/20, 4:0} & \texttt{10204-} & \texttt{0:0} \\
+\texttt{1-204-} & \texttt{0:0} & \texttt{102041} & \texttt{3:0} \\
+\texttt{1-2041} & \texttt{0:0} & \texttt{103-} & \texttt{0:0, 2:3/5} \\
+\texttt{1-213-} & \texttt{0:0, 4:0} & \texttt{103-20} & \texttt{0:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{103-21} & \texttt{0:0} & \texttt{2-1-40} & \texttt{0:0, 3:0} \\
+\texttt{103-41} & \texttt{0:0} & \texttt{2-1-41} & \texttt{0:199/384} \\
+\texttt{1031} & \texttt{0:0} & \texttt{2-103-} & \texttt{0:3/5} \\
+\texttt{10310-} & \texttt{4:0} & \texttt{2-1031} & \texttt{0:0} \\
+\texttt{104-01} & \texttt{2:0} & \texttt{2-110-} & \texttt{3:0} \\
+\texttt{104-21} & \texttt{0:0} & \texttt{2-1100} & \texttt{3:0} \\
+\texttt{10413-} & \texttt{0:0, 2:0} & \texttt{2-3-} & \texttt{0:189/260, 4:25/26} \\
+\texttt{11} & \texttt{4:5/8} & \texttt{2-3-11} & \texttt{4:0} \\
+\texttt{110-} & \texttt{3:0, 4:0} & \texttt{2-3-4-} & \texttt{0:0} \\
+\texttt{110-3-} & \texttt{4:0} & \texttt{2-3-41} & \texttt{1:0} \\
+\texttt{110-4-} & \texttt{2:0, 3:3/8} & \texttt{2-30} & \texttt{0:0} \\
+\texttt{1100} & \texttt{2:0, 4:0} & \texttt{2-3000} & \texttt{1:14/65} \\
+\texttt{11002-} & \texttt{3:0, 4:0} & \texttt{2-301-} & \texttt{4:0} \\
+\texttt{11004-} & \texttt{3:0} & \texttt{2-3041} & \texttt{1:0} \\
+\texttt{112-0-} & \texttt{4:0} & \texttt{2-31} & \texttt{1:0, 4:0} \\
+\texttt{112-00} & \texttt{3:0, 4:0} & \texttt{2-310-} & \texttt{4:0} \\
+\texttt{113-} & \texttt{2:0, 4:0} & \texttt{2-311-} & \texttt{0:15/52} \\
+\texttt{113-0-} & \texttt{2:0, 4:0} & \texttt{2-314-} & \texttt{0:0, 1:41/78} \\
+\texttt{113-00} & \texttt{2:0, 4:0} & \texttt{2-3140} & \texttt{0:101/117} \\
+\texttt{113-20} & \texttt{4:0} & \texttt{2-4-3-} & \texttt{0:0} \\
+\texttt{114-} & \texttt{2:5/16, 3:5/16} & \texttt{2-4-31} & \texttt{1:27/52} \\
+\texttt{114-0-} & \texttt{3:0} & \texttt{2-400-} & \texttt{1:28/33} \\
+\texttt{114-30} & \texttt{2:6/11} & \texttt{2-401-} & \texttt{3:9/44} \\
+\texttt{1140} & \texttt{2:0, 3:0} & \texttt{2-403-} & \texttt{0:7/11, 1:0} \\
+\texttt{11400-} & \texttt{2:0} & \texttt{2-4031} & \texttt{1:0} \\
+\texttt{114000} & \texttt{2:0} & \texttt{2-41} & \texttt{0:1/15, 1:2/45, 3:2/9} \\
+\texttt{2-} & \texttt{0:27/52, 1:8/13, 3:3/4, 4:15/26} & \texttt{2-410-} & \texttt{3:0} \\
+\texttt{2-0-} & \texttt{1:21/26, 3:5/13, 4:11/12} & \texttt{2-4100} & \texttt{3:10/21} \\
+\texttt{2-0-10} & \texttt{3:0, 4:0} & \texttt{2-411-} & \texttt{0:7/36} \\
+\texttt{2-0-11} & \texttt{4:0} & \texttt{2-4110} & \texttt{3:0} \\
+\texttt{2-0-31} & \texttt{1:0} & \texttt{20} & \texttt{1:0, 3:1/5} \\
+\texttt{2-0-40} & \texttt{1:0, 3:0} & \texttt{200-} & \texttt{3:3/5} \\
+\texttt{2-0-41} & \texttt{1:113/143, 3:71/143} & \texttt{200-1-} & \texttt{3:0} \\
+\texttt{2-001-} & \texttt{3:0, 4:0} & \texttt{200-11} & \texttt{3:0} \\
+\texttt{2-0011} & \texttt{3:0, 4:0} & \texttt{200-30} & \texttt{4:0} \\
+\texttt{2-0031} & \texttt{4:8/15} & \texttt{200-31} & \texttt{4:0} \\
+\texttt{2-0041} & \texttt{3:0} & \texttt{2001} & \texttt{4:0} \\
+\texttt{2-01} & \texttt{4:0} & \texttt{20011-} & \texttt{4:0} \\
+\texttt{2-1-} & \texttt{0:11/16, 3:37/52, 4:8/13} & \texttt{20014-} & \texttt{3:0} \\
+\texttt{2-1-00} & \texttt{4:63/65} & \texttt{201-} & \texttt{0:0, 3:0} \\
+\texttt{2-1-01} & \texttt{3:37/143, 4:0} & \texttt{201-00} & \texttt{4:0} \\
+\texttt{2-1-30} & \texttt{0:0, 4:0} & \texttt{201-3-} & \texttt{0:0, 4:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{201-30} & \texttt{0:0, 4:0} & \texttt{214-} & \texttt{0:0} \\
+\texttt{201-41} & \texttt{3:0} & \texttt{214-3-} & \texttt{0:0} \\
+\texttt{2010} & \texttt{3:0, 4:0} & \texttt{214-30} & \texttt{0:0} \\
+\texttt{201001} & \texttt{4:0} & \texttt{2140} & \texttt{1:0} \\
+\texttt{20103-} & \texttt{0:0, 4:0} & \texttt{21403-} & \texttt{1:0} \\
+\texttt{201030} & \texttt{0:0, 4:0} & \texttt{214030} & \texttt{1:0} \\
+\texttt{20104-} & \texttt{3:0} & \texttt{3-} & \texttt{0:8/13, 1:3/13, 4:34/39} \\
+\texttt{201040} & \texttt{3:0} & \texttt{3-0-21} & \texttt{4:0} \\
+\texttt{203-0-} & \texttt{4:0} & \texttt{3-0011} & \texttt{2:0} \\
+\texttt{203-1-} & \texttt{4:0} & \texttt{3-002-} & \texttt{1:0} \\
+\texttt{203-4-} & \texttt{0:0} & \texttt{3-0041} & \texttt{1:1/15} \\
+\texttt{2030} & \texttt{0:0} & \texttt{3-01} & \texttt{4:1/4} \\
+\texttt{20301-} & \texttt{0:0} & \texttt{3-011-} & \texttt{4:7/24} \\
+\texttt{203011} & \texttt{4:0} & \texttt{3-0110} & \texttt{4:0} \\
+\texttt{2031} & \texttt{0:0, 1:0, 4:0} & \texttt{3-012-} & \texttt{4:1/3} \\
+\texttt{203100} & \texttt{4:0} & \texttt{3-1-} & \texttt{0:9/26, 4:151/156} \\
+\texttt{20311-} & \texttt{4:0} & \texttt{3-1-01} & \texttt{2:0, 4:0} \\
+\texttt{203110} & \texttt{0:0, 4:0} & \texttt{3-1-40} & \texttt{0:0} \\
+\texttt{20314-} & \texttt{0:0} & \texttt{3-1-41} & \texttt{0:0} \\
+\texttt{204-} & \texttt{0:0} & \texttt{3-10} & \texttt{4:29/30} \\
+\texttt{204-0-} & \texttt{1:0} & \texttt{3-1001} & \texttt{4:5/6} \\
+\texttt{204-1-} & \texttt{3:0} & \texttt{3-102-} & \texttt{0:0, 4:0} \\
+\texttt{204-11} & \texttt{3:0} & \texttt{3-1021} & \texttt{0:0} \\
+\texttt{204-3-} & \texttt{0:0} & \texttt{3-104-} & \texttt{0:3/10} \\
+\texttt{2041} & \texttt{1:0, 3:0} & \texttt{3-1040} & \texttt{2:0} \\
+\texttt{20410-} & \texttt{3:0} & \texttt{3-11} & \texttt{2:0, 4:0} \\
+\texttt{20411-} & \texttt{0:0, 3:0} & \texttt{3-110-} & \texttt{4:0} \\
+\texttt{204110} & \texttt{3:0} & \texttt{3-1100} & \texttt{4:0} \\
+\texttt{20413-} & \texttt{0:0} & \texttt{3-1120} & \texttt{4:0} \\
+\texttt{204130} & \texttt{0:0} & \texttt{3-1140} & \texttt{2:0} \\
+\texttt{21} & \texttt{4:5/8} & \texttt{3-2-} & \texttt{0:21/26} \\
+\texttt{210-} & \texttt{4:7/24} & \texttt{3-2-4-} & \texttt{0:0, 1:0} \\
+\texttt{210-3-} & \texttt{4:0} & \texttt{3-211-} & \texttt{4:0} \\
+\texttt{210-30} & \texttt{4:0} & \texttt{3-4-2-} & \texttt{0:0, 1:0} \\
+\texttt{211-} & \texttt{4:0} & \texttt{3-4021} & \texttt{0:0} \\
+\texttt{211-0-} & \texttt{4:0} & \texttt{3-41} & \texttt{0:0, 1:3/34, 2:12/17} \\
+\texttt{211-30} & \texttt{0:0, 4:0} & \texttt{3-410-} & \texttt{1:10/17} \\
+\texttt{213-} & \texttt{0:0, 1:0, 4:0} & \texttt{3-4100} & \texttt{2:25/34} \\
+\texttt{213-10} & \texttt{0:0, 4:0} & \texttt{3-411-} & \texttt{0:0} \\
+\texttt{213-4-} & \texttt{0:0} & \texttt{30} & \texttt{0:0, 2:3/5, 4:11/15} \\
+\texttt{21300-} & \texttt{4:0} & \texttt{300-1-} & \texttt{2:3/10} \\
+\texttt{21301-} & \texttt{0:0, 4:0} & \texttt{300-21} & \texttt{4:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{300-41} & \texttt{2:1/15} & \texttt{312-4-} & \texttt{0:0} \\
+\texttt{3000} & \texttt{1:1/5, 2:1/5} & \texttt{312-40} & \texttt{1:21/47} \\
+\texttt{300011} & \texttt{2:0} & \texttt{3120} & \texttt{0:0, 4:0} \\
+\texttt{300021} & \texttt{4:0} & \texttt{31200-} & \texttt{4:0} \\
+\texttt{301-} & \texttt{2:9/10} & \texttt{312000} & \texttt{4:0} \\
+\texttt{301-0-} & \texttt{2:9/10, 4:0} & \texttt{31201-} & \texttt{4:0} \\
+\texttt{301-2-} & \texttt{4:0} & \texttt{312040} & \texttt{0:0} \\
+\texttt{301-20} & \texttt{4:0} & \texttt{314-} & \texttt{0:7/8, 1:0} \\
+\texttt{301-21} & \texttt{4:0} & \texttt{314-2-} & \texttt{1:3/8} \\
+\texttt{301-4-} & \texttt{2:0} & \texttt{31402-} & \texttt{0:37/84} \\
+\texttt{3011} & \texttt{2:0, 4:0} & \texttt{4-} & \texttt{0:11/13, 1:5/13, 2:25/26, 3:11/13} \\
+\texttt{30110-} & \texttt{4:0} & \texttt{4-0-1-} & \texttt{2:0, 3:1/26} \\
+\texttt{302-0-} & \texttt{1:0} & \texttt{4-0-11} & \texttt{2:0} \\
+\texttt{302-01} & \texttt{4:1/30} & \texttt{4-001-} & \texttt{2:0} \\
+\texttt{302-1-} & \texttt{4:0} & \texttt{4-0011} & \texttt{2:0, 3:0} \\
+\texttt{302-4-} & \texttt{0:19/20, 1:0} & \texttt{4-01} & \texttt{3:7/11} \\
+\texttt{302001} & \texttt{4:0} & \texttt{4-011-} & \texttt{2:53/88} \\
+\texttt{30201-} & \texttt{4:0} & \texttt{4-1-0-} & \texttt{2:0, 3:0} \\
+\texttt{30204-} & \texttt{1:0} & \texttt{4-10} & \texttt{3:0} \\
+\texttt{302041} & \texttt{0:0} & \texttt{4-100-} & \texttt{2:0} \\
+\texttt{3021} & \texttt{1:0} & \texttt{4-102-} & \texttt{3:0} \\
+\texttt{30210-} & \texttt{4:0} & \texttt{4-11} & \texttt{2:0, 3:0} \\
+\texttt{304-1-} & \texttt{2:1/10} & \texttt{4-110-} & \texttt{2:0} \\
+\texttt{304-2-} & \texttt{1:0} & \texttt{4-1100} & \texttt{2:0} \\
+\texttt{30401-} & \texttt{0:0} & \texttt{4-112-} & \texttt{3:0} \\
+\texttt{30402-} & \texttt{1:0} & \texttt{4-1120} & \texttt{3:0} \\
+\texttt{3041} & \texttt{0:0} & \texttt{4-2-3-} & \texttt{0:0, 1:0} \\
+\texttt{304100} & \texttt{2:0} & \texttt{4-20} & \texttt{1:0} \\
+\texttt{30411-} & \texttt{0:41/44} & \texttt{4-203-} & \texttt{1:0} \\
+\texttt{30412-} & \texttt{0:0} & \texttt{4-21} & \texttt{0:0, 1:0} \\
+\texttt{31} & \texttt{4:1/8} & \texttt{4-3-} & \texttt{1:15/26} \\
+\texttt{310-} & \texttt{4:1/4} & \texttt{4-3-11} & \texttt{2:0} \\
+\texttt{310-1-} & \texttt{4:1/3} & \texttt{4-3-2-} & \texttt{0:0, 1:0} \\
+\texttt{310-2-} & \texttt{4:85/96} & \texttt{4-3-21} & \texttt{0:0} \\
+\texttt{310-20} & \texttt{4:0} & \texttt{4-301-} & \texttt{2:5/16} \\
+\texttt{311-} & \texttt{4:0} & \texttt{4-302-} & \texttt{1:0} \\
+\texttt{311-20} & \texttt{0:0} & \texttt{4-3021} & \texttt{1:0} \\
+\texttt{312-} & \texttt{0:0, 1:27/32, 4:1/48} & \texttt{4-31} & \texttt{0:39/55} \\
+\texttt{312-0-} & \texttt{4:61/96} & \texttt{4-3100} & \texttt{1:0} \\
+\texttt{312-00} & \texttt{4:0} & \texttt{4-311-} & \texttt{0:41/44} \\
+\texttt{312-1-} & \texttt{0:0, 4:103/128} & \texttt{4-3120} & \texttt{1:3/11} \\
+\texttt{312-10} & \texttt{4:0} & \texttt{40} & \texttt{2:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{400-2-} & \texttt{3:1/2} & \texttt{410030} & \texttt{2:1/3} \\
+\texttt{400-21} & \texttt{1:2/3} & \texttt{411-} & \texttt{0:5/24, 2:71/96, 3:19/24} \\
+\texttt{4001} & \texttt{2:13/15} & \texttt{411-0-} & \texttt{3:19/24} \\
+\texttt{400110} & \texttt{2:0} & \texttt{411-00} & \texttt{2:10/19, 3:0} \\
+\texttt{401-} & \texttt{2:0, 3:11/60} & \texttt{411-2-} & \texttt{0:85/96, 3:199/384} \\
+\texttt{401-2-} & \texttt{0:0} & \texttt{411-20} & \texttt{0:0} \\
+\texttt{4011} & \texttt{2:0, 3:0} & \texttt{411-3-} & \texttt{0:5/12} \\
+\texttt{401100} & \texttt{2:0} & \texttt{411-30} & \texttt{0:0, 2:0} \\
+\texttt{401120} & \texttt{3:0} & \texttt{4110} & \texttt{0:0} \\
+\texttt{402-} & \texttt{0:0} & \texttt{411000} & \texttt{2:0} \\
+\texttt{4020} & \texttt{0:0, 1:0} & \texttt{41102-} & \texttt{0:0, 3:0} \\
+\texttt{40201-} & \texttt{0:0, 3:0} & \texttt{41103-} & \texttt{0:0} \\
+\texttt{403-21} & \texttt{0:0} & \texttt{412-} & \texttt{0:95/96, 3:11/96} \\
+\texttt{4031} & \texttt{1:0} & \texttt{412-0-} & \texttt{1:19/24, 3:5/16} \\
+\texttt{40312-} & \texttt{0:1/3, 1:0} & \texttt{412-1-} & \texttt{0:199/384, 3:5/12} \\
+\texttt{403120} & \texttt{0:0} & \texttt{412-3-} & \texttt{0:0, 1:1/96} \\
+\texttt{41} & \texttt{0:1/8, 1:5/8, 2:5/8, 3:1/8} & \texttt{4120} & \texttt{0:0} \\
+\texttt{410-} & \texttt{2:0, 3:1/4} & \texttt{41200-} & \texttt{3:0} \\
+\texttt{410-1-} & \texttt{3:0} & \texttt{41201-} & \texttt{0:0, 3:0} \\
+\texttt{410-2-} & \texttt{3:79/96} & \texttt{413-} & \texttt{0:0} \\
+\texttt{410-20} & \texttt{1:0, 3:0} & \texttt{413-1-} & \texttt{0:31/96} \\
+\texttt{410-30} & \texttt{1:2/9} & \texttt{4130} & \texttt{0:22/105, 1:0, 2:11/21} \\
+\texttt{4100} & \texttt{1:11/21, 2:0, 3:0} & \texttt{41300-} & \texttt{1:67/105, 2:9/35} \\
+\texttt{41002-} & \texttt{3:0} & \texttt{41301-} & \texttt{0:0} \\
+\texttt{410020} & \texttt{1:0} &  &  \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+\endgroup
+
+\goodbreak
+\paragraph{Ex-ante PI policy $\pi_+$ on $S_+$ ($u_1 \ge u_2$), ratio $\frac{5}{8}$ (\texttt{TP5-PI-PLUS}; 438 non-unit histories).}
+\par\nopagebreak\vspace{3pt}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{emp} & \texttt{0:5/8, 1:79/98, 2:5/8, 3:5/8, 4:5/8} & \texttt{001-3-} & \texttt{2:1/4, 4:1/18} \\
+\texttt{0-} & \texttt{2:5/8, 3:1/4, 4:197/288} & \texttt{001-4-} & \texttt{2:0} \\
+\texttt{0-1-} & \texttt{3:5/16} & \texttt{001-40} & \texttt{3:0} \\
+\texttt{0-1-31} & \texttt{4:0} & \texttt{0011} & \texttt{4:0} \\
+\texttt{0-1-4-} & \texttt{2:0, 3:0} & \texttt{00113-} & \texttt{2:0} \\
+\texttt{0-11} & \texttt{2:0, 3:0} & \texttt{00114-} & \texttt{2:0, 3:0} \\
+\texttt{0-112-} & \texttt{4:0} & \texttt{002-} & \texttt{3:0, 4:11/18} \\
+\texttt{0-1120} & \texttt{4:0} & \texttt{002-11} & \texttt{4:0} \\
+\texttt{0-113-} & \texttt{2:0} & \texttt{002-4-} & \texttt{1:7/12} \\
+\texttt{0-114-} & \texttt{2:0, 3:0} & \texttt{002-41} & \texttt{3:0} \\
+\texttt{0-2-} & \texttt{1:27/32, 4:25/48} & \texttt{00201-} & \texttt{4:0} \\
+\texttt{0-2-10} & \texttt{4:0} & \texttt{002011} & \texttt{4:0} \\
+\texttt{0-2-31} & \texttt{4:1/16} & \texttt{002041} & \texttt{3:0} \\
+\texttt{0-2011} & \texttt{4:0} & \texttt{003-} & \texttt{1:1/3} \\
+\texttt{0-2031} & \texttt{4:0} & \texttt{003-11} & \texttt{2:0} \\
+\texttt{0-2041} & \texttt{3:0} & \texttt{003-2-} & \texttt{1:5/6} \\
+\texttt{0-21} & \texttt{4:0} & \texttt{0031} & \texttt{4:0} \\
+\texttt{0-213-} & \texttt{1:0} & \texttt{00312-} & \texttt{4:0} \\
+\texttt{0-2130} & \texttt{1:0, 4:0} & \texttt{003120} & \texttt{4:0} \\
+\texttt{0-2140} & \texttt{1:0} & \texttt{004-} & \texttt{1:17/18} \\
+\texttt{0-3-21} & \texttt{1:0, 4:7/8} & \texttt{004-10} & \texttt{2:0} \\
+\texttt{0-3-41} & \texttt{1:23/24} & \texttt{004-11} & \texttt{3:0} \\
+\texttt{0-30} & \texttt{2:2/3} & \texttt{0041} & \texttt{2:0, 3:0} \\
+\texttt{0-301-} & \texttt{2:5/6, 4:13/18} & \texttt{00412-} & \texttt{1:3/4, 3:403/432} \\
+\texttt{0-3011} & \texttt{4:0} & \texttt{004120} & \texttt{3:0} \\
+\texttt{0-3021} & \texttt{4:0} & \texttt{01} & \texttt{4:11/36} \\
+\texttt{0-3041} & \texttt{2:17/18} & \texttt{011-} & \texttt{4:17/60} \\
+\texttt{0-31} & \texttt{4:0} & \texttt{011-2-} & \texttt{3:5/8} \\
+\texttt{0-312-} & \texttt{4:0} & \texttt{011-3-} & \texttt{4:43/60} \\
+\texttt{0-3120} & \texttt{4:0} & \texttt{011-40} & \texttt{2:19/43} \\
+\texttt{0-4-1-} & \texttt{2:0} & \texttt{0110} & \texttt{4:0} \\
+\texttt{0-4-21} & \texttt{1:0} & \texttt{01103-} & \texttt{4:0} \\
+\texttt{0-401-} & \texttt{2:0, 3:0} & \texttt{012-} & \texttt{3:3/5} \\
+\texttt{0-4011} & \texttt{2:0} & \texttt{012-1-} & \texttt{3:0, 4:0} \\
+\texttt{0-403-} & \texttt{1:83/91} & \texttt{012-10} & \texttt{3:0, 4:3/4} \\
+\texttt{0-41} & \texttt{2:0, 3:0} & \texttt{013-} & \texttt{4:3/5} \\
+\texttt{0-411-} & \texttt{3:0} & \texttt{013-1-} & \texttt{4:2/15} \\
+\texttt{0-412-} & \texttt{3:0} & \texttt{013-10} & \texttt{2:0} \\
+\texttt{0-413-} & \texttt{2:187/197} & \texttt{014-1-} & \texttt{2:69/160} \\
+\texttt{00} & \texttt{2:0} & \texttt{1-} & \texttt{0:25/32, 2:277/784, 3:909/1568, 4:909/1568} \\
+\texttt{001-} & \texttt{4:13/36} & \texttt{1-0-} & \texttt{4:1991/3136} \\
+\texttt{001-2-} & \texttt{3:0, 4:0} & \texttt{1-0-31} & \texttt{4:811/1568} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{1-0-4-} & \texttt{2:0} & \texttt{1-412-} & \texttt{3:353/404} \\
+\texttt{1-0-40} & \texttt{3:0} & \texttt{1-4120} & \texttt{0:0} \\
+\texttt{1-00} & \texttt{3:0} & \texttt{1-413-} & \texttt{2:0} \\
+\texttt{1-002-} & \texttt{3:0, 4:0} & \texttt{10} & \texttt{0:0, 2:0, 3:0, 4:0} \\
+\texttt{1-003-} & \texttt{2:0} & \texttt{100-} & \texttt{3:0} \\
+\texttt{1-0030} & \texttt{2:0} & \texttt{100-2-} & \texttt{4:0} \\
+\texttt{1-004-} & \texttt{2:0} & \texttt{100-4-} & \texttt{3:0} \\
+\texttt{1-0041} & \texttt{2:0} & \texttt{1000} & \texttt{3:0} \\
+\texttt{1-01} & \texttt{2:0, 3:10/49, 4:131/490} & \texttt{10002-} & \texttt{3:0, 4:0} \\
+\texttt{1-012-} & \texttt{4:664/735} & \texttt{100021} & \texttt{4:0} \\
+\texttt{1-013-} & \texttt{4:0} & \texttt{10003-} & \texttt{2:0, 4:0} \\
+\texttt{1-0130} & \texttt{2:153/325} & \texttt{10004-} & \texttt{2:0, 3:0} \\
+\texttt{1-014-} & \texttt{3:0} & \texttt{102-} & \texttt{3:0, 4:0} \\
+\texttt{1-0140} & \texttt{2:0} & \texttt{102-0-} & \texttt{3:0, 4:0} \\
+\texttt{1-2-} & \texttt{0:4177/6272, 3:3771/6272, 4:3537/6272} & \texttt{102-3-} & \texttt{4:0} \\
+\texttt{1-2-00} & \texttt{3:0, 4:0} & \texttt{102-30} & \texttt{0:0, 4:0} \\
+\texttt{1-2-30} & \texttt{0:0, 4:85/2501} & \texttt{102-4-} & \texttt{0:0} \\
+\texttt{1-2-40} & \texttt{0:0, 3:2617/2735} & \texttt{10200-} & \texttt{3:0, 4:0} \\
+\texttt{1-2-41} & \texttt{3:0} & \texttt{10203-} & \texttt{0:0, 4:0} \\
+\texttt{1-203-} & \texttt{0:719/1014, 4:0} & \texttt{102031} & \texttt{4:0} \\
+\texttt{1-2031} & \texttt{0:0} & \texttt{102041} & \texttt{3:0} \\
+\texttt{1-3-} & \texttt{0:365/784, 4:27/32} & \texttt{103-01} & \texttt{2:0, 4:0} \\
+\texttt{1-3-00} & \texttt{2:295/838, 4:0} & \texttt{103-2-} & \texttt{0:0, 4:0} \\
+\texttt{1-3-21} & \texttt{4:0} & \texttt{103-4-} & \texttt{0:0} \\
+\texttt{1-3-40} & \texttt{0:0, 2:0} & \texttt{103-41} & \texttt{2:0} \\
+\texttt{1-30} & \texttt{2:20/659} & \texttt{10300-} & \texttt{4:0} \\
+\texttt{1-3001} & \texttt{2:0, 4:326/659} & \texttt{103001} & \texttt{4:0} \\
+\texttt{1-302-} & \texttt{4:1357/2636} & \texttt{10302-} & \texttt{0:0, 4:0} \\
+\texttt{1-3020} & \texttt{4:0} & \texttt{103021} & \texttt{4:0} \\
+\texttt{1-3021} & \texttt{0:0, 4:0} & \texttt{10304-} & \texttt{0:0, 2:0} \\
+\texttt{1-304-} & \texttt{0:0, 2:811/1318} & \texttt{103041} & \texttt{2:0} \\
+\texttt{1-3041} & \texttt{2:0} & \texttt{104-} & \texttt{0:0, 2:0} \\
+\texttt{1-31} & \texttt{4:0} & \texttt{104-00} & \texttt{3:0} \\
+\texttt{1-314-} & \texttt{0:0} & \texttt{104-20} & \texttt{0:0} \\
+\texttt{1-4-} & \texttt{0:1649/3136, 2:0, 3:409/3136} & \texttt{104-3-} & \texttt{2:0} \\
+\texttt{1-4-0-} & \texttt{2:0, 3:1535/1568} & \texttt{104-31} & \texttt{0:0} \\
+\texttt{1-4-01} & \texttt{2:0, 3:0} & \texttt{1040} & \texttt{0:0, 2:0} \\
+\texttt{1-40} & \texttt{0:583/659} & \texttt{10400-} & \texttt{3:0} \\
+\texttt{1-4000} & \texttt{2:0} & \texttt{10402-} & \texttt{0:0} \\
+\texttt{1-402-} & \texttt{0:121/659, 3:0} & \texttt{104020} & \texttt{0:0} \\
+\texttt{1-403-} & \texttt{0:222/659} & \texttt{110-} & \texttt{2:0} \\
+\texttt{1-41} & \texttt{2:791/909} & \texttt{110-3-} & \texttt{2:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{110-4-} & \texttt{2:153/316} & \texttt{2-30} & \texttt{0:0} \\
+\texttt{1100} & \texttt{2:0} & \texttt{2-3000} & \texttt{4:10/21} \\
+\texttt{11003-} & \texttt{2:0} & \texttt{2-301-} & \texttt{0:0, 4:0} \\
+\texttt{112-} & \texttt{4:59/79} & \texttt{2-304-} & \texttt{1:0} \\
+\texttt{112-0-} & \texttt{4:0} & \texttt{2-3041} & \texttt{0:0} \\
+\texttt{112-3-} & \texttt{4:0} & \texttt{2-31} & \texttt{0:3/5, 4:0} \\
+\texttt{113-} & \texttt{2:0} & \texttt{2-310-} & \texttt{4:0} \\
+\texttt{113-0-} & \texttt{2:0} & \texttt{2-3100} & \texttt{1:0} \\
+\texttt{113-00} & \texttt{2:0} & \texttt{2-311-} & \texttt{0:41/50} \\
+\texttt{113-2-} & \texttt{4:0} & \texttt{2-314-} & \texttt{1:24/25} \\
+\texttt{113-20} & \texttt{4:0} & \texttt{2-4-3-} & \texttt{1:55/64} \\
+\texttt{114-} & \texttt{2:0} & \texttt{2-4-31} & \texttt{1:0} \\
+\texttt{114-0-} & \texttt{2:0, 3:0} & \texttt{2-401-} & \texttt{3:0} \\
+\texttt{114-00} & \texttt{2:0} & \texttt{2-403-} & \texttt{0:0} \\
+\texttt{2-} & \texttt{0:5/8, 1:5/8, 3:25/32, 4:11/16} & \texttt{2-41} & \texttt{0:0, 1:8/33, 3:25/66} \\
+\texttt{2-0-} & \texttt{3:3/8} & \texttt{2-410-} & \texttt{3:0} \\
+\texttt{2-0-11} & \texttt{3:0} & \texttt{2-4100} & \texttt{1:10/11, 3:16/33} \\
+\texttt{2-0-31} & \texttt{4:0} & \texttt{2-411-} & \texttt{0:7/132, 3:5/8} \\
+\texttt{2-0-41} & \texttt{3:41/96} & \texttt{2-413-} & \texttt{0:0} \\
+\texttt{2-00} & \texttt{4:0} & \texttt{20} & \texttt{0:0, 1:0, 3:0} \\
+\texttt{2-001-} & \texttt{4:0} & \texttt{200-} & \texttt{4:0} \\
+\texttt{2-0011} & \texttt{3:0} & \texttt{200-1-} & \texttt{3:0, 4:0} \\
+\texttt{2-003-} & \texttt{4:4/9} & \texttt{200-31} & \texttt{4:0} \\
+\texttt{2-0031} & \texttt{1:1/6, 4:5/9} & \texttt{20001-} & \texttt{3:0, 4:0} \\
+\texttt{2-01} & \texttt{4:3/4} & \texttt{200011} & \texttt{3:0} \\
+\texttt{2-0110} & \texttt{3:0} & \texttt{200031} & \texttt{4:0} \\
+\texttt{2-1-} & \texttt{0:39/64, 3:45/64, 4:35/64} & \texttt{20004-} & \texttt{1:5/6} \\
+\texttt{2-1-00} & \texttt{3:0, 4:0} & \texttt{200041} & \texttt{1:0} \\
+\texttt{2-1-30} & \texttt{0:0, 4:0} & \texttt{201-} & \texttt{3:0, 4:0} \\
+\texttt{2-1-31} & \texttt{0:13/15} & \texttt{201-0-} & \texttt{3:0, 4:0} \\
+\texttt{2-1-40} & \texttt{0:0, 3:10/87} & \texttt{201-3-} & \texttt{4:0} \\
+\texttt{2-1-41} & \texttt{0:97/105} & \texttt{201-30} & \texttt{0:0, 4:0} \\
+\texttt{2-100-} & \texttt{3:0} & \texttt{20100-} & \texttt{3:0, 4:0} \\
+\texttt{2-103-} & \texttt{0:0, 4:0} & \texttt{201001} & \texttt{3:0, 4:0} \\
+\texttt{2-1031} & \texttt{4:0} & \texttt{20103-} & \texttt{0:0, 4:0} \\
+\texttt{2-1041} & \texttt{3:0} & \texttt{201031} & \texttt{0:0, 4:0} \\
+\texttt{2-110-} & \texttt{3:0} & \texttt{203-01} & \texttt{4:0} \\
+\texttt{2-3-} & \texttt{4:43/48} & \texttt{203-1-} & \texttt{0:0, 4:0} \\
+\texttt{2-3-11} & \texttt{4:0} & \texttt{203-4-} & \texttt{0:0, 1:0} \\
+\texttt{2-3-4-} & \texttt{1:0} & \texttt{203-41} & \texttt{0:0, 1:0} \\
+\texttt{2-3-40} & \texttt{0:0, 1:0} & \texttt{2030} & \texttt{0:0} \\
+\texttt{2-3-41} & \texttt{0:8/43} & \texttt{20301-} & \texttt{0:0, 4:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{203011} & \texttt{4:0} & \texttt{3-1001} & \texttt{4:0} \\
+\texttt{20304-} & \texttt{1:0} & \texttt{3-102-} & \texttt{4:0} \\
+\texttt{203041} & \texttt{0:0, 1:0} & \texttt{3-1021} & \texttt{0:0, 4:0} \\
+\texttt{204-11} & \texttt{3:0} & \texttt{3-11} & \texttt{2:0} \\
+\texttt{204-3-} & \texttt{1:0} & \texttt{3-110-} & \texttt{2:0} \\
+\texttt{204-31} & \texttt{0:0, 1:0} & \texttt{3-1100} & \texttt{2:0} \\
+\texttt{2041} & \texttt{0:0, 3:0} & \texttt{3-112-} & \texttt{4:0} \\
+\texttt{20410-} & \texttt{1:0} & \texttt{3-1120} & \texttt{4:0} \\
+\texttt{21} & \texttt{4:0} & \texttt{3-2-} & \texttt{0:3/16} \\
+\texttt{210-} & \texttt{1:0, 4:0} & \texttt{3-2-11} & \texttt{4:0} \\
+\texttt{210-40} & \texttt{1:0} & \texttt{3-2-4-} & \texttt{1:0} \\
+\texttt{211-3-} & \texttt{0:0, 4:0} & \texttt{3-201-} & \texttt{0:0, 4:0} \\
+\texttt{213-} & \texttt{0:0, 1:0, 4:2/3} & \texttt{3-2011} & \texttt{4:0} \\
+\texttt{213-00} & \texttt{4:0} & \texttt{3-204-} & \texttt{0:0} \\
+\texttt{213-10} & \texttt{0:0, 4:0} & \texttt{3-21} & \texttt{4:0} \\
+\texttt{213-40} & \texttt{1:0} & \texttt{3-210-} & \texttt{1:1/7, 4:5/7} \\
+\texttt{2130} & \texttt{0:0} & \texttt{3-211-} & \texttt{0:0} \\
+\texttt{21300-} & \texttt{4:1/3} & \texttt{3-214-} & \texttt{1:0} \\
+\texttt{213000} & \texttt{4:0} & \texttt{3-2140} & \texttt{0:0, 1:0} \\
+\texttt{21301-} & \texttt{4:1/4} & \texttt{3-4-11} & \texttt{2:0} \\
+\texttt{214-} & \texttt{1:0} & \texttt{3-4-2-} & \texttt{1:0} \\
+\texttt{214-0-} & \texttt{1:0} & \texttt{3-41} & \texttt{0:5/12} \\
+\texttt{214-30} & \texttt{0:0, 1:0} & \texttt{3-411-} & \texttt{0:305/432} \\
+\texttt{2140} & \texttt{1:0} & \texttt{3-412-} & \texttt{0:55/96} \\
+\texttt{21403-} & \texttt{1:0} & \texttt{30} & \texttt{4:2/3} \\
+\texttt{214030} & \texttt{0:2/15, 1:0} & \texttt{300-} & \texttt{1:25/33} \\
+\texttt{3-} & \texttt{0:1/4, 1:16/47, 2:7/8} & \texttt{300-10} & \texttt{4:0} \\
+\texttt{3-0-11} & \texttt{2:0} & \texttt{300-11} & \texttt{2:0} \\
+\texttt{3-0-21} & \texttt{1:0, 4:0} & \texttt{30012-} & \texttt{4:11/18} \\
+\texttt{3-0-41} & \texttt{2:23/24} & \texttt{301-01} & \texttt{4:0} \\
+\texttt{3-00} & \texttt{2:2/3} & \texttt{301-2-} & \texttt{4:0} \\
+\texttt{3-001-} & \texttt{4:4/11} & \texttt{301-21} & \texttt{0:0} \\
+\texttt{3-0011} & \texttt{4:0} & \texttt{301-41} & \texttt{2:487/564} \\
+\texttt{3-0020} & \texttt{4:0} & \texttt{302-} & \texttt{4:13/18} \\
+\texttt{3-0021} & \texttt{1:1/2, 4:0} & \texttt{302-1-} & \texttt{0:17/24} \\
+\texttt{3-004-} & \texttt{1:14/15} & \texttt{302-11} & \texttt{4:0} \\
+\texttt{3-01} & \texttt{4:0} & \texttt{302-4-} & \texttt{0:0, 1:7/12} \\
+\texttt{3-011-} & \texttt{2:21/88, 4:0} & \texttt{302-40} & \texttt{1:0} \\
+\texttt{3-1-} & \texttt{0:299/752, 2:1227/1504, 4:7/32} & \texttt{302-41} & \texttt{0:3/26} \\
+\texttt{3-1-01} & \texttt{2:22/299, 4:0} & \texttt{3021} & \texttt{1:0, 4:0} \\
+\texttt{3-1-20} & \texttt{4:0} & \texttt{30210-} & \texttt{4:0} \\
+\texttt{3-1-41} & \texttt{0:0, 2:0} & \texttt{30211-} & \texttt{0:0, 4:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{30214-} & \texttt{0:0, 1:0} & \texttt{4-21} & \texttt{1:0} \\
+\texttt{302140} & \texttt{0:0} & \texttt{4-211-} & \texttt{0:0} \\
+\texttt{304-} & \texttt{1:0} & \texttt{4-213-} & \texttt{1:0} \\
+\texttt{304-10} & \texttt{2:0} & \texttt{4-2130} & \texttt{1:0} \\
+\texttt{304-21} & \texttt{1:0} & \texttt{4-3-} & \texttt{1:0} \\
+\texttt{3040} & \texttt{1:0} & \texttt{4-3-21} & \texttt{1:0} \\
+\texttt{30401-} & \texttt{2:1/108} & \texttt{4-31} & \texttt{0:35/36, 1:29/32} \\
+\texttt{30402-} & \texttt{1:0} & \texttt{4-3100} & \texttt{1:0} \\
+\texttt{3041} & \texttt{0:0, 2:1/6} & \texttt{4-3110} & \texttt{0:0} \\
+\texttt{30411-} & \texttt{0:0} & \texttt{4-312-} & \texttt{1:5/64} \\
+\texttt{30412-} & \texttt{0:0} & \texttt{40} & \texttt{1:0} \\
+\texttt{31} & \texttt{4:0} & \texttt{400-1-} & \texttt{3:0} \\
+\texttt{310-} & \texttt{4:0} & \texttt{400-11} & \texttt{2:0} \\
+\texttt{310-2-} & \texttt{4:41/60} & \texttt{40011-} & \texttt{3:8/9} \\
+\texttt{310-20} & \texttt{4:0} & \texttt{401-} & \texttt{2:31/36, 3:1/36} \\
+\texttt{311-2-} & \texttt{0:491/1880, 4:3379/3760} & \texttt{401-0-} & \texttt{2:7/36} \\
+\texttt{311-20} & \texttt{0:0, 4:0} & \texttt{401-2-} & \texttt{3:13/48} \\
+\texttt{311-4-} & \texttt{0:1157/1880} & \texttt{4010} & \texttt{2:0} \\
+\texttt{312-} & \texttt{4:5/12} & \texttt{40100-} & \texttt{3:8/9} \\
+\texttt{312-0-} & \texttt{4:0} & \texttt{40102-} & \texttt{3:0} \\
+\texttt{312-1-} & \texttt{4:19/40} & \texttt{40103-} & \texttt{0:0} \\
+\texttt{312-4-} & \texttt{0:0} & \texttt{401031} & \texttt{0:0} \\
+\texttt{3120} & \texttt{1:0, 4:0} & \texttt{402-0-} & \texttt{1:5/9} \\
+\texttt{31201-} & \texttt{0:0, 4:0} & \texttt{402-3-} & \texttt{1:25/36} \\
+\texttt{314-} & \texttt{1:0} & \texttt{4021} & \texttt{1:0} \\
+\texttt{314-1-} & \texttt{0:0} & \texttt{40210-} & \texttt{1:0} \\
+\texttt{3140} & \texttt{0:1/3, 1:106/135} & \texttt{402110} & \texttt{0:0} \\
+\texttt{31402-} & \texttt{0:0, 1:17/60} & \texttt{40213-} & \texttt{1:0} \\
+\texttt{4-} & \texttt{0:11/16} & \texttt{402130} & \texttt{1:0} \\
+\texttt{4-0-1-} & \texttt{2:0} & \texttt{403-21} & \texttt{1:0} \\
+\texttt{4-011-} & \texttt{2:0} & \texttt{4031} & \texttt{0:0, 1:0} \\
+\texttt{4-0110} & \texttt{2:3/11} & \texttt{40312-} & \texttt{1:0} \\
+\texttt{4-1-} & \texttt{0:25/64} & \texttt{403120} & \texttt{0:4/9} \\
+\texttt{4-1-0-} & \texttt{2:0, 3:0} & \texttt{41} & \texttt{0:1/3, 2:0, 3:0} \\
+\texttt{4-1-31} & \texttt{0:27/32} & \texttt{410-} & \texttt{2:0, 3:0} \\
+\texttt{4-11} & \texttt{2:0} & \texttt{410-1-} & \texttt{3:0} \\
+\texttt{4-110-} & \texttt{2:0} & \texttt{410-2-} & \texttt{1:7/12, 3:5/6} \\
+\texttt{4-1100} & \texttt{2:0} & \texttt{410-20} & \texttt{3:0} \\
+\texttt{4-112-} & \texttt{3:0} & \texttt{4100} & \texttt{2:0, 3:0} \\
+\texttt{4-2-} & \texttt{0:1/16} & \texttt{41002-} & \texttt{3:0} \\
+\texttt{4-2-3-} & \texttt{1:0} & \texttt{410020} & \texttt{3:0} \\
+\texttt{4-2-31} & \texttt{0:0} & \texttt{411-} & \texttt{0:11/12, 2:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{411-2-} & \texttt{0:1/12} & \texttt{41203-} & \texttt{0:14/15} \\
+\texttt{411-3-} & \texttt{2:1/2} & \texttt{413-} & \texttt{0:17/27} \\
+\texttt{412-} & \texttt{1:5/12, 3:1/6} & \texttt{413-00} & \texttt{2:9/10} \\
+\texttt{412-0-} & \texttt{3:7/12} & \texttt{413-1-} & \texttt{0:0} \\
+\texttt{412-1-} & \texttt{0:21/80, 3:5/24} & \texttt{413-2-} & \texttt{0:0} \\
+\texttt{412-10} & \texttt{3:0} & \texttt{4130} & \texttt{0:0, 2:2/3} \\
+\texttt{412-3-} & \texttt{0:0} & \texttt{41301-} & \texttt{0:5/12, 2:19/24} \\
+\texttt{4120} & \texttt{0:0, 1:0} & \texttt{41302-} & \texttt{0:0} \\
+\texttt{412000} & \texttt{3:0} & \texttt{413020} & \texttt{1:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+\endgroup
+
+\subsection{Explicit Policies for Theorem~\ref{thm:k23m} ($K_{2,3}-e$, $n = 5$)}
+\label{app:policies-k23m}
+For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained identically from $\pi_+$ by applying the exact graph and marginal automorphism $(0 \leftrightarrow 1,\, 3 \leftrightarrow 4,\, 2 \leftrightarrow 2)$ to all edge indices.
+
+\goodbreak
+\paragraph{Oblivious OCRS primal policy, selectability $\frac{1}{2}$ (\texttt{K23M-OCRS}; 327 non-unit histories).}
+\par\nopagebreak\vspace{3pt}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{emp} & \texttt{0:4/7, 1:1/2, 2:1/2, 3:1/2, 4:1/2} & \texttt{002-4-} & \texttt{3:0} \\
+\texttt{0-} & \texttt{2:11/21, 3:2/3, 4:4/7} & \texttt{002-40} & \texttt{3:0} \\
+\texttt{0-1-} & \texttt{2:47/63} & \texttt{0021} & \texttt{3:0} \\
+\texttt{0-1-2-} & \texttt{3:0, 4:0} & \texttt{003-} & \texttt{1:0, 2:0} \\
+\texttt{0-1-31} & \texttt{2:31/63} & \texttt{003-10} & \texttt{2:0, 4:0} \\
+\texttt{0-1-41} & \texttt{2:31/63} & \texttt{003-4-} & \texttt{1:0} \\
+\texttt{0-11} & \texttt{3:0} & \texttt{0030} & \texttt{1:0, 2:0, 4:0} \\
+\texttt{0-1120} & \texttt{3:13/21} & \texttt{00301-} & \texttt{4:0} \\
+\texttt{0-2-} & \texttt{3:8/21, 4:4/7} & \texttt{00304-} & \texttt{2:0} \\
+\texttt{0-2-1-} & \texttt{3:0, 4:0} & \texttt{004-} & \texttt{1:0} \\
+\texttt{0-2-3-} & \texttt{1:20/21, 4:0} & \texttt{004-1-} & \texttt{2:0, 3:0} \\
+\texttt{0-2-31} & \texttt{1:0} & \texttt{004-10} & \texttt{2:0, 3:0} \\
+\texttt{0-20} & \texttt{1:2/5, 4:0} & \texttt{004-2-} & \texttt{3:0} \\
+\texttt{0-201-} & \texttt{3:13/30} & \texttt{004-21} & \texttt{3:0} \\
+\texttt{0-211-} & \texttt{4:4/11} & \texttt{004-3-} & \texttt{1:0} \\
+\texttt{0-214-} & \texttt{3:3/11} & \texttt{0040} & \texttt{1:0} \\
+\texttt{0-3-2-} & \texttt{1:3/7, 4:0} & \texttt{00401-} & \texttt{3:0} \\
+\texttt{0-3-4-} & \texttt{1:8/21, 2:0} & \texttt{004010} & \texttt{2:0} \\
+\texttt{0-30} & \texttt{4:0} & \texttt{004031} & \texttt{2:0} \\
+\texttt{0-301-} & \texttt{2:0} & \texttt{01} & \texttt{4:1/2} \\
+\texttt{0-31} & \texttt{2:0} & \texttt{011-3-} & \texttt{4:11/12} \\
+\texttt{0-311-} & \texttt{2:2/3} & \texttt{0110} & \texttt{4:0} \\
+\texttt{0-314-} & \texttt{2:0} & \texttt{013-1-} & \texttt{4:0} \\
+\texttt{0-3140} & \texttt{2:6/7} & \texttt{013-10} & \texttt{4:0} \\
+\texttt{0-4-} & \texttt{2:10/21, 3:13/21} & \texttt{013-2-} & \texttt{4:0} \\
+\texttt{0-4-21} & \texttt{3:9/10} & \texttt{1-} & \texttt{0:3/4, 2:2/3, 3:2/3, 4:2/3} \\
+\texttt{0-4-3-} & \texttt{2:2/7} & \texttt{1-0-2-} & \texttt{3:0, 4:0} \\
+\texttt{0-4-30} & \texttt{1:0} & \texttt{1-0-21} & \texttt{3:5/6} \\
+\texttt{0-4-31} & \texttt{1:8/13, 2:0} & \texttt{1-0-41} & \texttt{2:5/18} \\
+\texttt{0-40} & \texttt{1:7/9, 2:0} & \texttt{1-00} & \texttt{4:0} \\
+\texttt{0-4010} & \texttt{2:1/2, 3:0} & \texttt{1-002-} & \texttt{4:0} \\
+\texttt{0-4020} & \texttt{3:0} & \texttt{1-003-} & \texttt{2:0} \\
+\texttt{0-4031} & \texttt{2:0} & \texttt{1-0031} & \texttt{2:0} \\
+\texttt{0-411-} & \texttt{2:0} & \texttt{1-01} & \texttt{4:0} \\
+\texttt{00} & \texttt{3:0, 4:0} & \texttt{1-013-} & \texttt{4:0} \\
+\texttt{001-} & \texttt{3:0} & \texttt{1-2-} & \texttt{3:2/3, 4:2/3} \\
+\texttt{001-2-} & \texttt{3:0} & \texttt{1-2-0-} & \texttt{3:0, 4:0} \\
+\texttt{001-21} & \texttt{4:8/9} & \texttt{1-2-4-} & \texttt{0:5/6, 3:0} \\
+\texttt{001-4-} & \texttt{3:4/9} & \texttt{1-2-40} & \texttt{0:0} \\
+\texttt{00114-} & \texttt{3:0} & \texttt{1-20} & \texttt{0:0, 3:0} \\
+\texttt{002-} & \texttt{4:0} & \texttt{1-200-} & \texttt{4:0} \\
+\texttt{002-3-} & \texttt{1:0, 4:0} & \texttt{1-203-} & \texttt{4:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{1-21} & \texttt{3:1/2, 4:0} & \texttt{112-4-} & \texttt{3:0} \\
+\texttt{1-210-} & \texttt{3:3/4} & \texttt{114-00} & \texttt{3:0} \\
+\texttt{1-213-} & \texttt{4:3/4} & \texttt{114000} & \texttt{3:0} \\
+\texttt{1-3-} & \texttt{2:0} & \texttt{11402-} & \texttt{3:0} \\
+\texttt{1-3-4-} & \texttt{0:5/6, 2:0} & \texttt{114020} & \texttt{3:0} \\
+\texttt{1-300-} & \texttt{4:0} & \texttt{2-} & \texttt{3:2/3, 4:1/6} \\
+\texttt{1-302-} & \texttt{4:0} & \texttt{2-0-} & \texttt{3:5/6, 4:2/3} \\
+\texttt{1-304-} & \texttt{0:0, 2:1/2} & \texttt{2-0-1-} & \texttt{3:1/2, 4:0} \\
+\texttt{1-3041} & \texttt{2:0} & \texttt{2-0-11} & \texttt{3:0} \\
+\texttt{1-3100} & \texttt{2:0} & \texttt{2-0-3-} & \texttt{4:0} \\
+\texttt{1-4-2-} & \texttt{0:1/3, 3:0} & \texttt{2-0-30} & \texttt{1:0} \\
+\texttt{1-4-3-} & \texttt{0:1/2, 2:0} & \texttt{2-0-40} & \texttt{3:0} \\
+\texttt{1-40} & \texttt{2:0, 3:0} & \texttt{2-011-} & \texttt{4:0} \\
+\texttt{1-400-} & \texttt{2:0} & \texttt{2-013-} & \texttt{4:0} \\
+\texttt{1-41} & \texttt{0:0, 2:0} & \texttt{2-1-} & \texttt{0:2/3, 3:2/3, 4:2/3} \\
+\texttt{1-410-} & \texttt{2:1/4} & \texttt{2-1-0-} & \texttt{3:0, 4:0} \\
+\texttt{1-413-} & \texttt{2:0} & \texttt{2-1-00} & \texttt{4:0} \\
+\texttt{10} & \texttt{2:0, 3:0, 4:0} & \texttt{2-1-4-} & \texttt{0:2/3, 3:0} \\
+\texttt{100-} & \texttt{2:1/2, 3:0} & \texttt{2-1-40} & \texttt{0:0} \\
+\texttt{100-2-} & \texttt{4:0} & \texttt{2-11} & \texttt{3:0} \\
+\texttt{100-21} & \texttt{4:0} & \texttt{2-3-} & \texttt{4:1/2} \\
+\texttt{100-30} & \texttt{2:0} & \texttt{2-3-0-} & \texttt{4:0} \\
+\texttt{102-} & \texttt{3:0} & \texttt{2-3-4-} & \texttt{0:1/3} \\
+\texttt{102-0-} & \texttt{3:0} & \texttt{2-30} & \texttt{1:0} \\
+\texttt{102-3-} & \texttt{4:0} & \texttt{2-300-} & \texttt{1:0, 4:1/3} \\
+\texttt{102-4-} & \texttt{0:0, 3:0} & \texttt{2-301-} & \texttt{4:1/6} \\
+\texttt{1020} & \texttt{3:0} & \texttt{2-3010} & \texttt{4:0} \\
+\texttt{10203-} & \texttt{4:0} & \texttt{2-304-} & \texttt{1:0} \\
+\texttt{102030} & \texttt{4:0} & \texttt{2-4-1-} & \texttt{0:1/3, 3:0} \\
+\texttt{103-0-} & \texttt{2:0, 4:1/3} & \texttt{2-4-3-} & \texttt{0:1/3, 1:1/3} \\
+\texttt{103-2-} & \texttt{4:0} & \texttt{2-40} & \texttt{0:2/5, 3:2/5} \\
+\texttt{103-21} & \texttt{4:0} & \texttt{20} & \texttt{0:0, 1:0, 3:0} \\
+\texttt{103-4-} & \texttt{0:0, 2:0} & \texttt{200-} & \texttt{1:1/3, 4:0} \\
+\texttt{1030} & \texttt{4:0} & \texttt{200-3-} & \texttt{1:0} \\
+\texttt{10304-} & \texttt{2:0} & \texttt{200-4-} & \texttt{3:1/3} \\
+\texttt{103040} & \texttt{2:0} & \texttt{2000} & \texttt{3:0, 4:0} \\
+\texttt{104-0-} & \texttt{3:1/3} & \texttt{20004-} & \texttt{3:0} \\
+\texttt{104-3-} & \texttt{0:0, 2:0} & \texttt{200040} & \texttt{3:0} \\
+\texttt{1040} & \texttt{0:0} & \texttt{201-} & \texttt{3:0} \\
+\texttt{10400-} & \texttt{3:0} & \texttt{201-0-} & \texttt{4:5/9} \\
+\texttt{10403-} & \texttt{2:0} & \texttt{201-3-} & \texttt{4:0} \\
+\texttt{11} & \texttt{3:0} & \texttt{201-4-} & \texttt{3:2/3} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{2010} & \texttt{3:0} & \texttt{3-2-4-} & \texttt{0:1/3, 1:1/3} \\
+\texttt{20104-} & \texttt{3:0} & \texttt{3-20} & \texttt{0:0, 4:0} \\
+\texttt{203-} & \texttt{1:2/3} & \texttt{3-200-} & \texttt{4:2/3} \\
+\texttt{2030} & \texttt{0:1/3, 1:0, 4:0} & \texttt{3-210-} & \texttt{4:2/3} \\
+\texttt{20300-} & \texttt{1:1/3} & \texttt{3-211-} & \texttt{4:1/2} \\
+\texttt{203000} & \texttt{4:0} & \texttt{3-2110} & \texttt{4:0} \\
+\texttt{20304-} & \texttt{1:1/3} & \texttt{3-4-} & \texttt{2:2/3} \\
+\texttt{204-} & \texttt{0:0, 1:1/3, 3:0} & \texttt{3-4-0-} & \texttt{1:5/36, 2:0} \\
+\texttt{204-00} & \texttt{3:0} & \texttt{3-4-1-} & \texttt{0:1/36, 2:0} \\
+\texttt{204-10} & \texttt{3:0} & \texttt{3-4-2-} & \texttt{0:1/3} \\
+\texttt{204-11} & \texttt{3:0} & \texttt{3-40} & \texttt{0:0, 2:0} \\
+\texttt{21} & \texttt{3:2/3, 4:2/3} & \texttt{3-400-} & \texttt{2:0} \\
+\texttt{210-} & \texttt{3:0, 4:1/3} & \texttt{3-4000} & \texttt{2:0} \\
+\texttt{210-1-} & \texttt{3:0} & \texttt{3-402-} & \texttt{1:0} \\
+\texttt{2100} & \texttt{3:0} & \texttt{3-4020} & \texttt{1:0} \\
+\texttt{211-} & \texttt{4:0} & \texttt{3-41} & \texttt{2:8/11} \\
+\texttt{211-0-} & \texttt{3:1/3} & \texttt{3-410-} & \texttt{2:10/11} \\
+\texttt{2110} & \texttt{4:0} & \texttt{3-4110} & \texttt{2:0} \\
+\texttt{21103-} & \texttt{4:0} & \texttt{30} & \texttt{0:0, 1:0, 2:0, 4:1/6} \\
+\texttt{213-1-} & \texttt{4:0} & \texttt{300-} & \texttt{2:0} \\
+\texttt{214-0-} & \texttt{3:0} & \texttt{300-1-} & \texttt{2:0} \\
+\texttt{214-00} & \texttt{3:0} & \texttt{300-4-} & \texttt{2:0} \\
+\texttt{214-1-} & \texttt{3:2/3} & \texttt{300-41} & \texttt{2:2/3} \\
+\texttt{214000} & \texttt{3:0} & \texttt{30001-} & \texttt{2:0} \\
+\texttt{3-} & \texttt{1:3/4, 2:2/3, 4:11/12} & \texttt{30004-} & \texttt{1:0} \\
+\texttt{3-0-} & \texttt{4:1/3} & \texttt{300041} & \texttt{2:0} \\
+\texttt{3-0-2-} & \texttt{1:1/3, 4:0} & \texttt{301-} & \texttt{2:0} \\
+\texttt{3-0-21} & \texttt{4:2/3} & \texttt{301-0-} & \texttt{2:0, 4:1/3} \\
+\texttt{3-0-4-} & \texttt{1:1/6, 2:0} & \texttt{301-4-} & \texttt{0:7/12} \\
+\texttt{3-1-} & \texttt{0:2/3, 2:7/12, 4:5/8} & \texttt{30104-} & \texttt{2:0} \\
+\texttt{3-1-00} & \texttt{2:0} & \texttt{302-} & \texttt{1:0} \\
+\texttt{3-1-01} & \texttt{4:0} & \texttt{302-10} & \texttt{4:0} \\
+\texttt{3-1-20} & \texttt{4:2/5} & \texttt{3020} & \texttt{1:0} \\
+\texttt{3-1-21} & \texttt{4:0} & \texttt{302010} & \texttt{4:0} \\
+\texttt{3-1-4-} & \texttt{2:0} & \texttt{304-} & \texttt{0:0, 1:0, 2:0} \\
+\texttt{3-1-41} & \texttt{0:0, 2:0} & \texttt{304-00} & \texttt{2:0} \\
+\texttt{3-10} & \texttt{0:0, 4:1/2} & \texttt{304-1-} & \texttt{2:7/18} \\
+\texttt{3-100-} & \texttt{2:0} & \texttt{304-10} & \texttt{2:0} \\
+\texttt{3-1000} & \texttt{2:0} & \texttt{304-2-} & \texttt{1:0} \\
+\texttt{3-1040} & \texttt{2:0} & \texttt{3040} & \texttt{1:0, 2:0} \\
+\texttt{3-2-} & \texttt{4:1/3} & \texttt{30400-} & \texttt{2:0} \\
+\texttt{3-2-0-} & \texttt{1:1/3, 4:0} & \texttt{304010} & \texttt{2:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{3041} & \texttt{0:0, 2:0} & \texttt{400-2-} & \texttt{3:2/3} \\
+\texttt{30411-} & \texttt{2:0} & \texttt{400-20} & \texttt{3:0} \\
+\texttt{31} & \texttt{2:2/3} & \texttt{400-3-} & \texttt{2:0} \\
+\texttt{310-} & \texttt{1:0, 2:0} & \texttt{4000} & \texttt{2:0} \\
+\texttt{310-10} & \texttt{2:1/3} & \texttt{40001-} & \texttt{3:0} \\
+\texttt{3100} & \texttt{1:0} & \texttt{400020} & \texttt{3:0} \\
+\texttt{31004-} & \texttt{2:0} & \texttt{400031} & \texttt{2:0} \\
+\texttt{311-00} & \texttt{2:2/3} & \texttt{401-} & \texttt{0:1/2, 2:7/12, 3:0} \\
+\texttt{3140} & \texttt{1:5/6, 2:1/3} & \texttt{401-0-} & \texttt{2:0, 3:2/9} \\
+\texttt{31400-} & \texttt{2:7/9} & \texttt{401-00} & \texttt{2:0} \\
+\texttt{4-} & \texttt{0:3/4, 1:3/4, 2:1/6} & \texttt{401-21} & \texttt{3:0} \\
+\texttt{4-0-} & \texttt{1:7/12, 2:5/6, 3:2/3} & \texttt{401-30} & \texttt{2:0} \\
+\texttt{4-0-3-} & \texttt{1:1/2, 2:0} & \texttt{401100} & \texttt{3:0} \\
+\texttt{4-0-30} & \texttt{1:0} & \texttt{402-} & \texttt{0:2/3} \\
+\texttt{4-0-31} & \texttt{2:3/4} & \texttt{402-00} & \texttt{3:0} \\
+\texttt{4-00} & \texttt{2:0, 3:0} & \texttt{402-1-} & \texttt{3:0} \\
+\texttt{4-001-} & \texttt{2:0, 3:0} & \texttt{402-3-} & \texttt{0:0} \\
+\texttt{4-1-2-} & \texttt{0:3/4, 3:0} & \texttt{40210-} & \texttt{3:2/9} \\
+\texttt{4-1-3-} & \texttt{0:1/6, 2:0} & \texttt{402100} & \texttt{3:0} \\
+\texttt{4-10} & \texttt{2:1/2, 3:0} & \texttt{403-} & \texttt{0:0, 2:0} \\
+\texttt{4-100-} & \texttt{2:0} & \texttt{403-0-} & \texttt{2:0} \\
+\texttt{4-102-} & \texttt{0:0} & \texttt{403-1-} & \texttt{2:0} \\
+\texttt{4-1020} & \texttt{3:0} & \texttt{403-2-} & \texttt{1:0} \\
+\texttt{4-2-} & \texttt{1:2/3, 3:5/6} & \texttt{4030} & \texttt{2:0} \\
+\texttt{4-2-1-} & \texttt{0:1/3, 3:5/18} & \texttt{41} & \texttt{2:2/3} \\
+\texttt{4-2-10} & \texttt{3:0} & \texttt{410-1-} & \texttt{2:0} \\
+\texttt{4-2-3-} & \texttt{0:5/6, 1:1/3} & \texttt{410-10} & \texttt{2:0} \\
+\texttt{4-20} & \texttt{0:0, 3:0} & \texttt{411-} & \texttt{0:0, 2:0} \\
+\texttt{4-2000} & \texttt{3:0} & \texttt{4110} & \texttt{0:0, 2:0} \\
+\texttt{4-3-} & \texttt{2:2/3} & \texttt{41100-} & \texttt{2:1/3} \\
+\texttt{4-3-0-} & \texttt{1:1/6, 2:0} & \texttt{411020} & \texttt{0:0} \\
+\texttt{4-3-1-} & \texttt{0:1/3, 2:0} & \texttt{41103-} & \texttt{2:0} \\
+\texttt{4-3-2-} & \texttt{0:1/3, 1:5/6} & \texttt{411030} & \texttt{2:0} \\
+\texttt{4-31} & \texttt{1:0, 2:2/3} & \texttt{413-} & \texttt{0:0} \\
+\texttt{4-310-} & \texttt{2:2/3} & \texttt{413-00} & \texttt{2:0} \\
+\texttt{40} & \texttt{0:0, 3:0} & \texttt{4130} & \texttt{2:1/3} \\
+\texttt{400-} & \texttt{2:0} & \texttt{41301-} & \texttt{2:0} \\
+\texttt{400-1-} & \texttt{2:17/18} &  &  \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+\endgroup
+
+\goodbreak
+\paragraph{Ex-ante PI policy $\pi_+$ on $S_+$ ($u_0 \ge u_1$), ratio $\frac{22}{43}$ (\texttt{K23M-PI-PLUS}; 372 non-unit histories).}
+\par\nopagebreak\vspace{3pt}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{emp} & \texttt{0:571/731, 1:22/43, 2:22/43, 3:22/43, 4:22/43} & \texttt{002-3-} & \texttt{1:0, 4:0} \\
+\texttt{0-} & \texttt{2:1336/2193, 3:88/129, 4:1714/2193} & \texttt{002-40} & \texttt{1:0} \\
+\texttt{0-1-} & \texttt{2:352/387, 3:6238/6579, 4:6376/6579} & \texttt{0021} & \texttt{3:0, 4:0} \\
+\texttt{0-1-2-} & \texttt{3:0, 4:821/6579} & \texttt{002130} & \texttt{4:0} \\
+\texttt{0-1-31} & \texttt{2:2044/3119} & \texttt{003-} & \texttt{1:0, 2:0} \\
+\texttt{0-1-41} & \texttt{2:2113/3188} & \texttt{003-2-} & \texttt{4:0} \\
+\texttt{0-11} & \texttt{3:0} & \texttt{003-20} & \texttt{1:0} \\
+\texttt{0-2-} & \texttt{1:13/51, 3:2135/2193} & \texttt{003-4-} & \texttt{1:0, 2:0} \\
+\texttt{0-2-1-} & \texttt{3:0, 4:0} & \texttt{0030} & \texttt{2:51/80, 4:17/40} \\
+\texttt{0-2-10} & \texttt{4:0} & \texttt{00301-} & \texttt{4:187/240} \\
+\texttt{0-2-11} & \texttt{3:282/559} & \texttt{00302-} & \texttt{1:0} \\
+\texttt{0-2-3-} & \texttt{1:0, 4:0} & \texttt{003020} & \texttt{1:0} \\
+\texttt{0-2-30} & \texttt{1:0, 4:0} & \texttt{003040} & \texttt{1:0} \\
+\texttt{0-2-31} & \texttt{1:958/2135} & \texttt{004-} & \texttt{1:0} \\
+\texttt{0-201-} & \texttt{4:776/2571} & \texttt{004-1-} & \texttt{2:0} \\
+\texttt{0-203-} & \texttt{4:708/857} & \texttt{004-2-} & \texttt{1:0} \\
+\texttt{0-204-} & \texttt{1:479/857, 3:479/857} & \texttt{004-3-} & \texttt{1:0, 2:0} \\
+\texttt{0-21} & \texttt{3:0, 4:0} & \texttt{004-31} & \texttt{2:0} \\
+\texttt{0-3-2-} & \texttt{1:0, 4:4/43} & \texttt{0040} & \texttt{1:0} \\
+\texttt{0-3-4-} & \texttt{1:0} & \texttt{00401-} & \texttt{2:29/160} \\
+\texttt{0-30} & \texttt{4:0} & \texttt{004010} & \texttt{2:0} \\
+\texttt{0-302-} & \texttt{1:0} & \texttt{00403-} & \texttt{2:0} \\
+\texttt{0-304-} & \texttt{2:0} & \texttt{004031} & \texttt{1:0} \\
+\texttt{0-3040} & \texttt{1:0} & \texttt{012-} & \texttt{4:0} \\
+\texttt{0-31} & \texttt{1:0, 2:0} & \texttt{013-} & \texttt{4:0} \\
+\texttt{0-311-} & \texttt{2:31/204} & \texttt{013-1-} & \texttt{4:0} \\
+\texttt{0-314-} & \texttt{1:479/1496, 2:421/1496} & \texttt{013-20} & \texttt{4:0} \\
+\texttt{0-3140} & \texttt{2:0} & \texttt{013010} & \texttt{4:0} \\
+\texttt{0-4-3-} & \texttt{1:0, 2:0} & \texttt{1-} & \texttt{0:67/129, 2:67/129, 3:197/387, 4:67/129} \\
+\texttt{0-4-31} & \texttt{1:2033/2193} & \texttt{1-0-} & \texttt{2:227/387, 4:274/387} \\
+\texttt{0-40} & \texttt{2:0} & \texttt{1-0-2-} & \texttt{3:0, 4:0} \\
+\texttt{0-401-} & \texttt{2:0} & \texttt{1-0-21} & \texttt{3:181/227, 4:118/227} \\
+\texttt{0-4020} & \texttt{1:0} & \texttt{1-0-31} & \texttt{2:259/387} \\
+\texttt{0-403-} & \texttt{1:0, 2:0} & \texttt{1-0-40} & \texttt{3:0} \\
+\texttt{0-4031} & \texttt{2:203/479} & \texttt{1-0-41} & \texttt{2:0} \\
+\texttt{0-4110} & \texttt{2:0} & \texttt{1-00} & \texttt{3:2/31, 4:23/31} \\
+\texttt{00} & \texttt{3:0, 4:0} & \texttt{1-003-} & \texttt{2:0} \\
+\texttt{001-} & \texttt{2:0} & \texttt{1-0031} & \texttt{2:0} \\
+\texttt{001-2-} & \texttt{3:203/480, 4:0} & \texttt{1-0041} & \texttt{2:0} \\
+\texttt{001-20} & \texttt{4:0} & \texttt{1-01} & \texttt{4:0} \\
+\texttt{0011} & \texttt{3:0} & \texttt{1-2-} & \texttt{3:24/43, 4:52/129} \\
+\texttt{002-} & \texttt{1:0, 3:0, 4:0} & \texttt{1-2-0-} & \texttt{3:155/387} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{1-2-01} & \texttt{4:0} & \texttt{102-30} & \texttt{4:0} \\
+\texttt{1-2-4-} & \texttt{0:19/43} & \texttt{102-4-} & \texttt{3:0} \\
+\texttt{1-2-40} & \texttt{3:0} & \texttt{103-} & \texttt{0:0, 2:0} \\
+\texttt{1-20} & \texttt{0:13/31, 3:0} & \texttt{103-0-} & \texttt{2:0} \\
+\texttt{1-200-} & \texttt{4:0} & \texttt{103-2-} & \texttt{4:0} \\
+\texttt{1-2001} & \texttt{4:0} & \texttt{103-4-} & \texttt{2:0} \\
+\texttt{1-204-} & \texttt{3:0} & \texttt{103-41} & \texttt{2:0} \\
+\texttt{1-21} & \texttt{4:20/67} & \texttt{1030} & \texttt{0:0, 2:0} \\
+\texttt{1-210-} & \texttt{3:0, 4:109/201} & \texttt{10300-} & \texttt{2:37/321} \\
+\texttt{1-3-} & \texttt{2:47/129, 4:443/774} & \texttt{103000} & \texttt{4:0} \\
+\texttt{1-3-4-} & \texttt{0:73/258} & \texttt{103041} & \texttt{0:0, 2:0} \\
+\texttt{1-3-40} & \texttt{2:0} & \texttt{1031} & \texttt{2:0} \\
+\texttt{1-30} & \texttt{0:141/190} & \texttt{10310-} & \texttt{2:0} \\
+\texttt{1-300-} & \texttt{4:0} & \texttt{103100} & \texttt{2:0} \\
+\texttt{1-3000} & \texttt{4:3/14} & \texttt{104-} & \texttt{3:0} \\
+\texttt{1-304-} & \texttt{2:0} & \texttt{104-2-} & \texttt{3:0} \\
+\texttt{1-3041} & \texttt{2:0} & \texttt{104-3-} & \texttt{2:0} \\
+\texttt{1-310-} & \texttt{2:0} & \texttt{1041} & \texttt{2:0} \\
+\texttt{1-4-} & \texttt{2:31/43, 3:82/129} & \texttt{104130} & \texttt{0:0} \\
+\texttt{1-4-2-} & \texttt{0:19/43} & \texttt{110-} & \texttt{3:0} \\
+\texttt{1-4-20} & \texttt{3:5/12} & \texttt{1100} & \texttt{3:0} \\
+\texttt{1-4-21} & \texttt{3:37/93} & \texttt{1140} & \texttt{3:5/11} \\
+\texttt{1-4-3-} & \texttt{0:46/129} & \texttt{2-} & \texttt{3:24/43, 4:22/43} \\
+\texttt{1-4-30} & \texttt{2:0} & \texttt{2-0-} & \texttt{3:223/774} \\
+\texttt{1-40} & \texttt{0:0} & \texttt{2-0-1-} & \texttt{3:0, 4:0} \\
+\texttt{1-400-} & \texttt{2:67/186, 3:8/93} & \texttt{2-0-3-} & \texttt{1:199/774, 4:0} \\
+\texttt{1-402-} & \texttt{3:0} & \texttt{2-0-30} & \texttt{4:365/551} \\
+\texttt{1-403-} & \texttt{2:8/31} & \texttt{2-0-31} & \texttt{1:0} \\
+\texttt{1-41} & \texttt{0:5/67, 2:0} & \texttt{2-1-} & \texttt{3:24/43, 4:31/43} \\
+\texttt{1-410-} & \texttt{2:0} & \texttt{2-1-0-} & \texttt{3:0, 4:0} \\
+\texttt{1-413-} & \texttt{2:0} & \texttt{2-1-4-} & \texttt{0:77/129} \\
+\texttt{1-4130} & \texttt{2:0} & \texttt{2-1-40} & \texttt{3:0} \\
+\texttt{10} & \texttt{3:19/126} & \texttt{2-11} & \texttt{3:38/43} \\
+\texttt{100-2-} & \texttt{3:0} & \texttt{2-110-} & \texttt{3:56/129} \\
+\texttt{100-3-} & \texttt{2:0} & \texttt{2-3-} & \texttt{4:24/43} \\
+\texttt{100-31} & \texttt{2:0} & \texttt{2-3-0-} & \texttt{1:3/43} \\
+\texttt{1001} & \texttt{4:0} & \texttt{2-30} & \texttt{1:0} \\
+\texttt{10013-} & \texttt{4:0} & \texttt{2-300-} & \texttt{4:0} \\
+\texttt{100130} & \texttt{4:0} & \texttt{2-301-} & \texttt{4:0} \\
+\texttt{102-} & \texttt{3:0} & \texttt{2-304-} & \texttt{0:3/19, 1:3/19} \\
+\texttt{102-0-} & \texttt{3:0, 4:0} & \texttt{2-4-1-} & \texttt{0:139/301} \\
+\texttt{102-3-} & \texttt{4:0} & \texttt{2-40} & \texttt{3:2/21} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{2-400-} & \texttt{3:16/21} & \texttt{214000} & \texttt{3:0} \\
+\texttt{2-401-} & \texttt{3:0} & \texttt{3-} & \texttt{1:28/43, 2:22/43, 4:159/215} \\
+\texttt{20} & \texttt{0:67/126, 1:1/21, 3:0, 4:6/7} & \texttt{3-0-} & \texttt{4:575/688} \\
+\texttt{200-} & \texttt{1:0, 4:4/63} & \texttt{3-0-2-} & \texttt{4:31/688} \\
+\texttt{200-1-} & \texttt{4:118/567} & \texttt{3-0-4-} & \texttt{1:13/24, 2:0} \\
+\texttt{200-4-} & \texttt{3:82/189} & \texttt{3-0-40} & \texttt{1:0, 2:0} \\
+\texttt{200-40} & \texttt{3:0} & \texttt{3-0-41} & \texttt{2:18/23} \\
+\texttt{2000} & \texttt{1:38/59, 4:0} & \texttt{3-01} & \texttt{4:0} \\
+\texttt{2001} & \texttt{4:0} & \texttt{3-1-} & \texttt{2:41/129, 4:92/129} \\
+\texttt{201-} & \texttt{3:0} & \texttt{3-1-01} & \texttt{4:0} \\
+\texttt{201-01} & \texttt{4:0} & \texttt{3-1-21} & \texttt{4:0} \\
+\texttt{201-3-} & \texttt{4:0} & \texttt{3-1-4-} & \texttt{0:25/129} \\
+\texttt{201-4-} & \texttt{3:0} & \texttt{3-1-40} & \texttt{2:0} \\
+\texttt{2010} & \texttt{3:0} & \texttt{3-1-41} & \texttt{2:79/92} \\
+\texttt{20103-} & \texttt{4:3/4} & \texttt{3-10} & \texttt{0:0, 2:0, 4:0} \\
+\texttt{201030} & \texttt{4:0} & \texttt{3-100-} & \texttt{2:0, 4:2/45} \\
+\texttt{20104-} & \texttt{0:0, 3:0} & \texttt{3-1000} & \texttt{2:0, 4:0} \\
+\texttt{2011} & \texttt{3:0} & \texttt{3-104-} & \texttt{2:0} \\
+\texttt{203-} & \texttt{4:0} & \texttt{3-1040} & \texttt{2:0} \\
+\texttt{203-0-} & \texttt{4:0} & \texttt{3-2-} & \texttt{4:3/43} \\
+\texttt{2030} & \texttt{1:0} & \texttt{3-2-0-} & \texttt{1:1/43} \\
+\texttt{20300-} & \texttt{4:23/63} & \texttt{3-200-} & \texttt{4:0} \\
+\texttt{20301-} & \texttt{4:10/21} & \texttt{3-211-} & \texttt{4:2/11} \\
+\texttt{204-} & \texttt{0:0, 1:47/49, 3:0} & \texttt{3-4-} & \texttt{2:40/43} \\
+\texttt{204-1-} & \texttt{3:0} & \texttt{3-4-0-} & \texttt{2:0} \\
+\texttt{204-11} & \texttt{3:0} & \texttt{3-40} & \texttt{0:0, 1:0, 2:0} \\
+\texttt{2040} & \texttt{0:0} & \texttt{3-400-} & \texttt{1:0, 2:5/84} \\
+\texttt{20400-} & \texttt{3:0} & \texttt{3-401-} & \texttt{0:95/168} \\
+\texttt{204011} & \texttt{3:0} & \texttt{3-4010} & \texttt{2:0} \\
+\texttt{21} & \texttt{3:10/11, 4:2/11} & \texttt{3-41} & \texttt{0:88/159, 2:0} \\
+\texttt{210-} & \texttt{4:0} & \texttt{3-411-} & \texttt{2:0} \\
+\texttt{210-1-} & \texttt{3:389/594} & \texttt{3-4110} & \texttt{2:0} \\
+\texttt{2100} & \texttt{3:0, 4:0} & \texttt{30} & \texttt{0:83/336, 1:0, 2:0, 4:61/105} \\
+\texttt{211-} & \texttt{4:0} & \texttt{300-} & \texttt{1:0, 2:7/48} \\
+\texttt{211-0-} & \texttt{4:29/33} & \texttt{300-1-} & \texttt{4:19/189} \\
+\texttt{211-40} & \texttt{3:47/66} & \texttt{300-10} & \texttt{2:0} \\
+\texttt{2110} & \texttt{3:0, 4:0} & \texttt{300-2-} & \texttt{1:0} \\
+\texttt{211000} & \texttt{4:0} & \texttt{3000} & \texttt{4:0} \\
+\texttt{211030} & \texttt{4:0} & \texttt{30002-} & \texttt{4:0} \\
+\texttt{211040} & \texttt{3:0} & \texttt{300021} & \texttt{4:0} \\
+\texttt{21301-} & \texttt{4:0} & \texttt{300110} & \texttt{4:0} \\
+\texttt{21400-} & \texttt{3:0} & \texttt{300120} & \texttt{4:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{301-} & \texttt{0:26/63} & \texttt{4-} & \texttt{1:38/43, 2:40/43, 3:23/43} \\
+\texttt{301-0-} & \texttt{2:113/189} & \texttt{4-0-} & \texttt{1:11/43, 3:113/129} \\
+\texttt{301-00} & \texttt{2:0} & \texttt{4-0-10} & \texttt{2:31/96} \\
+\texttt{301-2-} & \texttt{4:0} & \texttt{4-0-21} & \texttt{3:97/129} \\
+\texttt{301-4-} & \texttt{2:0} & \texttt{4-0-3-} & \texttt{1:0, 2:0} \\
+\texttt{301-41} & \texttt{2:0} & \texttt{4-0-30} & \texttt{1:0, 2:0} \\
+\texttt{3010} & \texttt{2:0} & \texttt{4-1-2-} & \texttt{0:24/43} \\
+\texttt{30100-} & \texttt{2:0} & \texttt{4-1-21} & \texttt{3:73/129} \\
+\texttt{301001} & \texttt{4:0} & \texttt{4-1-3-} & \texttt{0:82/129} \\
+\texttt{30104-} & \texttt{2:0} & \texttt{4-10} & \texttt{2:0, 3:0} \\
+\texttt{301041} & \texttt{2:0} & \texttt{4-102-} & \texttt{3:0} \\
+\texttt{302-} & \texttt{1:0} & \texttt{4-1020} & \texttt{3:0} \\
+\texttt{302-01} & \texttt{4:0} & \texttt{4-103-} & \texttt{2:0} \\
+\texttt{302-10} & \texttt{4:0} & \texttt{4-110-} & \texttt{3:0} \\
+\texttt{302-4-} & \texttt{0:1/7, 1:1/7} & \texttt{4-1100} & \texttt{3:0} \\
+\texttt{3020} & \texttt{1:8/21} & \texttt{4-2-} & \texttt{3:6/43} \\
+\texttt{30200-} & \texttt{4:8/63} & \texttt{4-2-1-} & \texttt{0:19/43} \\
+\texttt{302001} & \texttt{4:0} & \texttt{4-20} & \texttt{3:0} \\
+\texttt{302010} & \texttt{4:0} & \texttt{4-200-} & \texttt{3:0} \\
+\texttt{304-} & \texttt{1:13/21, 2:0} & \texttt{4-201-} & \texttt{3:0} \\
+\texttt{304-0-} & \texttt{1:131/315, 2:0} & \texttt{4-2100} & \texttt{3:0} \\
+\texttt{304-1-} & \texttt{0:0, 2:0} & \texttt{4-211-} & \texttt{3:19/24} \\
+\texttt{304-10} & \texttt{2:0} & \texttt{4-3-} & \texttt{0:80/129, 2:22/43} \\
+\texttt{3040} & \texttt{1:0, 2:0} & \texttt{4-3-0-} & \texttt{1:328/387, 2:0} \\
+\texttt{30400-} & \texttt{1:0} & \texttt{4-3-00} & \texttt{1:0, 2:0} \\
+\texttt{30401-} & \texttt{0:0, 2:0} & \texttt{4-3-1-} & \texttt{0:31/43} \\
+\texttt{3041} & \texttt{0:0, 2:40/61} & \texttt{4-30} & \texttt{1:0, 2:0} \\
+\texttt{304110} & \texttt{2:0} & \texttt{4-300-} & \texttt{2:7/15} \\
+\texttt{31} & \texttt{1:8/11} & \texttt{4-301-} & \texttt{0:0} \\
+\texttt{310-} & \texttt{1:0, 2:0} & \texttt{4-3010} & \texttt{2:0} \\
+\texttt{310-1-} & \texttt{2:0} & \texttt{4-310-} & \texttt{2:0} \\
+\texttt{310-2-} & \texttt{1:85/176} & \texttt{40} & \texttt{1:2/7, 2:0} \\
+\texttt{310-4-} & \texttt{2:0} & \texttt{400-} & \texttt{2:25/63} \\
+\texttt{3100} & \texttt{1:21/32} & \texttt{400-1-} & \texttt{2:0, 3:125/189} \\
+\texttt{31001-} & \texttt{2:7/66} & \texttt{400-2-} & \texttt{1:25/63} \\
+\texttt{31004-} & \texttt{1:0} & \texttt{400-3-} & \texttt{1:16/63} \\
+\texttt{311-00} & \texttt{2:0} & \texttt{400-31} & \texttt{2:0} \\
+\texttt{31100-} & \texttt{2:0} & \texttt{401-} & \texttt{0:0, 2:47/63, 3:0} \\
+\texttt{312-} & \texttt{1:8/11} & \texttt{401-0-} & \texttt{2:0, 3:170/189} \\
+\texttt{314-} & \texttt{2:9/11} & \texttt{401-2-} & \texttt{3:0} \\
+\texttt{3140} & \texttt{1:5/11} & \texttt{401-20} & \texttt{3:0} \\
+\texttt{314000} & \texttt{2:0} & \texttt{401-3-} & \texttt{0:0, 2:2/9} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+{\centering
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
+\midrule
+\texttt{401-30} & \texttt{2:0} & \texttt{403110} & \texttt{2:0} \\
+\texttt{4010} & \texttt{2:0, 3:3/5} & \texttt{41} & \texttt{0:0, 2:2/11} \\
+\texttt{40100-} & \texttt{2:19/45} & \texttt{410-} & \texttt{2:0} \\
+\texttt{40102-} & \texttt{3:0} & \texttt{41001-} & \texttt{2:0} \\
+\texttt{401020} & \texttt{0:0} & \texttt{411-} & \texttt{0:9/22, 2:0} \\
+\texttt{40103-} & \texttt{2:0} & \texttt{411-00} & \texttt{2:0} \\
+\texttt{401030} & \texttt{2:0} & \texttt{411-3-} & \texttt{2:0} \\
+\texttt{4011} & \texttt{3:0} & \texttt{4110} & \texttt{0:0, 2:0} \\
+\texttt{402-1-} & \texttt{3:0} & \texttt{41100-} & \texttt{2:0} \\
+\texttt{40200-} & \texttt{3:40/63} & \texttt{41103-} & \texttt{2:0} \\
+\texttt{40201-} & \texttt{3:0} & \texttt{411030} & \texttt{2:0} \\
+\texttt{403-} & \texttt{1:1/3, 2:0} & \texttt{412-} & \texttt{0:2/11} \\
+\texttt{403-0-} & \texttt{1:0} & \texttt{413-} & \texttt{0:0} \\
+\texttt{403-1-} & \texttt{2:31/63} & \texttt{413-1-} & \texttt{2:0} \\
+\texttt{403-10} & \texttt{0:0, 2:0} & \texttt{413-10} & \texttt{2:0} \\
+\texttt{403-2-} & \texttt{0:1/7} & \texttt{4130} & \texttt{2:0} \\
+\texttt{403-20} & \texttt{1:1/7} & \texttt{41301-} & \texttt{2:0} \\
+\texttt{4031} & \texttt{1:5/7} & \texttt{413010} & \texttt{2:0} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+\endgroup
+
+% END AUTO-GENERATED APPENDIX H POLICIES
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
