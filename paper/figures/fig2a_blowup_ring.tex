@@ -1,0 +1,42 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\pdfinfo{/Creator()/Producer()/Title()/Author()/Subject()/Keywords()}
+\documentclass[11pt,tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage[theme=tcs]{ai4math_visual}
+
+\definecolor{tcsSlate}{HTML}{64748B}
+\definecolor{tcsSoftWarn}{HTML}{FBF2EC}
+
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  \draw[dashed, ai4BoxBorder, line width=0.75pt] (0, 0) circle (1.28cm);
+
+  \node[draw=ai4Blue, circle, fill=ai4RowTint, text=ai4Ink, line width=0.95pt, minimum size=21pt, inner sep=1pt] (B0) at (90:1.28) {$B_0$};
+  \node[draw=ai4Blue, circle, fill=ai4RowTint, text=ai4Ink, line width=0.95pt, minimum size=21pt, inner sep=1pt] (B1) at (0:1.28) {$B_1$};
+  \node[draw=ai4Blue, circle, fill=ai4RowTint, text=ai4Ink, line width=0.95pt, minimum size=21pt, inner sep=1pt] (B2) at (-90:1.28) {$B_2$};
+  \node[draw=ai4Blue, circle, fill=ai4RowTint, text=ai4Ink, line width=0.95pt, minimum size=21pt, inner sep=1pt] (B3) at (180:1.28) {$B_3$};
+
+  \node[draw=ai4Vermilion, rounded corners=2pt, fill=tcsSoftWarn, text=ai4Ink, line width=0.85pt, inner sep=3pt] (t0) at (45:2.05) {$t_0$};
+  \node[draw=ai4Vermilion, rounded corners=2pt, fill=tcsSoftWarn, text=ai4Ink, line width=0.85pt, inner sep=3pt] (t1) at (-45:2.05) {$t_1$};
+  \node[draw=ai4Vermilion, rounded corners=2pt, fill=tcsSoftWarn, text=ai4Ink, line width=0.85pt, inner sep=3pt] (t2) at (-135:2.05) {$t_2$};
+  \node[draw=ai4Vermilion, rounded corners=2pt, fill=tcsSoftWarn, text=ai4Ink, line width=0.85pt, inner sep=3pt] (t3) at (135:2.05) {$t_3$};
+
+  \draw[line width=1.35pt, ai4Blue] (t0) -- (B0);
+  \draw[line width=1.35pt, ai4Blue] (t0) -- (B1);
+  \draw[line width=0.85pt, tcsSlate] (t1) -- (B1);
+  \draw[line width=0.85pt, tcsSlate] (t1) -- (B2);
+  \draw[line width=0.85pt, tcsSlate] (t2) -- (B2);
+  \draw[line width=0.85pt, tcsSlate] (t2) -- (B3);
+  \draw[line width=0.85pt, tcsSlate] (t3) -- (B3);
+  \draw[line width=0.85pt, tcsSlate] (t3) -- (B0);
+
+  \node[align=center, text=ai4Blue] at (0, 0) {$|B_i| = s$\\[2pt]$x_e = 1/2$\\[2pt]$y_j = 1/4$};
+  \node[text=ai4Blue] at (45:2.62) {\textbf{$M_0$}};
+\end{tikzpicture}
+\end{document}

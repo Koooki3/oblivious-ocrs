@@ -789,7 +789,7 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
             if req not in audit_res["members"]:
                 pytest.fail(f"Missing required preprint tarball member `{req}`: {audit_res}")
         for member in audit_res["members"]:
-            if member not in pre_mod.ALLOWED_TAR_MEMBERS:
+            if not pre_mod.is_allowed_tar_member(member):
                 pytest.fail(f"Unexpected member in preprint_source.tar.gz: {member}")
 
         # Exact SHA256SUMS.txt line count check (covers BOTH TeX-available and TeX-absent environments)
@@ -930,6 +930,42 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
         )
         with pytest.raises(RuntimeError, match="Disallowed member"):
             pre_mod.audit_preprint_tarball(bad_tar_paths)
+
+        for unsafe_fig in ("figures/../evil.pdf", "figures/sub/nested.pdf", "figures/.hidden.pdf"):
+            bad_fig_tar = tmp_pre / f"_bad_fig_{abs(hash(unsafe_fig))}.tar.gz"
+            _write_custom_tar(
+                bad_fig_tar,
+                [
+                    ("main.tex", signed_tex.encode("utf-8"), None),
+                    ("references.bib", good_bib.encode("utf-8"), None),
+                    (unsafe_fig, b"%PDF-1.4\n", None),
+                ],
+            )
+            with pytest.raises(RuntimeError, match="Disallowed member"):
+                pre_mod.audit_preprint_tarball(bad_fig_tar)
+
+        import pymupdf  # type: ignore[import-untyped]
+
+        leak_doc = pymupdf.open()
+        lpg = leak_doc.new_page(width=200, height=100)
+        lpg.insert_text((20, 40), "Clean plot")
+        leak_doc.set_metadata({"author": "Zihao Wang", "title": "D:/private/leak"})
+        leak_pdf_bytes = leak_doc.tobytes()
+        leak_doc.close()
+        if not soda_mod.audit_embedded_pdf_bytes(leak_pdf_bytes, "figures/leak.pdf"):
+            pytest.fail("SODA PDF auditor failed to detect leaked metadata in embedded figure PDF!")
+        bad_pdf_tar = tmp_pre / "_bad_pdf_meta.tar.gz"
+        _write_custom_tar(
+            bad_pdf_tar,
+            [
+                ("main.tex", signed_tex.encode("utf-8"), None),
+                ("references.bib", good_bib.encode("utf-8"), None),
+                ("ai4math_visual.sty", (REPO_ROOT / "paper" / "ai4math_visual.sty").read_bytes(), None),
+                ("figures/fig1_ks4_trilogy.pdf", leak_pdf_bytes, None),
+            ],
+        )
+        with pytest.raises(RuntimeError, match="PDF metadata leak"):
+            pre_mod.audit_preprint_tarball(bad_pdf_tar)
 
         bad_tar_symlink = tmp_pre / "_bad_symlink.tar.gz"
         _write_custom_tar(

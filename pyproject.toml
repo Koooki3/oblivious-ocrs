@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oblivious-ocrs"
-version = "1.0.0"
+version = "1.0.1"
 description = "Order-Oblivious Online Contention Resolution vs. Ex-Ante Prophet Inequalities: Exact Rational Certificates, Lean 4.35 Formalization, and Preprint Tooling"
 readme = "README.md"
 requires-python = ">=3.11"

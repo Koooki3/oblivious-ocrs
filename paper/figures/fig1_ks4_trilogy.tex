@@ -1,0 +1,125 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\pdfinfo{/Creator()/Producer()/Title()/Author()/Subject()/Keywords()}
+\documentclass[11pt,tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[theme=tcs]{ai4math_visual}
+
+\definecolor{tcsSlate}{HTML}{64748B}
+\definecolor{tcsSoftWarn}{HTML}{FBF2EC}
+\definecolor{tcsNeutralTint}{HTML}{F1F5F9}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+
+% =================== PANEL (a): Prefix causality deadlock ===================
+\begin{scope}[xshift=0cm, yshift=0cm]
+  \draw[draw=ai4Grid, rounded corners=3pt, fill=white, line width=0.55pt] (0, 0) rectangle (5.15, 3.80);
+
+  \node[draw=ai4Blue, rounded corners=2pt, fill=ai4RowTint, text=ai4Ink, line width=0.85pt,
+        align=center, inner sep=2.6pt, minimum width=4.45cm] (pref) at (2.575, 3.20)
+    {\textbf{Shared prefix $(2,1)$}\\[-1pt]accepts $\{1,2\}$ w.p.\ $p_{\{1,2\}}$};
+
+  \node[draw=ai4Vermilion, rounded corners=2pt, fill=tcsSoftWarn, text=ai4Ink, line width=0.8pt,
+        align=center, inner sep=2.3pt, minimum width=2.12cm] (s03) at (1.28, 1.78)
+    {\textbf{Suffix $(0,3)$}\\[-1pt]$16c{+}3p \le 12$};
+
+  \node[draw=ai4Vermilion, rounded corners=2pt, fill=tcsSoftWarn, text=ai4Ink, line width=0.8pt,
+        align=center, inner sep=2.3pt, minimum width=2.12cm] (s30) at (3.87, 1.78)
+    {\textbf{Suffix $(3,0)$}\\[-1pt]$23c{-}6p \le 15$};
+
+  \draw[->, line width=0.85pt, draw=ai4Ink] ($(pref.south)+(-0.85, 0)$) -- ($(s03.north)+(0.25, 0)$)
+    node[midway, left=4pt, text=tcsSlate] {rank-2};
+  \draw[->, line width=0.85pt, draw=ai4Ink] ($(pref.south)+(0.85, 0)$) -- ($(s30.north)+(-0.25, 0)$)
+    node[midway, right=4pt, text=tcsSlate] {coupling};
+
+  \node[draw=tcsSlate, dashed, rounded corners=2pt, fill=tcsNeutralTint, text=ai4Ink, line width=0.75pt,
+        align=center, inner sep=2.4pt, minimum width=4.55cm] (trap) at (2.575, 0.54)
+    {Causal lock ($p$ shared):\\[-1pt]$55c \le 39 \Rightarrow$ OCRS $\le 39/55$};
+
+  \draw[->, line width=0.75pt, draw=tcsSlate] (s03.south) -- ($(trap.north)+(-1.25, 0)$);
+  \draw[->, line width=0.75pt, draw=tcsSlate] (s30.south) -- ($(trap.north)+(1.25, 0)$);
+
+  \node[text=ai4Ink, align=center] at (2.575, -0.30) {\textbf{(a)} Deadlock on KS4};
+\end{scope}
+
+% =================== PANEL (b): Dual manifold geometry ===================
+\begin{scope}[xshift=5.48cm, yshift=0cm]
+  \draw[draw=ai4Grid, rounded corners=3pt, fill=white, line width=0.55pt] (0, 0) rectangle (5.15, 3.80);
+
+  % Outer dual coupling polytope D = {Lambda >= 0 : <Lambda, x> = 1}
+  \path[fill=ai4RowTint, draw=tcsSlate, line width=0.8pt, rounded corners=6pt]
+    (0.22, 1.34) -- (0.72, 3.46) -- (4.24, 3.52) -- (4.90, 2.28) -- (4.30, 0.98) -- (0.94, 0.88) -- cycle;
+
+  \node[text=tcsSlate, anchor=west] at (0.74, 3.16) {Joint couplings $\{\Lambda \ge 0\}$};
+
+  % Non-convex rank-1 Segre manifold M_1 = {mu w^T}
+  \draw[ai4Blue, line width=1.65pt]
+    (0.62, 1.72) .. controls (1.78, 1.32) and (3.25, 1.50) .. (4.48, 2.46);
+
+  % Optimal rank-1 dual point (ex-ante PI)
+  \coordinate (r1pt) at (2.34, 1.54);
+  \fill[ai4Blue] (r1pt) circle (2.3pt);
+  \node[text=ai4Blue, anchor=west] at (2.58, 1.38) {PI: $\mu^*(w^*)^\top$};
+  \node[text=ai4Blue, anchor=west] at (0.62, 1.12) {Rank-1 $\mu w^\top$};
+
+  % Optimal off-manifold OCRS dual Lambda* (rank_+ >= 2)
+  \coordinate (ocrspt) at (2.12, 2.66);
+  \fill[ai4Vermilion] (ocrspt) circle (2.5pt);
+  \node[text=ai4Vermilion, anchor=west] at (2.32, 2.68) {OCRS: $\Lambda^*$};
+
+  % Strict separation projection segment
+  \draw[ai4Vermilion, densely dashed, line width=0.95pt, <->] (2.16, 2.54) -- (2.30, 1.66);
+  \node[text=ai4Vermilion, anchor=east] at (2.12, 2.12) {$\operatorname{rank}_+ \ge 2$};
+
+  % Bottom summary equation bar (strictly inside panel frame)
+  \node[draw=ai4Blue, rounded corners=2pt, fill=tcsNeutralTint, text=ai4Ink, line width=0.7pt,
+        align=center, inner sep=2.0pt, minimum width=4.35cm] at (2.575, 0.40)
+    {OCRS $\ge \operatorname{rank}_+(\Lambda^*)^{-1}\!$ PI};
+
+  \node[text=ai4Ink, align=center] at (2.575, -0.30) {\textbf{(b)} Rank-1 $\mu w^\top$ vs.\ joint $\Lambda$};
+\end{scope}
+
+% =================== PANEL (c): 1-bit hyperplane bisection ===================
+\begin{scope}[xshift=10.96cm, yshift=0cm]
+  \draw[draw=ai4Grid, rounded corners=3pt, fill=white, line width=0.55pt] (0, 0) rectangle (5.15, 3.80);
+
+  \coordinate (e0) at (0.42, 0.80);
+  \coordinate (e3) at (4.76, 0.80);
+  \coordinate (e1) at (2.22, 3.18);
+  \coordinate (e2) at (3.44, 2.74);
+  \coordinate (m03) at ($(e0)!0.5714!(e3)$);
+
+  \fill[ai4RowTint] (e0) -- (e1) -- (m03) -- cycle;
+  \fill[tcsNeutralTint] (m03) -- (e1) -- (e3) -- cycle;
+  \fill[tcsSoftWarn, fill opacity=0.82] (m03) -- (e1) -- (e2) -- cycle;
+
+  \draw[line width=0.85pt, ai4Ink] (e0) -- (e1) -- (e3) -- (e0);
+  \draw[line width=0.85pt, ai4Ink] (e1) -- (e2) -- (e3);
+  \draw[line width=0.65pt, dashed, tcsSlate] (e0) -- (e2);
+  \draw[line width=1.35pt, ai4Vermilion] (m03) -- (e1);
+  \draw[line width=0.9pt, ai4Vermilion, dashed] (m03) -- (e2);
+
+  \fill[ai4Ink] (e0) circle (1.8pt) node[below left=1pt] {$e_0$};
+  \fill[ai4Ink] (e3) circle (1.8pt) node[below right=1pt] {$e_3$};
+  \fill[ai4Ink] (e1) circle (1.8pt) node[above=1pt] {$e_1$};
+  \fill[ai4Ink] (e2) circle (1.7pt) node[below right=0.5pt and 2pt] {$e_2$};
+  \fill[ai4Vermilion] (m03) circle (2.2pt);
+  \node[below=3pt, text=ai4Vermilion] at (m03) {$m_{03}=(3/7,0,0,4/7)$};
+
+  \node[ai4Blue, align=center] at (1.68, 1.32) {\textbf{$S_A$: $\pi_A$}\\[0.5pt]$4u_0 \ge 3u_3$};
+  \node[ai4Ink, align=center] at (3.76, 1.24) {\textbf{$S_B$: $\pi_B$}\\[0.5pt]$4u_0 \le 3u_3$};
+
+  \node[ai4Vermilion, align=center] at (4.26, 3.42) {$h^\top u = 0$};
+  \draw[->, line width=0.75pt, ai4Vermilion] (3.84, 3.26) -- (2.96, 2.48);
+
+  \node[text=ai4Ink, align=center] at (2.575, -0.30) {\textbf{(c)} 1-bit bisection (PI $= 21/29$)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

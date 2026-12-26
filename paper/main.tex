@@ -6,8 +6,10 @@
 \usepackage{array}
 \usepackage{enumitem}
 \usepackage[protrusion=false,expansion=true]{microtype}
-\usepackage{tikz}
-\usetikzlibrary{calc,positioning}
+\usepackage{graphicx}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[theme=tcs,algostyle=clean]{ai4math_visual}
+\aiAlgoSetup
 \usepackage{hyperref}
 
 \setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
@@ -28,9 +30,9 @@
 
 \hypersetup{
   colorlinks=true,
-  linkcolor=blue,
-  citecolor=blue,
-  urlcolor=blue
+  linkcolor=ai4Blue,
+  citecolor=ai4Blue,
+  urlcolor=ai4Blue
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -126,26 +128,29 @@ We resolve Model-A pointwise equivalence, close Model-B global separation for pa
 
 \begin{table}[t!]
 \centering
+\begingroup
+\aiBooktabsTintFix
 \footnotesize
 \setlength{\tabcolsep}{2.8pt}
-\renewcommand{\arraystretch}{1.04}
+\renewcommand{\arraystretch}{1.00}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.48cm}>{\raggedright\arraybackslash}p{1.62cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{3.02cm}>{\raggedright\arraybackslash}p{2.54cm}>{\raggedright\arraybackslash}p{2.58cm}@{}}
 \toprule
 \textbf{Family $\mathcal{C}$} & \textbf{Model / Polytope} & \textbf{Class Pointwise}\newline $\sup_{\F, x} \frac{\cPI}{\cOCRS}$ & \textbf{Single-Family Global}\newline $\sup_{\F \in \mathcal{C}} \frac{\inf_{P(\F)} \cPI}{\inf_{P(\F)} \cOCRS}$ & \textbf{Class-Worst Global}\newline $\frac{\inf_{\F, x} \cPI}{\inf_{\F, x} \cOCRS}$ & \textbf{Exact Source / Theorem} \\
 \midrule
 Rank-1 / Partition & A, $P_\M$ & $= 1$ & $= 1$ ($\forall \M$) & $= 1$ & Thm.~\ref{thm:part-eq} \\
-Rank-1 / Partition & \textbf{B}, $P_\M$ & $>1$ ($m_{\max}\ge 2$); $=1$ ($m_{\max}=1$) & $=1$ ($m_{\max}\le 2$); $>1$ ($m_{\max}\ge 3$) & \textbf{Tight $= e/2 \approx 1.3591$} ($m_{\max}\to\infty$) & Thms.~\ref{thm:modelb-rank1} \&~\ref{thm:modelb-tight} \\
-Weakly Rayleigh Matroids (2-circuit) & A, $P_\M$ & $\in [\frac{65}{64}, 2]$ & $= 1$ (at $\frac{1}{2}$) & $= 1$ (at $\frac{1}{2}$) & Thm.~\ref{thm:tp5}, \cite{AminianNN2026,KleinbergW2019} \\
+\airowhl Rank-1 / Partition & \textbf{B}, $P_\M$ & $>1$ ($m_{\max}\ge 2$); $=1$ ($m_{\max}=1$) & $=1$ ($m_{\max}\le 2$); $>1$ ($m_{\max}\ge 3$) & \aibest{Tight $= e/2 \approx 1.3591$} ($m_{\max}\to\infty$) & Thms.~\ref{thm:modelb-rank1} \&~\ref{thm:modelb-tight} \\
+Weakly Rayleigh Matroids (2-circuit) & A, $P_\M$ & \aibest{$\in [\frac{65}{64}, 2]$} & $= 1$ (at $\frac{1}{2}$) & $= 1$ (at $\frac{1}{2}$) & Thm.~\ref{thm:tp5}, \cite{AminianNN2026,KleinbergW2019} \\
 General Matroids & A, $P_\M$ & $\in [\frac{65}{64}, 4]$ & $\in [1,2]$ (2-circuit); $\in [1,4]$ (girth $\ge 3$) & $\in [1, 2]$ & Thm.~\ref{thm:tp5}, \cite{FeldmanSZ2021,KleinbergW2019} \\
 Knapsack ($P_{\mathrm{LP}}$) & A, $P_{\mathrm{LP}}$ & $\in [\frac{385}{377}, 3+e^{-2}]$ & $\in [1, 3+e^{-2}]$ (open) & $= 1$ (at $\frac{1}{3+e^{-2}}$) & \cite{JiangMZ2022} (\S4 oblivious) \\
-Knapsack ($P_\F$) & A, $P_\F$ & $\ge \frac{385}{377}$ ($n=4$ min.) & Open & Open & Thm.~\ref{thm:ks4} \\
-Bipartite Matching & A, $P_{\mathrm{FM}}$ & $\in [\frac{44}{43}, 2.619]$ & $\le 1.310$ ($\Delta_{\max}\ge 2$); $=1$ ($\Delta_{\max}\le 1$) & $\in [1, 1.123]$ & Thm.~\ref{thm:k23m}, \cite{AminianNN2026,CorreaCFPW2024} \\
+\airowhl Knapsack ($P_\F$) & A, $P_\F$ & \aibest{$\ge \frac{385}{377}$} ($n=4$ min.) & Open & Open & Thm.~\ref{thm:ks4} \\
+Bipartite Matching & A, $P_{\mathrm{FM}}$ & \aibest{$\in [\frac{44}{43}, 2.619]$} & $\le 1.310$ ($\Delta_{\max}\ge 2$); $=1$ ($\Delta_{\max}\le 1$) & $\in [1, 1.123]$ & Thm.~\ref{thm:k23m}, \cite{AminianNN2026,CorreaCFPW2024} \\
 General Matching & A, $P_{\mathrm{FM}}$ & $\in [\frac{44}{43}, 2.903]$ & $\le 1.452$ ($\Delta_{\max}\ge 2$); $=1$ ($\Delta_{\max}\le 1$) & $\in [1, 1.162]$ & Thm.~\ref{thm:k23m}, \cite{MacRuryMG2025} \\
 $k$-Matroid Int.\ / $k$-Matchoid & A, $\cP_\cap$ & $\le e(k+1)$ & $\le e(k+1)$ & $\le \frac{e(k+1)}{k-1}$ / $\le \frac{e(k+1)}{k-1+1/k}$ & FKG ext.\ of \cite{FeldmanSZ2021}, \cite{ChanL2012,MacRuryNV2027} \\
-General Downward-Closed ($\mathcal{C}_n$) & A, $P_\F$ & $\ge \frac{805}{776}$; $\le \min\{2\sqrt{n}+1,\,$ $\min\rankplus(\Lambda^*)\}$ ($O(1)$ vs.\ $\omega(1)$ open) & Open (finite $P_\F$) & $\in [1,\, 4 + o(1)]$ ($\Theta(1)$ on $\mathcal{C}_n$) & Thms.~\ref{thm:blowup-c4}, \ref{thm:cycarc-asymp}, \ref{thm:rankplus}, \cite{AminianNN2026} \\
+\airowhl General Downward-Closed ($\mathcal{C}_n$) & A, $P_\F$ & \aibest{$\ge \frac{805}{776}$}; $\le \min\{2\sqrt{n}+1,\,$ $\min\rankplus(\Lambda^*)\}$ ($O(1)$ vs.\ $\omega(1)$ open) & Open (finite $P_\F$) & \aibest{$\in [1,\, 4 + o(1)]$} ($\Theta(1)$ on $\mathcal{C}_n$) & Thms.~\ref{thm:blowup-c4}, \ref{thm:cycarc-asymp}, \ref{thm:rankplus}, \cite{AminianNN2026} \\
 \bottomrule
 \end{tabular}
-\vspace{-4pt}
+\endgroup
+\vspace{-8pt}
 \caption{Oblivious-order landscape across three quantifiers ($\cPI := \cPIgen^{\mathrm{obl}, M}$, $\cOCRS := \cOCRS^{\mathrm{obl}, M}$; numerical upper bounds rounded conservatively upward; $\Delta_{\max}$ denotes maximum vertex degree). For bipartite matching, Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} give a $\frac{3-\sqrt{5}}{2}$-selectable S-OCRS (yielding $\frac{3+\sqrt{5}}{2} < 2.619$, $\frac{3+\sqrt{5}}{4} < 1.310$, and $\frac{3(3+\sqrt{5})}{14} < 1.123$). For $k$-matchoids, class-worst bounds require $k=2$ or $k-1$ prime power~\cite{ChanL2012,MacRuryNV2027}; the $\frac{1}{k+1}$ guarantee of MacRury, Nuti, and Vondr\'ak~\cite{MacRuryNV2027} is a lower bound under independent activation. Stratifying by size $n$ ($\mathcal{C}_n$) prevents $0/0$ limits (Appendix~\ref{app:landscape}).}
 \label{tab:landscape}
 \end{table}
@@ -156,71 +161,20 @@ Chekuri, Vondr\'ak, and Zenklusen~\cite{ChekuriVZ2014} introduced offline CRSs, 
 For knapsacks over $P_{\mathrm{LP}}$, Jiang, Ma, and Zhang~\cite{JiangMZ2022} gave a tight $\frac{1}{3+e^{-2}}$ order-oblivious Model-A scheme. For matroids, Kalantarzadeh and Pashkovich~\cite{KalantarzadehP2026} gave almost non-adaptive $\frac{1}{2}$-competitive prophets, and Abdi, Banihashem, Hajiaghayi, and Mittal~\cite{AbdiBHM2026} extended $\frac{1}{2}$ to almighty adversaries. Jiang~\cite{Jiang2026} characterized non-adaptive laminar-matroid prophets, Ma, MacRury, and Zhang~\cite{MaMZ2026} analyzed random-element OCRSs, and MacRury, Nuti, and Vondr\'ak~\cite{MacRuryNV2027} proved a $\frac{1}{k+1}$ Model-B oblivious ex-ante PI for $k$-matchoids. Prior work on \emph{unknown probabilities} $x$ studies an orthogonal setting, including the $1/e$ bound of Fu, Lu, Tang, Turkieltaub, Wu, Wu, and Zhang~\cite{FuLTTWWZ2021} and sample-based schemes of Dughmi, Livanos, and Nuti~\cite{DughmiLN2026}; Section~\ref{sec:rankplus} connects instead to nonnegative rank in extended-formulation theory~\cite{Yannakakis1991,FioriniMPTW2012}.
 
 \paragraph{Exact verification and self-contained presentation.}
-Coarse weight sampling can fabricate spurious gaps: uniform weights $w = (1, 1, 1)$ yield a $+\frac{97}{285} \approx +0.3404$ false gap on the $3$-edge path $P_3$ at $x = (\frac{4}{5}, \frac{1}{5}, \frac{1}{2})$, even though Theorem~\ref{thm:n3-eq} proves equality. All finite constants are therefore verified in exact rational arithmetic in Python, while $31$ core lemmas are machine-checked in Lean~4.35 (Appendix~\ref{app:verification}). Appendix~\ref{app:policies} prints every reachable rational policy rule for Theorems~\ref{thm:ks4}, \ref{thm:tp5}, \ref{thm:k23m}, and~\ref{thm:blowup-c4}, making this manuscript fully self-contained.
+Coarse weight sampling can fabricate spurious gaps: uniform weights $w = (1, 1, 1)$ yield a $+\frac{97}{285} \approx +0.3404$ false gap on the $3$-edge path $P_3$ at $x = (\frac{4}{5}, \frac{1}{5}, \frac{1}{2})$, even though Theorem~\ref{thm:n3-eq} proves equality. All finite constants are verified in exact rational Python arithmetic, $31$ core lemmas are machine-checked in Lean~4.35 (Appendix~\ref{app:verification}), and Appendix~\ref{app:policies} lists all policy rules for Theorems~\ref{thm:ks4}, \ref{thm:tp5}, \ref{thm:k23m}, and~\ref{thm:blowup-c4}.
 
 \section{Technical Overview}
 \label{sec:overview}
 
 Why does Model-A equivalence hold for all $n \le 3$ (Theorem~\ref{thm:n3-eq}) yet fail immediately at $n = 4$ (Theorem~\ref{thm:ks4})? Consider the minimal knapsack $\F_{\mathrm{KS4}} = \mathrm{Knapsack}(1, 1, 1, 2; B = 3)$ at $x = (\frac{1}{3}, \frac{2}{3}, \frac{2}{3}, \frac{2}{3})$ (Figure~\ref{fig:ks4-mechanism}). After shared prefix $(2, 1)$, let $p_{\{1,2\}}$ be the probability of accepting $\{1, 2\}$; by causality, $p_{\{1,2\}}$ must coincide across suffixes $(0, 3)$ and $(3, 0)$. Accepting $\{1, 2\}$ blocks $3$ while leaving $0$ feasible, so suffix $(0, 3)$ penalizes large $p_{\{1,2\}}$ ($16c + 3p_{\{1,2\}} \le 12$) whereas suffix $(3, 0)$ penalizes small $p_{\{1,2\}}$ ($23c - 6p_{\{1,2\}} \le 15$). Eliminating $p_{\{1,2\}}$ locks any oblivious OCRS at $c \le \frac{39}{55}$.
 
-An ex-ante prophet inequality breaks this deadlock using one bit of weight information. In an oblivious OCRS, the dual adversary couples suffix $(0, 3)$ with heavy weight on~$3$ and suffix $(3, 0)$ with heavy weight on~$0$, producing a rank-$2$ coupling $\Lambda(\sigma, i)$. By contrast, an ex-ante prophet inequality fixes $w$ upfront, restricting the adversary to rank-$1$ matrices $\mu(\sigma) w_i$ (Theorem~\ref{thm:rank1-dual}). A weight-aware policy compares $w_0$ against $\frac{3}{2} w_3$ (bisecting edge $e_0 e_3$ of $\Delta_4$ at $m_{03}$); it selects one of two half-simplex strategies tilting $p_{\{1,2\}}$ toward the heavier suffix item to match the fixed-order optimum $\frac{21}{29} > \frac{39}{55}$. Scaling prefix items into $s$-element blocks yields connected cyclic-arc blow-ups reaching ratio $\frac{805}{776}$ (Section~\ref{sec:blowup}), while hiding inactive arrivals in Model~B destroys residual-mass tracking and separates rank-$1$ matroids globally at ratio $e/2$ (Section~\ref{sec:model-b}).
+An ex-ante prophet inequality breaks this deadlock with one weight bit. An oblivious OCRS dual couples suffix $(0, 3)$ with heavy weight on~$3$ and suffix $(3, 0)$ with heavy weight on~$0$, creating a rank-$2$ coupling $\Lambda(\sigma, i)$, whereas ex-ante PI fixes $w$ upfront and restricts duals to rank-$1$ $\mu(\sigma) w_i$ (Theorem~\ref{thm:rank1-dual}). Comparing $w_0$ against $\frac{3}{2} w_3$ (bisecting edge $e_0 e_3$ of $\Delta_4$ at $m_{03}$), two half-simplex strategies tilt $p_{\{1,2\}}$ toward the heavier suffix item and match $\frac{21}{29} > \frac{39}{55}$. Blowing up prefix items into $s$-element blocks amplifies the ratio to $\frac{805}{776}$ (Section~\ref{sec:blowup}), while hiding inactive arrivals in Model~B separates rank-$1$ matroids globally at ratio $e/2$ (Section~\ref{sec:model-b}).
 
 \begin{figure}[t!]
 \centering
-\begin{minipage}[b]{0.485\textwidth}
-\centering
-\begin{tikzpicture}[font=\scriptsize, >=stealth]
-  \node[draw, rounded corners=2pt, fill=blue!6, align=center, inner sep=2.5pt] (pref) at (0, 2.34)
-    {\textbf{Shared prefix $(2, 1)$}\\accepts $\{1,2\}$ with prob.\ $p_{\{1,2\}}$};
-  \node[draw, rounded corners=2pt, fill=red!6, align=center, inner sep=2.5pt] (s03) at (-1.82, 0.96)
-    {\textbf{Suffix $(0, 3)$}\\$16c + 3p_{\{1,2\}} \le 12$\\(penalizes large $p_{\{1,2\}}$)};
-  \node[draw, rounded corners=2pt, fill=red!6, align=center, inner sep=2.5pt] (s30) at (1.82, 0.96)
-    {\textbf{Suffix $(3, 0)$}\\$23c - 6p_{\{1,2\}} \le 15$\\(penalizes small $p_{\{1,2\}}$)};
-  \draw[->, thick] ($(pref.south)+(-0.70, 0)$) -- ($(s03.north)+(0.30, 0)$)
-    node[midway, left=6pt, yshift=2pt] {rank-2};
-  \draw[->, thick] ($(pref.south)+(0.70, 0)$) -- ($(s30.north)+(-0.30, 0)$)
-    node[midway, right=6pt, yshift=2pt] {coupling};
-  \node[draw, dashed, rounded corners=2pt, fill=gray!8, align=center, inner sep=2.5pt] (trap) at (0, -0.26)
-    {Causal lock ($p_{\{1,2\}}$ shared): $55c \le 39 \implies \cOCRS^{\mathrm{obl}, A} \le \frac{39}{55}$};
-  \draw[->, thin] (s03.south) -- ($(trap.north)+(-1.35, 0)$);
-  \draw[->, thin] (s30.south) -- ($(trap.north)+(1.35, 0)$);
-\end{tikzpicture}\\[2pt]
-{\footnotesize\textbf{(a)} Prefix causality deadlock on $\F_{\mathrm{KS4}}$}
-\end{minipage}\hfill
-\begin{minipage}[b]{0.485\textwidth}
-\centering
-\begin{tikzpicture}[font=\scriptsize, >=stealth]
-  \coordinate (e0) at (-2.75, 0.0);
-  \coordinate (e3) at (2.75, 0.0);
-  \coordinate (e1) at (-0.20, 2.36);
-  \coordinate (e2) at (0.95, 2.04);
-  \coordinate (m03) at ($(e0)!0.5714!(e3)$);
-
-  \fill[blue!10] (e0) -- (e1) -- (m03) -- cycle;
-  \fill[green!12] (m03) -- (e1) -- (e3) -- cycle;
-  \fill[red!12, fill opacity=0.7] (m03) -- (e1) -- (e2) -- cycle;
-
-  \draw[thick] (e0) -- (e1) -- (e3) -- (e0);
-  \draw[thick] (e1) -- (e2) -- (e3);
-  \draw[thin, dashed, gray!80] (e0) -- (e2);
-  \draw[very thick, red!75!black] (m03) -- (e1);
-  \draw[thick, red!75!black, dashed] (m03) -- (e2);
-
-  \fill[black] (e0) circle (1.5pt) node[below left=1pt] {$e_0$};
-  \fill[black] (e3) circle (1.5pt) node[below right=1pt] {$e_3$};
-  \fill[black] (e1) circle (1.5pt) node[above=1pt] {$e_1$};
-  \fill[black] (e2) circle (1.4pt) node[above right=1pt] {$e_2$};
-  \fill[red!75!black] (m03) circle (1.9pt) node[below=2pt] {$m_{03} = (\frac{3}{7}, 0, 0, \frac{4}{7})$};
-
-  \node[blue!65!black, align=center] at (-0.78, 0.44) {$S_A$: $\pi_A$\\$u_0 \ge \frac{3}{4}u_3$};
-  \node[green!45!black, align=center] at (1.28, 0.42) {$S_B$: $\pi_B$\\$u_0 \le \frac{3}{4}u_3$};
-  \node[red!75!black, align=center] at (2.48, 1.90) {$h^\top u = 0$\\($u_0 = \frac{3}{4} u_3$)};
-  \draw[->, thin, red!75!black] (1.82, 1.78) -- (0.76, 1.44);
-\end{tikzpicture}\\[2pt]
-{\footnotesize\textbf{(b)} 1-bit hyperplane bisection of $\Delta_4$ ($\cPI = \frac{21}{29}$)}
-\end{minipage}
-\vspace{-6pt}
-\caption{Geometric mechanism of Model-A separation on $\F_{\mathrm{KS4}}$ (Theorem~\ref{thm:ks4}): (a)~shared prefix causality locks oblivious OCRSs at $\frac{39}{55}$; (b)~a hyperplane through $e_1, e_2$ bisects edge $e_0 e_3$ at $m_{03}$ so two strategies $\pi_A, \pi_B$ attain $\frac{21}{29}$ for every $w \ge 0$.}
+\includegraphics[width=\textwidth]{figures/fig1_ks4_trilogy.pdf}
+\vspace{-10pt}
+\caption{Model-A separation on $\F_{\mathrm{KS4}}$ (Theorem~\ref{thm:ks4}) and dual-manifold geometry (Theorems~\ref{thm:rank1-dual}, \ref{thm:rankplus}): (a)~prefix causality locks oblivious OCRSs at $\frac{39}{55}$; (b)~PI restricts duals to rank-$1$ $\mu w^\top$, whereas OCRS reaches $\Lambda^*$ with $\rankplus(\Lambda^*) \ge 2$; (c)~hyperplane bisection at $m_{03}$ splits $\Delta_4$ for two $\frac{21}{29}$ strategies $\pi_A, \pi_B$.}
 \label{fig:ks4-mechanism}
 \end{figure}
 
@@ -240,14 +194,14 @@ An adversary fixes a worst-case arrival permutation $\sigma = (\sigma_1, \dots, 
 \end{itemize}
 For $M \in \{A, B\}$, define:
 \begin{align*}
-  \cOCRS^{\mathrm{obl}, M}(\F, x) &:= \sup_{\pi \in \Pi_M} \min_{\sigma \in S_n} \min_{i \in N} \frac{\Prb_\pi[i \in S \mid \sigma]}{x_i}, \\
+  \cOCRS^{\mathrm{obl}, M}(\F, x) &:= \sup_{\pi \in \Pi_M} \min_{\sigma \in S_n} \min_{i \in \supp(x)} \frac{\Prb_\pi[i \in S \mid \sigma]}{x_i}, \\
   \cPIBern^{\mathrm{obl}, M}(\F, x) &:= \inf_{w \in \R_{\ge 0}^n \setminus \{0\}} \sup_{\pi \in \Pi_M} \min_{\sigma \in S_n} \frac{\sum_{i \in N} w_i \Prb_\pi[i \in S \mid \sigma]}{\sum_{i \in N} w_i x_i}, \\
   \cPIgen^{\mathrm{obl}, M}(\F, x) &:= \inf_{\substack{D = \prod_i D_i:\ \ExAnte(D, x) > 0 \\ x \in \arg\max_{z \in P_\F} \ExAnte(D, z)}} \sup_{\pi \in \Pi_M^{\mathrm{gen}}} \min_{\sigma \in S_n} \frac{\E_{V \sim D}[\ALG^\pi(V, \sigma)]}{\ExAnte(D, x)}.
 \end{align*}
 Let $\cOCRS^{\mathrm{fixed}, M}(\F, x, \sigma)$ denote the known-order optimum when $\sigma$ is revealed to the algorithm before arrivals.
 \end{definition}
 
-Our first two structural results extend the Bernoulli reduction and duality of Lee and Singla~\cite{LeeS2018} to the order-oblivious setting, pinpointing the exact algebraic mechanism behind separation. Full proofs appear in Appendix~\ref{app:foundations}.
+We next extend Lee and Singla's~\cite{LeeS2018} Bernoulli reduction and duality to oblivious orders (proofs in Appendix~\ref{app:foundations}).
 
 \begin{theorem}[General-to-Bernoulli Reduction under Oblivious Order]
 \label{thm:bern-eq}
@@ -257,6 +211,8 @@ For every finite downward-closed family $\F$ and every $x \in P_\F \cap (0, 1]^n
   \item \emph{Model~B (positive-support and global boundary):} Restricting to $\cD_+(x) := \{D : \Prb[V_i > 0] \ge x_i \text{ for all } i\}$ yields $\cPIgen^{\mathrm{obl}, B}(\F, x; \cD_+(x)) = \cPIBern^{\mathrm{obl}, B}(\F, x)$. Globally over the polytope (allowing arbitrary zero atoms), $\inf_{x \in P_\F} \cPIgen^{\mathrm{obl}, B}(\F, x) = \inf_{x \in P_\F} \cPIBern^{\mathrm{obl}, B}(\F, x)$.
 \end{enumerate}
 \end{theorem}
+
+We next characterize both benchmarks via sequence-form duality.
 
 \begin{theorem}[Rank-1 Dual Manifold Characterization]
 \label{thm:rank1-dual}
@@ -268,12 +224,12 @@ For any finite downward-closed $\F$, $x \in P_\F \cap (0, 1]^n$, and $M \in \{A,
 Consequently, $\cOCRS^{\mathrm{obl}, M}(\F, x) \le \cPIBern^{\mathrm{obl}, M}(\F, x) \le \min_{\sigma \in S_n} \cOCRS^{\mathrm{fixed}, M}(\F, x, \sigma)$, with equality whenever an optimal OCRS dual matrix $\Lambda^*$ has nonnegative rank $1$.
 \end{theorem}
 
-Theorem~\ref{thm:rank1-dual} pins down why order-obliviousness breaks known-order equivalence: an oblivious OCRS adversary may correlate which element $i$ is tested with which permutation $\sigma$ is chosen ($\rankplus(\Lambda^*) \ge 2$), whereas an ex-ante prophet inequality fixes $w$ before arrivals and confines the dual adversary to rank-1 matrices $\mu w^\top$.
+Theorem~\ref{thm:rank1-dual} explains the separation mechanism: oblivious OCRS adversaries correlate tested elements with arrival orders ($\rankplus(\Lambda^*) \ge 2$), whereas ex-ante prophet inequalities fix $w$ upfront and restrict duals to rank-1 matrices $\mu w^\top$.
 
 \section{Exact Equivalence vs.\ Three-Pillar Separation in Model~A}
 \label{sec:model-a}
 
-We first locate the exact boundary where Model-A equivalence holds unconditionally (proofs in Appendix~\ref{app:model-a-eq}).
+We first delimit unconditional Model-A equivalence (Appendix~\ref{app:model-a-eq}).
 
 \begin{theorem}[Exact Equivalence for $n \le 3$]
 \label{thm:n3-eq}
@@ -282,6 +238,8 @@ For every $n \le 3$, every downward-closed $\F \subseteq 2^N$, and every $x \in 
   \cOCRS^{\mathrm{obl}, A}(\F, x) = \cPIgen^{\mathrm{obl}, A}(\F, x) = \min_{\sigma \in S_n} \cOCRS^{\mathrm{fixed}, A}(\F, x, \sigma).
 \]
 \end{theorem}
+
+Disjoint blocks similarly preserve exact partition-matroid equivalence across sizes.
 
 \begin{theorem}[Exact Equivalence for Partition Matroids in Model~A]
 \label{thm:part-eq}
@@ -305,6 +263,8 @@ Consider the knapsack family $\F_{\mathrm{KS4}} = \mathrm{Knapsack}(1,1,1,2; B=3
 with exact separation ratio $\frac{385}{377} \approx 1.02122$. By Theorem~\ref{thm:n3-eq}, $n=4$ is the exact minimum ground-set size for Model-A separation.
 \end{theorem}
 
+The same prefix deadlock arises in graphic matroids.
+
 \begin{theorem}[$5$-Edge Rank-2 Graphic / Laminar Matroid Separation in Model~A]
 \label{thm:tp5}
 Let $\mathrm{TP}_5$ be the $5$-element rank-2 truncated partition matroid with blocks $\{0,1\} \le 1$, $\{2,3\} \le 1$, $\{4\} \le 1$, and $|S| \le 2$ (simultaneously a graphic, laminar, regular, transversal, and strongly Rayleigh matroid), and let $x = (\frac{1}{2}, \frac{1}{5}, \frac{1}{5}, \frac{1}{2}, \frac{3}{5}) \in P_{\mathrm{TP}_5}$. Under Model~A,
@@ -313,6 +273,8 @@ Let $\mathrm{TP}_5$ be the $5$-element rank-2 truncated partition matroid with b
 \]
 with exact separation ratio $\frac{65}{64} = 1.015625$.
 \end{theorem}
+
+Bipartite matching yields the largest elementary gap among classes.
 
 \begin{theorem}[$5$-Edge Bipartite Matching Separation in Model~A]
 \label{thm:k23m}
@@ -358,82 +320,41 @@ In particular, strict Model-A separation holds for every finite $s \ge 227$ (sin
 \end{theorem}
 
 \paragraph{Proof overview (Appendix~\ref{app:blowup}).}
-Pre-sampling gives the OCRS lower bound $\frac{8}{23}$ for all $s \ge 1$ and all $(4s+4)!$ orders: sample $U = \emptyset$ with probability $\frac{7}{23}$ (running Alaei's scheme~\cite{Alaei2014} on the $4$ tails) and each adjacent pair $\{i, i+1\}$ ($i \in \Z_4$) with probability $\frac{4}{23}$. The upper bound $\frac{8}{23} + \frac{9}{46\sqrt{s}}$ uses a pointwise dual over $4$ cyclic tail shifts ($\alpha = \frac{9}{92}$, shifted tail weights $(\frac{8}{23},\frac{8}{23},\frac{8}{23},\frac{32}{23})$) plus block Cauchy--Schwarz. For $\cPIgen^{\mathrm{obl}, A} \ge \frac{35}{97}$, aggregating block weights maps $w$ into $\Delta_8$, whose $24$ tail-order $7$-simplices fall into $3$ orbits under $D_4$ (classified by the index of $\opp(\tau_0)$ with $\opp(j) := (j + 2) \bmod 4$). Three explicit \texttt{Pre-Sample-$U$ + Rank-1-on-$T(U)$} policies (Appendix~\ref{app:policies}) are then certified over exact rationals for all $s \ge 1$.
+Pre-sampling yields the OCRS lower bound $\frac{8}{23}$ for all $s \ge 1$ and all $(4s+4)!$ orders: sample $U = \emptyset$ with probability $\frac{7}{23}$ (Alaei's scheme~\cite{Alaei2014} on the $4$ tails) and each adjacent pair $\{i, i+1\}$ ($i \in \Z_4$) with probability $\frac{4}{23}$. The upper bound $\frac{8}{23} + \frac{9}{46\sqrt{s}}$ uses a dual over $4$ cyclic tail shifts ($\alpha = \frac{9}{92}$, weights $(\frac{8}{23},\frac{8}{23},\frac{8}{23},\frac{32}{23})$) plus block Cauchy--Schwarz. For $\cPIgen^{\mathrm{obl}, A} \ge \frac{35}{97}$, block aggregation maps $w$ into $\Delta_8$, whose $24$ tail-order $7$-simplices form $3$ $D_4$-orbits (indexed by $\opp(\tau_0)$, $\opp(j) := (j + 2) \bmod 4$). Three explicit \texttt{Pre-Sample-$U$ + Rank-1-on-$T(U)$} policies (Appendix~\ref{app:policies}) are certified over exact rationals for all $s \ge 1$.
 
 \begin{figure}[t!]
 \centering
-\begin{minipage}[b]{0.38\textwidth}
+\begin{minipage}[b]{0.35\textwidth}
 \centering
-\begin{tikzpicture}[font=\scriptsize, >=stealth]
-  \draw[dashed, gray!55] (0, 0) circle (0.96cm);
-  \node[draw, circle, fill=blue!12, minimum size=15pt, inner sep=1pt] (B0) at (90:0.96) {$B_0$};
-  \node[draw, circle, fill=blue!12, minimum size=15pt, inner sep=1pt] (B1) at (0:0.96) {$B_1$};
-  \node[draw, circle, fill=blue!12, minimum size=15pt, inner sep=1pt] (B2) at (-90:0.96) {$B_2$};
-  \node[draw, circle, fill=blue!12, minimum size=15pt, inner sep=1pt] (B3) at (180:0.96) {$B_3$};
-  \node[draw, rounded corners=2pt, fill=orange!15, inner sep=2pt] (t0) at (45:1.58) {$t_0$};
-  \node[draw, rounded corners=2pt, fill=orange!15, inner sep=2pt] (t1) at (-45:1.58) {$t_1$};
-  \node[draw, rounded corners=2pt, fill=orange!15, inner sep=2pt] (t2) at (-135:1.58) {$t_2$};
-  \node[draw, rounded corners=2pt, fill=orange!15, inner sep=2pt] (t3) at (135:1.58) {$t_3$};
-  \draw[thick, blue!55!black] (t0) -- (B0); \draw[thick, blue!55!black] (t0) -- (B1);
-  \draw[thick, gray!70] (t1) -- (B1); \draw[thick, gray!70] (t1) -- (B2);
-  \draw[thick, gray!70] (t2) -- (B2); \draw[thick, gray!70] (t2) -- (B3);
-  \draw[thick, gray!70] (t3) -- (B3); \draw[thick, gray!70] (t3) -- (B0);
-  \node[align=center, font=\tiny, text=blue!65!black] at (0, 0) {$|B_i| = s$\\$x_e = \frac{1}{2}$\\$y_j = \frac{1}{4}$};
-  \node[font=\scriptsize, blue!65!black] at (45:2.02) {$M_0$};
-\end{tikzpicture}\\[2pt]
+\includegraphics[width=0.78\linewidth]{figures/fig2a_blowup_ring.pdf}\\[1pt]
 {\footnotesize\textbf{(a)} $\mathrm{BlowUp}_s(\mathrm{CycArc}(4, 2))$}
 \end{minipage}\hfill
-\begin{minipage}[b]{0.60\textwidth}
+\begin{minipage}[b]{0.62\textwidth}
 \centering
-\begin{tikzpicture}[font=\scriptsize, >=stealth]
-  \draw[->] (0, 0) -- (6.85, 0) node[right=1pt] {$k$};
-  \draw[->] (0, 0) -- (0, 2.52) node[above right=-1pt and -4pt] {ratio $\cOCRS^{\mathrm{fixed}} / c^*(k)$};
-
-  \draw[dashed, gray!70] (0, 0.26) -- (6.65, 0.26);
-  \foreach \r/\yl in {1.00/0.26, 1.02/0.74, 1.04/1.22, 1.06/1.70, 1.08/2.18} {
-    \draw (-0.07, \yl) -- (0.07, \yl);
-    \node[left=1pt] at (-0.07, \yl) {\tiny \r};
-  }
-  \foreach \kv/\xl in {2/0.00, 4/0.77, 6/1.54, 8/2.31, 10/3.09, 12/3.86, 16/5.40} {
-    \draw (\xl, -0.07) -- (\xl, 0.07);
-    \node[below=1pt] at (\xl, -0.07) {\tiny \kv};
-  }
-  \node[below=1pt, gray!75!black] at (6.50, -0.07) {\tiny $\infty$};
-
-  \draw[thick, red!75!black]
-    (0.00, 1.16) -- (0.39, 1.43) -- (0.77, 1.62) -- (1.16, 1.73) --
-    (1.54, 1.80) -- (2.31, 1.85) -- (3.09, 1.87) -- (3.86, 1.87) -- (5.40, 1.85);
-  \foreach \x/\y in {0.00/1.16, 0.39/1.43, 0.77/1.62, 1.16/1.73, 1.54/1.80, 2.31/1.85, 3.09/1.87, 3.86/1.87, 5.40/1.85} {
-    \fill[red!75!black] (\x, \y) circle (1.5pt);
-  }
-  \node[red!75!black, anchor=west] at (1.30, 2.18) {\scriptsize Cyclic shifts only (mirage $>1.067$)};
-
-  \draw[thick, blue!70!black]
-    (0.00, 1.16) -- (0.39, 1.01) -- (0.77, 1.62) -- (1.16, 1.28) --
-    (1.54, 1.80) -- (2.31, 1.85) -- (3.09, 1.63) -- (3.86, 1.67) -- (5.40, 1.63);
-  \foreach \x/\y in {0.00/1.16, 0.39/1.01, 0.77/1.62, 1.16/1.28, 1.54/1.80, 2.31/1.85, 3.09/1.63, 3.86/1.67, 5.40/1.63} {
-    \fill[blue!70!black] (\x, \y) circle (1.4pt);
-  }
-  \draw[thick, blue!70!black, dashed, ->] (5.40, 1.63) .. controls (5.92, 1.32) and (6.24, 0.68) .. (6.52, 0.30);
-  \node[blue!70!black, align=left, anchor=west] at (0.35, 0.74) {\scriptsize Best tested (cyclic / even-odd / $\sigma_{\mathrm{NC}}$)\\[-1pt]\scriptsize Thm.~\ref{thm:cycarc-asymp}: $\sigma_{\mathrm{NC}} \to 1.00$ as $k, s \to \infty$};
-\end{tikzpicture}\\[2pt]
+\includegraphics[width=\linewidth]{figures/fig2b_cycarc_collapse.pdf}\\[1pt]
 {\footnotesize\textbf{(b)} Cyclic-shift mirage vs.\ non-cyclic collapse ($s \to \infty$)}
 \end{minipage}
-\vspace{-6pt}
-\caption{Connected cyclic-arc blow-up and asymptotic collapse: (a)~ring topology of $\mathrm{BlowUp}_s(\mathrm{CycArc}(4, 2))$; (b)~exact $s \to \infty$ ratios showing the rising cyclic-shift mirage ($> 1.067$) versus the best tested order (cyclic, even-odd, and $\sigma_{\mathrm{NC}}$) and asymptotic collapse of $\sigma_{\mathrm{NC}}$ to $1$ (Theorem~\ref{thm:cycarc-asymp}).}
+\vspace{-10pt}
+\caption{Connected cyclic-arc blow-up and asymptotic collapse: (a)~ring topology of $\mathrm{BlowUp}_s(\mathrm{CycArc}(4, 2))$; (b)~exact $s \to \infty$ ratios showing the rising cyclic-shift mirage ($> 1.067$) versus best tested orders and asymptotic collapse of $\sigma_{\mathrm{NC}}$ to $1$ (Theorem~\ref{thm:cycarc-asymp}).}
 \label{fig:blowup-collapse}
 \end{figure}
 
-Can scaling $k \to \infty$ push the separation ratio of $\mathrm{BlowUp}_s(\mathrm{CycArc}(2k, k))$ to $\omega(1)$? Evaluating only $2k$ cyclic tail shifts creates a rising mirage above $1.067$ (Figure~\ref{fig:blowup-collapse}(b)), yet our next theorem gives a closed-form oblivious limit while proving that one non-cyclic order collapses the full-permutation ratio back to~$1$.
+Can scaling $k \to \infty$ push the ratio of $\mathrm{BlowUp}_s(\mathrm{CycArc}(2k, k))$ to $\omega(1)$? The $2k$ cyclic tail shifts alone create a mirage above $1.067$ (Figure~\ref{fig:blowup-collapse}(b)), yet one non-cyclic order collapses the full ratio back to~$1$.
 
 \begin{lemma}[Contiguous-Arc Dominance]
 \label{lem:arc-dom}
 Let $m \ge 3$ and $1 \le r \le m/2$, with cyclic arcs $A_j := \{(j+d)\bmod m : 0 \le d < r\}$. For every nonempty $U \subseteq \Z_m$ contained in at least one $A_j$, there exists a \emph{unique} inclusion-minimal contiguous cyclic arc of length $\le r$ (equivalently, unique shortest contiguous cyclic arc) $\overline{U}$ containing $U$, and $T(U) := \{j \in \Z_m : U \subseteq A_j\} = T(\overline{U})$. (By convention, $\overline{\emptyset} := \emptyset$.)
 \end{lemma}
 
+Canonical arc closure yields the exact asymptotic limit.
+
 \begin{theorem}[Closed-Form Oblivious Limit and Non-Cyclic Collapse]
 \label{thm:cycarc-asymp}
-For every $k \ge 2$ and $s \ge 1$, let $c^*(k) := \frac{2k^2}{8k^2 - 5k + 1} = \frac{1}{2 + (2 - \frac{1}{2k})(1 - \frac{1}{k})}$. Under Model~A:
+For every $k \ge 2$ and $s \ge 1$, set
+\[
+  c^*(k) := \frac{2k^2}{8k^2 - 5k + 1} = \frac{1}{2 + (2 - \frac{1}{2k})(1 - \frac{1}{k})}.
+\]
+Under Model~A:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item \emph{Exact Oblivious OCRS Bounds (for every $k \ge 2$ and $s \ge 1$):}
   \[
@@ -452,7 +373,7 @@ Appendix~\ref{app:blowup} proves both parts via monotonicity of $g(L) := \frac{k
 \section{Tight Global Separation under Active-Only Reveal (Model~B)}
 \label{sec:model-b}
 
-In contrast to Theorem~\ref{thm:part-eq}, hiding inactive arrivals (Model~B) breaks equivalence \emph{globally} on rank-1 and partition matroids (proofs in Appendix~\ref{app:model-b}).
+Unlike Theorem~\ref{thm:part-eq}, hiding inactive arrivals (Model~B) separates rank-1 and partition matroids \emph{globally} (Appendix~\ref{app:model-b}).
 
 \begin{theorem}[Model-B Rank-1 Upper Bound and Global Separation]
 \label{thm:modelb-rank1}
@@ -467,7 +388,7 @@ Symmetrizing over $S_n$ caps Model-B policies at the $\mathrm{Bin}(n-1, 1/n)$ mo
 
 \begin{theorem}[Exact Global Tightness for Rank-1 and Partition Matroids in Model~B]
 \label{thm:modelb-tight}
-Under Model~B, for every partition matroid $\M = \bigoplus_{j=1}^k U_{1, B_j}$ and every $x \in P_\M \cap (0, 1]^n$, the memoryless policy that independently accepts the first active arrival $i$ in each block with probability $p_i := \frac{1 - e^{-x_i}}{x_i} \in [1 - 1/e, 1)$ satisfies $\cOCRS^{\mathrm{obl}, B}(\M, x) \ge \min_{i \in N} \frac{e^{x_i} - 1}{e x_i} > \frac{1}{e}$. Let $m_{\max}(\M) := \max_{1 \le j \le k} |B_j|$. Combined with Theorem~\ref{thm:modelb-rank1}:
+Under Model~B, for every partition matroid $\M = \bigoplus_{j=1}^k U_{1, B_j}$ and every $x \in P_\M \cap (0, 1]^n$, the memoryless policy (Algorithm~\ref{alg:modelb-thinning}, Appendix~\ref{app:model-b}) that independently accepts the first active arrival $i$ in each block with probability $p_i := \frac{1 - e^{-x_i}}{x_i} \in [1 - 1/e, 1)$ satisfies $\cOCRS^{\mathrm{obl}, B}(\M, x) \ge \min_{i \in N} \frac{e^{x_i} - 1}{e x_i} > \frac{1}{e}$. Let $m_{\max}(\M) := \max_{1 \le j \le k} |B_j|$. Combined with Theorem~\ref{thm:modelb-rank1}:
 \begin{itemize}[leftmargin=*,itemsep=0pt]
   \item For every sequence $(\M_t)_{t \ge 1}$ of partition matroids with $m_{\max}(\M_t) \to \infty$ (in particular $U_{1, n}$), $\lim_{t \to \infty} \inf_{x \in P_{\M_t}} \cOCRS^{\mathrm{obl}, B}(\M_t, x) = \frac{1}{e} < \frac{1}{2} = \inf_{x \in P_{\M_t}} \cPIgen^{\mathrm{obl}, B}(\M_t, x)$, closing the exact global separation ratio $\frac{e}{2} \approx 1.359141$.
   \item Exact block-size thresholds: $m_{\max} = 1$ has ratio~$1$ pointwise and globally; $m_{\max} = 2$ separates pointwise (for instance, $\frac{1}{2} < \frac{2}{3}$ on $U_{1,2}$ at $(\frac{1}{2}, \frac{1}{2})$) yet has global ratio~$1$ (both infima equal $\frac{1}{2}$); global strict separation holds if and only if $m_{\max} \ge 3$.
@@ -477,7 +398,7 @@ Under Model~B, for every partition matroid $\M = \bigoplus_{j=1}^k U_{1, B_j}$ a
 \section{Universal Nonnegative-Rank Bound and Open Problems}
 \label{sec:rankplus}
 
-Theorem~\ref{thm:rank1-dual} ties separation to the nonnegative rank $\rankplus(\Lambda^*)$, mirroring LP extension complexity~\cite{Yannakakis1991,FioriniMPTW2012}.
+Theorem~\ref{thm:rank1-dual} ties separation to $\rankplus(\Lambda^*)$, mirroring LP extension complexity~\cite{Yannakakis1991,FioriniMPTW2012}.
 
 \begin{theorem}[Universal Nonnegative-Rank Approximate Equivalence]
 \label{thm:rankplus}
@@ -488,7 +409,7 @@ For every finite downward-closed family $\F \subseteq 2^N$, every $x \in P_\F \c
 In Model~A, $\cPIBern^{\mathrm{obl}, A}(\F, x) = \cPIgen^{\mathrm{obl}, A}(\F, x)$ unconditionally by Theorem~\ref{thm:bern-eq}.
 \end{theorem}
 
-Appendix~\ref{app:landscape} splits a rank-$r_+$ factorization of $\Lambda^*$ into normalized rank-1 terms ($\sum_t \alpha_t = 1$) and selects the heaviest weight $\alpha_{t^*} \ge 1/r_+ \ge 1/n$.
+Appendix~\ref{app:landscape} splits $\Lambda^*$ into rank-$r_+$ normalized terms ($\sum_t \alpha_t = 1$) and picks $\alpha_{t^*} \ge 1/r_+ \ge 1/n$.
 
 \begin{remark}[Comparison with $O(\sqrt{n})$ S-OCRS bounds and $\ell_1$-stability]
 \label{rem:rankplus-compare}
@@ -497,13 +418,14 @@ Under Model~A alone, Aminian, Niazadeh, and Nuti~\cite{AminianNN2026} imply $\cP
 
 \begin{corollary}[Complete Combinatorial Class Map]
 \label{cor:landscape}
-Combining Theorems~\ref{thm:part-eq}--\ref{thm:rankplus} with primary-source bounds~\cite{FeldmanSZ2021,KleinbergW2019,ChanL2012,JiangMZ2022,CorreaCFPW2024,MacRuryMG2025,AminianNN2026,MacRuryNV2027} yields Table~\ref{tab:landscape} (FKG extension, matching/$\mathcal{C}_n$ proofs, and empirical survey in Appendix~\ref{app:landscape}).
+Combining Theorems~\ref{thm:part-eq}--\ref{thm:rankplus} with matroid and matchoid bounds~\cite{FeldmanSZ2021,KleinbergW2019,ChanL2012,MacRuryNV2027} yields the matroid rows of Table~\ref{tab:landscape}.
+Knapsack and matching bounds~\cite{JiangMZ2022,CorreaCFPW2024,MacRuryMG2025,AminianNN2026} complete Table~\ref{tab:landscape} (FKG, $\mathcal{C}_n$, and survey in Appendix~\ref{app:landscape}).
 \end{corollary}
 
-\paragraph{Open problems.} Two structural questions remain open under Model~A:
-\begin{enumerate}[leftmargin=*,itemsep=0pt]
-  \item \textbf{Global polytope separation:} Does any finite downward-closed $\F$ satisfy $\inf_{P_\F} \cOCRS^{\mathrm{obl}, A} < \inf_{P_\F} \cPIgen^{\mathrm{obl}, A}$? Across $16$ finite polytopes (Appendix~\ref{app:landscape}), minimizing $\cOCRS^{\mathrm{obl}, A}$ over $P_\F$ always degenerated to a boundary face where $\cOCRS^{\mathrm{obl}, A} = \min_\sigma \cOCRS^{\mathrm{fixed}, A}$. We leave open corner degeneration on $P_\F$, matroid OCRSs past $\frac{1}{4}$ ($S_8$~\cite{AminianNN2026}), and $k$-matchoids past $\frac{1}{e(k+1)}$~\cite{MacRuryNV2027}.
-  \item \textbf{Asymptotic pointwise ratio:} Is $\sup_{\F,\, x \in P_\F} (\cPIgen^{\mathrm{obl}, A} / \cOCRS^{\mathrm{obl}, A}) = O(1)$ across all downward-closed families (sharpening $\min\{2\sqrt{n} + 1,\, \min \rankplus(\Lambda^*)\}$), or can multi-layer non-additive gadgets drive the ratio to $\omega(1)$?
+\paragraph{Open problems.} Two Model~A questions remain open:
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=1pt]
+  \item \textbf{Global polytope separation:} Can finite $\F$ have $\inf_{P_\F} \cOCRS^{\mathrm{obl}, A} < \inf_{P_\F} \cPIgen^{\mathrm{obl}, A}$? In Appendix~\ref{app:landscape}, $8$ exact full-permutation polytopes ($|\supp(x^*)| \le 5$) hit $\cOCRS^{\mathrm{obl}, A} = \min_\sigma \cOCRS^{\mathrm{fixed}, A}$, while $8$ larger$^\dagger$ polytopes use only a restricted $5$--$7$ permutation subset (heuristic upper bound); corner degeneration, matroid OCRSs past $\frac{1}{4}$ ($S_8$~\cite{AminianNN2026}), and $k$-matchoids past $\frac{1}{e(k+1)}$~\cite{MacRuryNV2027} stay open.
+  \item \textbf{Asymptotic pointwise ratio:} Is $\sup_{\F,\, x \in P_\F} (\cPIgen^{\mathrm{obl}, A} / \cOCRS^{\mathrm{obl}, A}) = O(1)$ over all downward-closed $\F$ (sharpening $\min\{2\sqrt{n} + 1,\, \min \rankplus(\Lambda^*)\}$), or can multi-layer gadgets force $\omega(1)$?
 \end{enumerate}
 
 \clearpage
@@ -722,6 +644,27 @@ The matching upper bound $\frac{1}{2}$ follows from $(1-\varepsilon, \varepsilon
 The adjacent ratio $\frac{\Prb[K=k+1]}{\Prb[K=k]} = \frac{n-1-k}{(k+1)(n-1)}$ equals $1$ at $k=0$ and is strictly less than $1$ for $k \ge 1$; hence the maximum is $(1 - \frac{1}{n})^{n-1}$. Conversely, accepting the first active arrival ($q_0 = 1$) achieves $(1 - \frac{1}{n})^{r-1} \ge (1 - \frac{1}{n})^{n-1}$ at every $1$-indexed arrival position $r \in \{1, \dots, n\}$.
 \end{proof}
 
+\begin{algorithm}[htbp]
+\footnotesize
+\caption{Memoryless Exponential-Thinning OCRS for Partition Matroids (Model~B, Theorem~\ref{thm:modelb-tight})}
+\label{alg:modelb-thinning}
+\KwInput{Partition matroid $\M = \bigoplus_{j=1}^{k} U_{1, B_j}$, fractional vector $x \in P_\M \cap (0, 1]^n$, active-only stream $\sigma|_A$.}
+\KwOutput{Independent set $S \in \M$ achieving $\Prb[i \in S \mid i \in A, \sigma] > 1/e$ for all $i \in N$ and $\sigma \in S_n$.}
+\KwGuarantee{Order-oblivious, memoryless per block; attains tight global ratio $e/2$ as $m_{\max} \to \infty$.}
+Initialize $S \gets \emptyset$ and block flags $b_j \gets 0$ for all $j \in \{1, \dots, k\}$\;
+Precompute acceptance probabilities $p_i \gets (1 - e^{-x_i})/x_i$ for all $i \in N$ \aiComplexity{$p_i \in [1 - 1/e, 1)$}\;
+\ForEach{arriving active element $i \in \sigma|_A$}{
+  Let $j(i) \in \{1, \dots, k\}$ be the unique block containing $i$\;
+  \If{$b_{j(i)} = 0$}{
+    Draw $U_i \sim \mathrm{Unif}[0, 1]$ independently \aiComplexity{memoryless thinning}\;
+    \If{$U_i \le p_i$}{
+      $S \gets S \cup \{i\}$; $b_{j(i)} \gets 1$ \aiComplexity{$1 - p_i x_i = e^{-x_i}$}\;
+    }
+  }
+}
+\Return $S$\;
+\end{algorithm}
+
 \begin{proof}[Proof of Theorem~\ref{thm:modelb-tight}]
 Partition blocks operate independently, reducing to $U_{1, m}$ with $\sum_{j=0}^{m-1} x_j \le 1$. Set $p_i := \frac{1 - e^{-x_i}}{x_i}$. For $t \in (0, 1]$, $0 < 1 - e^{-t} < t$ and $t \mapsto \frac{1 - e^{-t}}{t}$ is decreasing, which guarantees $p_i \in [1 - 1/e, 1)$. Accepting each active arrival $i$ independently with probability $p_i$ (if nothing has yet been accepted) belongs to $\Pi_B$ and satisfies $1 - p_j x_j = e^{-x_j}$. Hence for every $\sigma \in S_m$ and every $i$:
 \[
@@ -770,7 +713,7 @@ Table~\ref{tab:polytope-survey} reports a deterministic Model-A global minimizat
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{}llrrrr|llrrrr@{}}
+\begin{tabular}{@{}llrrrr@{\hspace{1.2em}}llrrrr@{}}
 \toprule
 \textbf{Family} & \textbf{Class} & $n$ & $\cOCRS$ & $\cOCRS^{\mathrm{fix}}$ & \textbf{Gap} & \textbf{Family} & \textbf{Class} & $n$ & $\cOCRS$ & $\cOCRS^{\mathrm{fix}}$ & \textbf{Gap} \\
 \midrule
@@ -856,7 +799,7 @@ We encode each ordered history $h$ as a string of two-character tokens, writing 
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.02}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -899,7 +842,7 @@ We encode each ordered history $h$ as a string of two-character tokens, writing 
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.02}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -936,7 +879,7 @@ We encode each ordered history $h$ as a string of two-character tokens, writing 
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.02}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -983,7 +926,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.02}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1033,7 +976,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1083,7 +1026,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1133,7 +1076,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1183,7 +1126,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1233,7 +1176,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1275,7 +1218,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.02}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1325,7 +1268,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1375,7 +1318,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1425,7 +1368,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1475,7 +1418,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1525,7 +1468,7 @@ For the half-simplex $S_-$ ($u_1 \le u_2$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1555,7 +1498,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.02}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1605,7 +1548,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1655,7 +1598,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1705,7 +1648,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1760,7 +1703,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.02}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1810,7 +1753,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1860,7 +1803,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1910,7 +1853,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule
@@ -1960,7 +1903,7 @@ For the half-simplex $S_-$ ($u_0 \le u_1$), the policy $\pi_-$ is obtained ident
 \end{tabular}\par}
 \vspace{4pt}
 {\centering
-\begin{tabular}{@{}ll|ll@{}}
+\begin{tabular}{@{}ll@{\hspace{1.4em}}ll@{}}
 \toprule
 \textbf{Hist} & \textbf{Accept probs} & \textbf{Hist} & \textbf{Accept probs} \\
 \midrule

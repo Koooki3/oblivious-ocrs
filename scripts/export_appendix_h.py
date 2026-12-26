@@ -160,7 +160,7 @@ def _format_two_col_policy_tables(
         left = chunk[:half]
         right = chunk[half:]
         lines.append("{\\centering")
-        lines.append("\\begin{tabular}{@{}ll|ll@{}}")
+        lines.append("\\begin{tabular}{@{}ll@{\\hspace{1.4em}}ll@{}}")
         lines.append("\\toprule")
         lines.append("\\textbf{Hist} & \\textbf{Accept probs} & \\textbf{Hist} & \\textbf{Accept probs} \\\\")
         lines.append("\\midrule")

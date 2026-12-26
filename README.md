@@ -5,7 +5,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B%20(pure%20stdlib%20verifier)-3776ab)](pyproject.toml)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue)](LICENSE)
 
-**Author**: Zihao Wang (Independent Researcher, `koooki3ovo@gmail.com`)  
+**Author**: Zihao Wang (Independent Researcher, `koooki3ovo@gmail.com`, ORCID: [0009-0005-2314-5629](https://orcid.org/0009-0005-2314-5629))  
 **Problem Reference**: Will Ma's ORdős Open Problem 64 (`ocrs-ex-ante-equivalence-oblivious-adversary`).  
 **Artifact Contents**: Single-source manuscript (`paper/main.tex` + `paper/references.bib`, 23 verified entries, dedicated Title+Abstract cover page + 9-page body + Appendices A–H with self-contained explicit rational policy tables), five exact rational JSON certificates verified solely with Python's standard library (`src/oblivious_ocrs/verify_certificates.py`), round-trip LaTeX Appendix H policy verifier (`scripts/export_appendix_h.py`), zero-dependency Lean 4.35.0-rc2 formalization (6 modules, 31 axiom-audited declarations), isolated exporters for both double-blind SODA submission (`scripts/build_soda_submission.py`) and signed preprint release (`scripts/build_preprint_bundle.py`), and a zero-mock `pytest` regression suite.
 
@@ -35,6 +35,8 @@ Lee and Singla (ESA 2018) proved via LP duality that under a **known fixed** or 
 | Connected $\mathrm{BlowUp}_s(\mathrm{CycArc}(4,2))$ | A, $P_{\mathcal{F}}$ | $\frac{8}{23}$ vs $\frac{35}{97}$ ($\frac{805}{776}$, $\forall s\ge 227$) | $\in [1, 4+o(1)]$ on $\mathcal{C}_n$ (pointwise $O(1)$ vs $\omega(1)$ open) | `cert_blowup_cycarc4_exact.json` · `CyclicArc`, `BlowUpAndModelB` |
 | Universal Nonnegative-Rank Bound | A / B | $\ge \frac{1}{\min\operatorname{rank}_+(\Lambda^*)} \ge \frac{1}{n}$ | Applies pointwise | `ObliviousOCRS.RankPlus` |
 
+Version 1.0.1 refines Definition 3.1 to explicitly take the minimum over $\mathrm{supp}(x)$, distinguishes the 8 exact full-permutation polytopes from the 8 restricted-subset heuristic observations in Open Problem 1, adds precompiled deterministic vector figures (`paper/figures/`, `scripts/generate_figures.py`, `paper/ai4math_visual.sty`) and `algorithm2e` pseudocode, and completes readability polishing. All main theorems, all five exact rational certificates, and all 31 axiom-audited Lean 4.35 declarations are unchanged. Archived v1.0.0 records remain at [Zenodo 10.5281/zenodo.25617722](https://doi.org/10.5281/zenodo.25617722) and [SSRN 7863340](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7863340).
+
 See [`docs/PAPER_TO_LEAN_MAP.md`](docs/PAPER_TO_LEAN_MAP.md) for the full theorem-to-Lean-to-certificate traceability matrix and explicit formalization boundaries.
 
 ---
@@ -44,7 +46,9 @@ See [`docs/PAPER_TO_LEAN_MAP.md`](docs/PAPER_TO_LEAN_MAP.md) for the full theore
 ```text
 ├── paper/
 │   ├── main.tex                         # Single-source manuscript (cover + 9-page body + Appendices A-H)
-│   └── references.bib                   # Verified BibTeX bibliography (23 entries, 100% cited)
+│   ├── references.bib                   # Verified BibTeX bibliography (23 entries, 100% cited)
+│   ├── ai4math_visual.sty               # Pure-ASCII vector styling package
+│   └── figures/                         # Precompiled deterministic vector PDFs & standalone TikZ sources
 ├── certificates/                        # 5 exact rational JSON certificates (KS4, TP5, K23-e, BlowUp, Model B)
 ├── lean/
 │   ├── lean-toolchain                   # Pinned Lean v4.35.0-rc2 (zero Mathlib / network deps)
@@ -60,7 +64,8 @@ See [`docs/PAPER_TO_LEAN_MAP.md`](docs/PAPER_TO_LEAN_MAP.md) for the full theore
 │   ├── audit_lean_axioms.py             # Standalone Lean cold-build, warning, hygiene & 31-axiom auditor
 │   ├── export_appendix_h.py             # Pure-stdlib Appendix H policy exporter & round-trip verifier
 │   ├── build_soda_submission.py         # Double-blind SODA submission exporter & leak auditor
-│   └── build_preprint_bundle.py         # Signed preprint exporter (`main.pdf`, `preprint_source.tar.gz`)
+│   ├── build_preprint_bundle.py         # Signed preprint exporter (`main.pdf`, `preprint_source.tar.gz`)
+│   └── generate_figures.py              # Standalone deterministic vector figure generator
 ├── tests/
 │   ├── test_oblivious_ocrs_exact.py     # Zero-mock positive/negative control regression suite (26 tests)
 │   └── test_smoke.py                    # Package version smoke test
@@ -145,8 +150,8 @@ See [`CITATION.cff`](CITATION.cff), or use the BibTeX entry below:
   author       = {Wang, Zihao},
   title        = {{Order-Oblivious Online Contention Resolution vs.\ Ex-Ante Prophet Inequalities: Exact Separations, Connected Amplification, and Structural Boundaries}},
   year         = {2026},
-  url          = {https://github.com/Koooki3/oblivious-ocrs},
-  howpublished = {Preprint and verified artifact release v1.0.0}
+  url          = {https://github.com/Koooki3/oblivious-ocrs/releases/tag/v1.0.1},
+  howpublished = {Preprint and verified artifact release v1.0.1}
 }
 ```
 

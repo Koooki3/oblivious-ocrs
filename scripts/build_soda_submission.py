@@ -38,7 +38,11 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MAIN_TEX = REPO_ROOT / "paper" / "main.tex"
 REFS_BIB = REPO_ROOT / "paper" / "references.bib"
+VISUAL_STY = REPO_ROOT / "paper" / "ai4math_visual.sty"
+FIGURES_DIR = REPO_ROOT / "paper" / "figures"
 DEFAULT_OUT_DIR = REPO_ROOT / "work" / "soda28_preview"
+
+ALLOWED_FIGURE_REL_RE = re.compile(r"^figures/[A-Za-z0-9._-]+\.pdf$")
 
 DATE_BLOCK_RE = re.compile(r"(?m)^\\date\{[^\r\n]*\}[ \t]*\r?$")
 ACK_SECTION_RE = re.compile(
@@ -407,8 +411,66 @@ def validate_tex_and_bib(
     }
 
 
+def discover_figure_pdfs(figures_dir: Path = FIGURES_DIR) -> dict[str, bytes]:
+    """Collect single-level external vector PDFs matching `^figures/[A-Za-z0-9._-]+\\.pdf$`."""
+    found: dict[str, bytes] = {}
+    if not figures_dir.is_dir():
+        return found
+    for item in sorted(figures_dir.rglob("*")):
+        if item.is_dir() or item.suffix.lower() != ".pdf":
+            continue
+        rel = f"figures/{item.relative_to(figures_dir).as_posix()}"
+        if "\\" in rel or ".." in rel or rel.startswith(".") or item.name.startswith(".") or not ALLOWED_FIGURE_REL_RE.fullmatch(rel):
+            raise RuntimeError(f"Unsafe or disallowed figure path for SODA bundle: {rel!r}")
+        found[rel] = item.read_bytes()
+    return found
+
+
+def audit_embedded_pdf_bytes(pdf_bytes: bytes, member_name: str) -> list[str]:
+    """Audit binary figure PDF via PyMuPDF text extraction, metadata anonymity scan, and zero Type-3 font check."""
+    import pymupdf  # type: ignore[import-untyped]
+
+    errors: list[str] = []
+    try:
+        doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+    except Exception as exc:
+        return [f"Corrupt or unreadable figure PDF `{member_name}`: {exc}"]
+    try:
+        if len(doc) == 0:
+            return [f"Empty figure PDF `{member_name}`"]
+        meta_blob = "\n".join(f"{k}={v or ''}" for k, v in (doc.metadata or {}).items())
+        full_chunks: list[str] = []
+        type3_fonts: list[str] = []
+        for idx in range(len(doc)):
+            page = doc[idx]
+            full_chunks.append(page.get_text("text"))
+            for font in page.get_fonts(full=True):
+                if len(font) > 3 and "type3" in str(font[2]).lower():
+                    type3_fonts.append(str(font[3]))
+        if type3_fonts:
+            errors.append(f"Bitmap Type3 fonts in `{member_name}`: {sorted(set(type3_fonts))}")
+        blob = "\n".join(full_chunks) + "\n" + meta_blob
+        for allowed_pat in ALLOWED_PUBLIC_BENCHMARK_URL_PATTERNS:
+            blob = allowed_pat.sub("<PUBLIC_BENCHMARK_REGISTRY>", blob)
+        for label, pat in (
+            ("author_name_leak", re.compile(r"(?i)\bZihao\s+Wang\b")),
+            ("email_leak", re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")),
+            ("repo_or_url_leak", re.compile(r"(?i)(?:https?://|github\.com|gitlab\.com|bitbucket\.org|koooki3)")),
+            ("windows_drive_path", re.compile(r"(?i)\b[A-Z]:[/\\]")),
+            ("users_path", re.compile(r"(?i)(?:/Users/|/home/|/mnt/)")),
+            ("work_dir_path", re.compile(r"(?<![A-Za-z0-9_])work[/\\]")),
+        ):
+            m = pat.search(blob)
+            if m:
+                errors.append(f"Double-blind leak `{label}` in `{member_name}`: {m.group(0)!r}")
+    finally:
+        doc.close()
+    return errors
+
+
 def collect_artifact_files(repo_root: Path) -> list[Path]:
     files: list[Path] = [
+        repo_root / "paper" / "ai4math_visual.sty",
         repo_root / "src" / "oblivious_ocrs" / "verify_certificates.py",
         repo_root / "scripts" / "audit_lean_axioms.py",
         repo_root / "scripts" / "export_appendix_h.py",
@@ -416,6 +478,9 @@ def collect_artifact_files(repo_root: Path) -> list[Path]:
         repo_root / "lean" / "lake-manifest.json",
         repo_root / "lean" / "lean-toolchain",
     ]
+    fig_dir = repo_root / "paper" / "figures"
+    if fig_dir.is_dir():
+        files.extend(sorted(fig_dir.glob("*.pdf")))
     files.extend(sorted((repo_root / "certificates").glob("*.json")))
     lean_dir = repo_root / "lean"
     files.extend(
@@ -678,6 +743,19 @@ def build_submission(
     if not validation["ok"]:
         raise RuntimeError("SODA submission validation failed:\n" + "\n".join(validation["errors"]))
 
+    fig_map = discover_figure_pdfs()
+    fig_errors: list[str] = []
+    for fig_rel, fig_bytes in fig_map.items():
+        fig_errors.extend(audit_embedded_pdf_bytes(fig_bytes, fig_rel))
+    for m_fig in re.finditer(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", strip_tex_comments(anon_tex)):
+        fig_ref = m_fig.group(1).strip()
+        if not fig_ref.lower().endswith(".pdf"):
+            fig_ref = f"{fig_ref}.pdf"
+        if fig_ref not in fig_map:
+            fig_errors.append(f"Referenced figure `{fig_ref}` missing from paper/figures/")
+    if fig_errors:
+        raise RuntimeError("SODA figure PDF audit failed:\n" + "\n".join(fig_errors))
+
     artifacts = collect_artifact_files(REPO_ROOT)
     sums: dict[str, str] = {}
     sha_lines: list[str] = []
@@ -714,6 +792,12 @@ def build_submission(
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "soda28.tex").write_text(anon_tex, encoding="utf-8", newline="\n")
         (out_dir / "references.bib").write_text(bib_text, encoding="utf-8", newline="\n")
+        if VISUAL_STY.is_file():
+            (out_dir / "ai4math_visual.sty").write_bytes(VISUAL_STY.read_bytes().replace(b"\r\n", b"\n"))
+        if fig_map:
+            (out_dir / "figures").mkdir(parents=True, exist_ok=True)
+            for fig_rel, fig_bytes in fig_map.items():
+                (out_dir / fig_rel).write_bytes(fig_bytes)
         if tex_probe.get("available"):
             tex_probe = compile_soda_pdf(out_dir)
             manifest["pdf_compile"] = tex_probe

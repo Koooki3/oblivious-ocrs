@@ -11,3 +11,4 @@ __pycache__/
 .lake/
 *.pt
 *.safetensors
+!paper/figures/*.pdf

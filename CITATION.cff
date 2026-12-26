@@ -2,13 +2,14 @@ cff-version: 1.2.0
 title: "Order-Oblivious Online Contention Resolution vs. Ex-Ante Prophet Inequalities: Exact Separations, Connected Amplification, and Structural Boundaries"
 message: "If you use this codebase, exact rational certificates, Lean 4.35 formalization, or manuscript in your research, please cite it using the metadata below."
 type: software
-version: "1.0.0"
-date-released: "2026-12-25"
+version: "1.0.1"
+date-released: "2026-12-26"
 authors:
   - family-names: Wang
     given-names: Zihao
     email: koooki3ovo@gmail.com
     affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0005-2314-5629"
 repository-code: "https://github.com/Koooki3/oblivious-ocrs"
 url: "https://github.com/Koooki3/oblivious-ocrs"
 license: MIT
@@ -31,8 +32,9 @@ preferred-citation:
       given-names: Zihao
       email: koooki3ovo@gmail.com
       affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0005-2314-5629"
   year: 2026
-  version: "1.0.0"
+  version: "1.0.1"
   license: CC-BY-4.0
-  url: "https://github.com/Koooki3/oblivious-ocrs"
-  notes: "Preprint and artifact release v1.0.0 targeting GitHub Release + Zenodo DOI + SSRN (CC BY 4.0 manuscript; MIT code/Lean/certificates). Resolves ORdős Problem 64 with five pure-stdlib exact rational certificates and a zero-dependency Lean 4.35 formalization (6 modules, 31 axiom-audited declarations)."
+  url: "https://github.com/Koooki3/oblivious-ocrs/releases/tag/v1.0.1"
+  notes: "GitHub revision v1.0.1 (Definition 3.1 support-minimum precision, Open Problem 1 exact vs. restricted-subset separation clarity, precompiled vector figures, and exposition polish; all 5 exact rational certificates and 31 Lean 4.35 declarations unchanged). Archived v1.0.0 Zenodo DOI 10.5281/zenodo.25617722 and SSRN 7863340."

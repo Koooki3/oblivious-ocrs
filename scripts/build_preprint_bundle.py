@@ -33,6 +33,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MAIN_TEX = REPO_ROOT / "paper" / "main.tex"
 REFS_BIB = REPO_ROOT / "paper" / "references.bib"
+VISUAL_STY = REPO_ROOT / "paper" / "ai4math_visual.sty"
+FIGURES_DIR = REPO_ROOT / "paper" / "figures"
 DEFAULT_OUT_DIR = REPO_ROOT / "work" / "preprint_preview"
 
 DEFAULT_AUTHOR_NAME = "Zihao Wang"
@@ -72,7 +74,68 @@ BIB_LEAK_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("bib_todo_marker", re.compile(r"\b(?:TODO|TBD|FIXME|XXX)\b")),
 )
 
-ALLOWED_TAR_MEMBERS = frozenset({"main.tex", "references.bib", "main.bbl"})
+ALLOWED_TAR_MEMBERS = frozenset({"main.tex", "references.bib", "main.bbl", "ai4math_visual.sty"})
+ALLOWED_FIGURE_TAR_RE = re.compile(r"^figures/[A-Za-z0-9._-]+\.pdf$")
+
+
+def is_allowed_tar_member(name: str) -> bool:
+    """Allow root TeX/Bib/style files and single-level `figures/<safe>.pdf` paths only."""
+    if not name or "\\" in name or ".." in name or name.startswith("/") or name.startswith("."):
+        return False
+    if any(seg.startswith(".") for seg in name.split("/")):
+        return False
+    if name in ALLOWED_TAR_MEMBERS:
+        return True
+    return bool(ALLOWED_FIGURE_TAR_RE.fullmatch(name))
+
+
+def discover_figure_pdfs(figures_dir: Path = FIGURES_DIR) -> dict[str, bytes]:
+    found: dict[str, bytes] = {}
+    if not figures_dir.is_dir():
+        return found
+    for item in sorted(figures_dir.rglob("*")):
+        if item.is_dir() or item.suffix.lower() != ".pdf":
+            continue
+        rel = f"figures/{item.relative_to(figures_dir).as_posix()}"
+        if not is_allowed_tar_member(rel):
+            raise RuntimeError(f"Unsafe or disallowed figure path for preprint tarball: {rel!r}")
+        found[rel] = item.read_bytes()
+    return found
+
+
+def audit_embedded_pdf_bytes(pdf_bytes: bytes, member_name: str) -> list[str]:
+    """Audit binary PDF tarball member via PyMuPDF text/metadata privacy scan and zero Type-3 font check."""
+    import pymupdf  # type: ignore[import-untyped]
+
+    errors: list[str] = []
+    try:
+        doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+    except Exception as exc:
+        return [f"Corrupt or unreadable PDF member `{member_name}`: {exc}"]
+    try:
+        if len(doc) == 0:
+            return [f"Empty PDF member `{member_name}`"]
+        meta_blob = "\n".join(f"{k}={v or ''}" for k, v in (doc.metadata or {}).items())
+        for label, pat in PRIVATE_LEAK_PATTERNS:
+            m = pat.search(meta_blob)
+            if m:
+                errors.append(f"PDF metadata leak `{label}` inside `{member_name}`: {m.group(0)!r}")
+        type3_fonts: list[str] = []
+        for idx in range(len(doc)):
+            page = doc[idx]
+            txt = page.get_text("text")
+            for label, pat in PRIVATE_LEAK_PATTERNS:
+                m = pat.search(txt)
+                if m:
+                    errors.append(f"PDF text leak `{label}` inside `{member_name}` p.{idx + 1}: {m.group(0)!r}")
+            for font in page.get_fonts(full=True):
+                if len(font) > 3 and "type3" in str(font[2]).lower():
+                    type3_fonts.append(str(font[3]))
+        if type3_fonts:
+            errors.append(f"Bitmap Type3 fonts inside `{member_name}`: {sorted(set(type3_fonts))}")
+    finally:
+        doc.close()
+    return errors
 
 
 def require_no_optimize() -> None:
@@ -629,10 +692,8 @@ def write_deterministic_preprint_tarball(
     """Create a deterministic `.tar.gz` containing strictly allowlisted regular preprint files."""
     member_names = sorted(members.keys())
     for name in member_names:
-        if name not in ALLOWED_TAR_MEMBERS:
-            raise RuntimeError(f"Refusing non-allowlisted preprint archive member: {name!r}")
-        if "/" in name or "\\" in name or ".." in name or name.startswith("."):
-            raise RuntimeError(f"Refusing unsafe preprint archive member path: {name!r}")
+        if not is_allowed_tar_member(name):
+            raise RuntimeError(f"Refusing non-allowlisted or unsafe preprint archive member path: {name!r}")
 
     buf = io.BytesIO()
     with gzip.GzipFile(filename="", mode="wb", compresslevel=9, fileobj=buf, mtime=0) as gz:
@@ -657,17 +718,18 @@ def audit_preprint_tarball(tar_path: Path) -> dict[str, Any]:
     require_no_optimize()
     errors: list[str] = []
     seen: set[str] = set()
-    names: list[str] = []
+    main_tex_text = ""
     with tarfile.open(tar_path, mode="r:gz") as tf:
         for member in tf.getmembers():
-            names.append(member.name)
             if member.name in seen:
                 errors.append(f"Duplicate member in preprint tarball: {member.name!r}")
             seen.add(member.name)
-            if member.name not in ALLOWED_TAR_MEMBERS:
+            if not is_allowed_tar_member(member.name):
                 errors.append(f"Disallowed member in preprint tarball: {member.name!r}")
+                continue
             if any(bad in member.name.lower() for bad in (".git", ".ri", ".lake", "work/", "work\\", "..", "\\")):
                 errors.append(f"Forbidden path component in preprint tarball: {member.name!r}")
+                continue
             if (not member.isreg()) or bool(member.linkname):
                 errors.append(
                     f"Disallowed non-regular tar member {member.name!r} "
@@ -676,11 +738,16 @@ def audit_preprint_tarball(tar_path: Path) -> dict[str, Any]:
                 continue
             extracted = tf.extractfile(member)
             raw = extracted.read() if extracted is not None else b""
+            if member.name.lower().endswith(".pdf"):
+                errors.extend(audit_embedded_pdf_bytes(raw, member.name))
+                continue
             try:
                 text = raw.decode("utf-8", errors="strict")
             except UnicodeDecodeError as exc:
                 errors.append(f"Invalid UTF-8 in {member.name}: {exc}")
                 continue
+            if member.name == "main.tex":
+                main_tex_text = text
             bad_chars = sorted({f"U+{ord(ch):04X}" for ch in text if ord(ch) > 127})
             if bad_chars:
                 errors.append(f"Non-ASCII characters in {member.name}: {bad_chars}")
@@ -696,6 +763,14 @@ def audit_preprint_tarball(tar_path: Path) -> dict[str, Any]:
     for req in ("main.tex", "references.bib"):
         if req not in seen:
             errors.append(f"Required member `{req}` missing from preprint tarball")
+    if "ai4math_visual" in main_tex_text and "ai4math_visual.sty" not in seen:
+        errors.append("Required style `ai4math_visual.sty` missing from preprint tarball")
+    for m_fig in re.finditer(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", strip_tex_comments(main_tex_text)):
+        fig_ref = m_fig.group(1).strip()
+        if not fig_ref.lower().endswith(".pdf"):
+            fig_ref = f"{fig_ref}.pdf"
+        if fig_ref not in seen:
+            errors.append(f"Referenced figure `{fig_ref}` missing from preprint tarball")
     if errors:
         raise RuntimeError("Preprint tarball audit failed:\n" + "\n".join(errors))
     return {"ok": True, "members": sorted(seen)}
@@ -703,6 +778,7 @@ def audit_preprint_tarball(tar_path: Path) -> dict[str, Any]:
 
 def collect_artifact_files(repo_root: Path) -> list[Path]:
     files: list[Path] = [
+        repo_root / "paper" / "ai4math_visual.sty",
         repo_root / "src" / "oblivious_ocrs" / "verify_certificates.py",
         repo_root / "scripts" / "audit_lean_axioms.py",
         repo_root / "scripts" / "export_appendix_h.py",
@@ -710,6 +786,9 @@ def collect_artifact_files(repo_root: Path) -> list[Path]:
         repo_root / "lean" / "lake-manifest.json",
         repo_root / "lean" / "lean-toolchain",
     ]
+    fig_dir = repo_root / "paper" / "figures"
+    if fig_dir.is_dir():
+        files.extend(sorted(fig_dir.glob("*.pdf")))
     files.extend(sorted((repo_root / "certificates").glob("*.json")))
     lean_dir = repo_root / "lean"
     files.extend(
@@ -769,7 +848,7 @@ def build_preprint_bundle(
         sha_lines.append(f"{digest}  preprint/{derived_name}")
 
     tex_probe = probe_tex_compiler()
-    tar_members: list[str] = ["main.tex", "references.bib"]
+    tar_members: list[str] = ["ai4math_visual.sty", "main.tex", "references.bib"]
     tar_sha256: str | None = None
 
     if not dry_run:
@@ -777,11 +856,20 @@ def build_preprint_bundle(
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "main.tex").write_text(preprint_tex, encoding="utf-8", newline="\n")
         (out_dir / "references.bib").write_text(bib_text, encoding="utf-8", newline="\n")
+        visual_bytes = VISUAL_STY.read_bytes().replace(b"\r\n", b"\n")
+        (out_dir / "ai4math_visual.sty").write_bytes(visual_bytes)
 
         members_payload: dict[str, bytes] = {
+            "ai4math_visual.sty": visual_bytes,
             "main.tex": preprint_bytes,
             "references.bib": bib_bytes,
         }
+        fig_map = discover_figure_pdfs()
+        if fig_map:
+            (out_dir / "figures").mkdir(parents=True, exist_ok=True)
+            for fig_rel, fig_bytes in fig_map.items():
+                (out_dir / fig_rel).write_bytes(fig_bytes)
+                members_payload[fig_rel] = fig_bytes
         if tex_probe.get("available"):
             tex_probe = compile_preprint_pdf(
                 out_dir,

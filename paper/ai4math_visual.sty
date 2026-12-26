@@ -1,0 +1,276 @@
+% Unified Academic Visual & Publication Style Sheet (v2.0)
+% Pure ASCII, anonymous-safe, compatible with article, NeurIPS, COLT/PMLR (jmlr.cls),
+% ACM EC (acmart / TAPS whitelist safe), IEEEtran / RSS, and SODA templates.
+%
+% Options:
+%   theme=default|ml|tcs|robotics|math   (default: default, zero drift from v1.0)
+%   algostyle=inherit|vlined|clean       (default: inherit, zero drift from v1.0)
+%   cards                                (opt-in tcolorbox; fallback is pure xcolor+vrule+minipage)
+%   siunitx                              (opt-in siunitx with bold-detection setup)
+%   nocolortbl                           (disable colortbl loading when class conflicts)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ai4math_visual}[2026/12/26 Unified academic visual formatting macros]
+
+\RequirePackage{kvoptions}
+\RequirePackage{etoolbox}
+\@ifpackageloaded{xcolor}{}{\RequirePackage{xcolor}}
+\@ifpackageloaded{booktabs}{}{\RequirePackage{booktabs}}
+
+\SetupKeyvalOptions{family=aiv,prefix=aiv@}
+\DeclareStringOption[default]{theme}
+\DeclareStringOption[inherit]{algostyle}
+\DeclareBoolOption[false]{cards}
+\DeclareBoolOption[false]{siunitx}
+\DeclareBoolOption[false]{nocolortbl}
+\ProcessKeyvalOptions*
+
+\ifaiv@nocolortbl
+\else
+  \@ifpackageloaded{colortbl}{}{\RequirePackage{colortbl}}
+\fi
+
+\ifaiv@cards
+  \@ifpackageloaded{tcolorbox}{}{\RequirePackage[most]{tcolorbox}}
+\fi
+
+\ifaiv@siunitx
+  \@ifpackageloaded{siunitx}{}{\RequirePackage{siunitx}}
+\fi
+
+\AtBeginDocument{%
+  \@ifpackageloaded{siunitx}{%
+    \sisetup{detect-weight=true,mode=text}%
+  }{}%
+}
+
+% -----------------------------------------------------------------------------
+% 1. Base Okabe-Ito & Semantic Palette (v1.0 zero-drift defaults)
+% -----------------------------------------------------------------------------
+\definecolor{ai4Blue}{HTML}{0072B2}
+\definecolor{ai4Vermilion}{HTML}{D55E00}
+\definecolor{ai4Green}{HTML}{009E73}
+\definecolor{ai4Orange}{HTML}{E69F00}
+\definecolor{ai4Purple}{HTML}{CC79A7}
+\definecolor{ai4Sky}{HTML}{56B4E9}
+\definecolor{ai4Ink}{HTML}{1F2933}
+\definecolor{ai4Muted}{HTML}{52606D}
+\definecolor{ai4Grid}{HTML}{D9E2EC}
+\definecolor{ai4RowTint}{HTML}{EEF4FA}
+\definecolor{ai4BoxBg}{HTML}{F7FAFC}
+\definecolor{ai4BoxBorder}{HTML}{BCCCDC}
+
+% CVD-safe delta badge palette (high Deuteranopia/Protanopia separation + arrow redundancy)
+\definecolor{ai4GainFg}{HTML}{006B52}
+\definecolor{ai4GainBg}{HTML}{E6F5F0}
+\definecolor{ai4LossFg}{HTML}{B83A00}
+\definecolor{ai4LossBg}{HTML}{FDEEE6}
+\definecolor{ai4NeutralBg}{HTML}{F1F5F9}
+\definecolor{ai4Accent}{HTML}{0072B2}
+
+% Domain theme overrides (only active when explicitly requested via theme=...)
+\ifdefstring{\aiv@theme}{ml}{%
+  \definecolor{ai4Accent}{HTML}{1B4965}%
+  \definecolor{ai4Blue}{HTML}{1B4965}%
+  \definecolor{ai4Vermilion}{HTML}{D95F02}%
+  \definecolor{ai4Green}{HTML}{2A9D8F}%
+  \definecolor{ai4Purple}{HTML}{7570B3}%
+}{}
+\ifdefstring{\aiv@theme}{tcs}{%
+  \definecolor{ai4Accent}{HTML}{1F5A96}%
+  \definecolor{ai4Blue}{HTML}{1F5A96}%
+  \definecolor{ai4Vermilion}{HTML}{C44E1C}%
+}{}
+\ifdefstring{\aiv@theme}{robotics}{%
+  \definecolor{ai4Accent}{HTML}{0072B2}%
+  \definecolor{ai4Purple}{HTML}{7A68A6}%
+}{}
+\ifdefstring{\aiv@theme}{math}{%
+  \definecolor{ai4Accent}{HTML}{2B5B84}%
+  \definecolor{ai4Blue}{HTML}{2B5B84}%
+  \definecolor{ai4Ink}{HTML}{111827}%
+  \definecolor{ai4Muted}{HTML}{4B5563}%
+  \definecolor{ai4RowTint}{HTML}{F3F4F6}%
+  \definecolor{ai4BoxBg}{HTML}{F9FAFB}%
+  \definecolor{ai4BoxBorder}{HTML}{9CA3AF}%
+}{}
+
+% -----------------------------------------------------------------------------
+% 2. Table Hierarchy, Badges, Property Marks & Theorem Proof Links (Pure ASCII)
+% -----------------------------------------------------------------------------
+\ifaiv@nocolortbl
+  \newcommand{\airowhl}{}
+\else
+  \newcommand{\airowhl}{\rowcolor{ai4RowTint}}
+\fi
+\newcommand{\aibest}[1]{\textbf{\boldmath #1}}
+\newcommand{\aimuted}[1]{\textcolor{ai4Muted}{#1}}
+\newcommand{\aitabnote}[1]{\vspace{2pt}\par\noindent{\footnotesize\textcolor{ai4Muted}{#1}}}
+
+% Local scope helper eliminating booktabs + colortbl white horizontal gap without global drift
+\newcommand{\aiBooktabsTintFix}{%
+  \setlength{\aboverulesep}{0pt}%
+  \setlength{\belowrulesep}{0pt}%
+  \setlength{\extrarowheight}{0.35ex}%
+}
+
+% CVD-safe delta badges for dedicated gain/delta columns (never mix into compound CI cells)
+\newcommand{\aigain}[1]{%
+  \begingroup\setlength{\fboxsep}{1.3pt}%
+  \colorbox{ai4GainBg}{\textcolor{ai4GainFg}{\scriptsize\textbf{$\uparrow$\,#1}}}%
+  \endgroup%
+}
+\newcommand{\ailoss}[1]{%
+  \begingroup\setlength{\fboxsep}{1.3pt}%
+  \colorbox{ai4LossBg}{\textcolor{ai4LossFg}{\scriptsize\textbf{$\downarrow$\,#1}}}%
+  \endgroup%
+}
+\newcommand{\aineutral}[1]{%
+  \begingroup\setlength{\fboxsep}{1.3pt}%
+  \colorbox{ai4NeutralBg}{\textcolor{ai4Muted}{\scriptsize #1}}%
+  \endgroup%
+}
+
+% Boolean property table marks (strictly pure ASCII, safe with or without amssymb/textcomp)
+\newcommand{\aicheck}{\textcolor{ai4Green}{\@ifundefined{checkmark}{\textbf{Yes}}{\ensuremath{\checkmark}}}}
+\newcommand{\aicross}{\textcolor{ai4Muted}{\ensuremath{\times}}}
+\newcommand{\aipartial}{\textcolor{ai4Orange}{\ensuremath{\circ}}}
+
+% Right-aligned theorem/proposition proof back-link
+\newcommand{\aiprooflink}[1]{%
+  \hfill{\footnotesize\textcolor{ai4Accent}{[%
+    \@ifundefined{hyperref}{Proof}{\hyperref[#1]{Proof}}%
+  ]}}%
+}
+
+% -----------------------------------------------------------------------------
+% 3. Algorithm2e Visual Configuration (Zero-Drift Inherit Default)
+% -----------------------------------------------------------------------------
+\newcommand{\aiAlgoSetup}{%
+  \SetAlCapSkip{0.6em}%
+  \SetAlgoNlRelativeSize{-1}%
+  \SetCommentSty{aiAlgoCommentFmt}%
+  \SetKwInput{KwInput}{Input}%
+  \SetKwInput{KwOutput}{Output}%
+  \SetKwInput{KwGuarantee}{Guarantee}%
+  \DontPrintSemicolon%
+}
+\newcommand{\aiAlgoCommentFmt}[1]{\textcolor{ai4Muted}{\footnotesize #1}}
+\newcommand{\aiComplexity}[1]{\hfill\textcolor{ai4Muted}{\footnotesize[#1]}}
+\newcommand{\aiPhase}[1]{\par\noindent{\footnotesize\textcolor{ai4Accent}{\textbf{$\triangleright$\,#1}}}\par}
+\newcommand{\aialgoref}[1]{\hfill{\footnotesize\textcolor{ai4Muted}{$\triangleright$\,#1}}}
+
+% Execute AFTER preamble so algorithm2e's \AtBeginDocument{\SetAlgoVlined} does not override it
+\ifdefstring{\aiv@algostyle}{clean}{%
+  \AfterEndPreamble{%
+    \@ifpackageloaded{algorithm2e}{\SetAlgoNoLine}{}%
+  }%
+}{}
+\ifdefstring{\aiv@algostyle}{vlined}{%
+  \AfterEndPreamble{%
+    \@ifpackageloaded{algorithm2e}{\SetAlgoVlined}{}%
+  }%
+}{}
+
+% -----------------------------------------------------------------------------
+% 4. Single-Page Structured Card (TAPS-Safe Fallback; Opt-In tcolorbox)
+% -----------------------------------------------------------------------------
+\ifaiv@cards
+  \newenvironment{aicard}[1][]{%
+    \begin{tcolorbox}[%
+      enhanced,breakable,colback=ai4BoxBg,colframe=ai4BoxBorder,%
+      coltitle=ai4Ink,fonttitle=\footnotesize\bfseries,%
+      arc=2pt,boxrule=0.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,%
+      title={#1}%
+    ]%
+  }{%
+    \end{tcolorbox}%
+  }
+\else
+  \newsavebox{\aiv@cardbox}
+  \newenvironment{aicard}[1][]{%
+    \par\medskip\noindent%
+    \begin{lrbox}{\aiv@cardbox}%
+      \begin{minipage}{\dimexpr\linewidth-12pt\relax}%
+      \vspace{4pt}%
+      \ifstrempty{#1}{}{%
+        {\footnotesize\bfseries\textcolor{ai4Ink}{#1}}\par\smallskip%
+      }%
+      \footnotesize%
+  }{%
+      \vspace{4pt}%
+      \end{minipage}%
+    \end{lrbox}%
+    \begingroup%
+    \setlength{\fboxsep}{0pt}%
+    \colorbox{ai4BoxBg}{%
+      \textcolor{ai4Accent}{\vrule width 2pt}%
+      \hspace{6pt}\usebox{\aiv@cardbox}\hspace{4pt}%
+    }%
+    \endgroup%
+    \par\medskip%
+  }
+\fi
+
+% -----------------------------------------------------------------------------
+% 5. Transparent Side-Caption Container (Must Live Inside Standard figure Float)
+% Usage:
+%   \begin{figure}[t]
+%   \begin{aisidefig}[0.38]{\caption{...}\label{fig:x}}
+%     \includegraphics[width=\linewidth]{figures/x.pdf}
+%   \end{aisidefig}
+%   \end{figure}
+% -----------------------------------------------------------------------------
+\newlength{\aiv@capw}
+\newlength{\aiv@figw}
+\newenvironment{aisidefig}[2][0.38]{%
+  \if@twocolumn%
+    \PackageError{ai4math_visual}{%
+      aisidefig is disallowed inside two-column narrow figure floats%
+    }{%
+      Use a standard stacked caption or a single-column venue template.%
+    }%
+  \fi%
+  \long\def\aiv@sidecap{#2}%
+  \setlength{\aiv@capw}{#1\textwidth}%
+  \setlength{\aiv@figw}{\dimexpr\textwidth-\aiv@capw-0.04\textwidth\relax}%
+  \noindent\begin{minipage}[t]{\aiv@figw}\vspace{0pt}\centering%
+}{%
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{\aiv@capw}\vspace{0pt}%
+    \@ifclassloaded{jmlr}{%
+      \long\def\@makecaption##1##2{%
+        {\footnotesize\textbf{##1:} ##2\par}%
+      }%
+    }{}%
+    \aiv@sidecap%
+  \end{minipage}%
+}
+
+% -----------------------------------------------------------------------------
+% 6. Optional TikZ Style Hook (Activated Automatically When TikZ Is Loaded)
+% -----------------------------------------------------------------------------
+\AtBeginDocument{%
+  \@ifpackageloaded{tikz}{%
+    \tikzset{
+      ai4node/.style={
+        draw=ai4Ink, fill=white, rounded corners=2pt, line width=0.65pt,
+        font=\footnotesize, inner sep=4pt, align=center
+      },
+      ai4highlight/.style={
+        draw=ai4Blue, fill=ai4RowTint, rounded corners=2pt, line width=0.9pt,
+        font=\footnotesize\bfseries, inner sep=4pt, align=center
+      },
+      ai4warn/.style={
+        draw=ai4Vermilion, fill=ai4Vermilion!8, rounded corners=2pt, line width=0.8pt,
+        font=\footnotesize, inner sep=4pt, align=center
+      },
+      ai4group/.style={
+        draw=ai4BoxBorder, fill=ai4BoxBg, rounded corners=3pt, dashed, line width=0.6pt,
+        inner sep=6pt
+      },
+      ai4arrow/.style={->, >=stealth, line width=0.8pt, draw=ai4Ink},
+      ai4accentarrow/.style={->, >=stealth, line width=0.95pt, draw=ai4Blue},
+      ai4dashed/.style={->, >=stealth, dashed, line width=0.75pt, draw=ai4Muted}
+    }%
+  }{}%
+}
