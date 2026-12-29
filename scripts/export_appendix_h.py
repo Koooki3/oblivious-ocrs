@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic pure-stdlib exporter and round-trip verifier for Appendix H explicit policies.
+"""Deterministic pure-stdlib exporter and round-trip verifier for Appendix B explicit policies.
 
 Reads the four certified Model-A separation JSON certificates under `certificates/`,
-formats lossless compact rational policy tables for Appendix H of `paper/main.tex`,
+formats lossless compact rational policy tables for Appendix B of `paper/main.tex`
+(keeping the legacy marker names for backward compatibility),
 and verifies in `--verify-tex` mode that parsing the rendered LaTeX tables straight back
 from `paper/main.tex` reproduces every reachable rational probability with ZERO
 transcription error and passes full exact pure-Fraction simulation over all permutations
@@ -141,41 +142,46 @@ def _format_two_col_policy_tables(
     policy_tag: str,
     title: str,
     rows: list[tuple[str, str]],
-    *,
-    rows_per_chunk: int = 38,
 ) -> list[str]:
-    """Render compact 2-column paired tables (`Hist | Probs | Hist | Probs`) with zero overfull hbox."""
+    """Render a continuous 2-column paired longtable (`Hist | Probs | Hist | Probs`) with clean continuation headers."""
     lines: list[str] = []
-    lines.append("\\goodbreak")
-    lines.append(f"\\paragraph{{{title} (\\texttt{{{policy_tag}}}; {len(rows)} non-unit histories).}}")
-    lines.append("\\par\\nopagebreak\\vspace{3pt}")
+    lines.append("\\Needspace{14\\baselineskip}")
+    lines.append(f"\\policyhead{{{title} (\\texttt{{{policy_tag}}}; {len(rows)} non-unit histories).}}")
     lines.append("\\begingroup")
     lines.append("\\scriptsize")
     lines.append("\\setlength{\\tabcolsep}{3.5pt}")
     lines.append("\\renewcommand{\\arraystretch}{1.02}")
-    per_block = rows_per_chunk * 2
-    for start in range(0, len(rows), per_block):
-        chunk = rows[start : start + per_block]
-        half = (len(chunk) + 1) // 2
-        left = chunk[:half]
-        right = chunk[half:]
-        lines.append("{\\centering")
-        lines.append("\\begin{tabular}{@{}ll@{\\hspace{1.4em}}ll@{}}")
-        lines.append("\\toprule")
-        lines.append("\\textbf{Hist} & \\textbf{Accept probs} & \\textbf{Hist} & \\textbf{Accept probs} \\\\")
-        lines.append("\\midrule")
-        for idx in range(half):
-            lh, lv = left[idx]
-            if idx < len(right):
-                rh, rv = right[idx]
-                lines.append(
-                    f"\\texttt{{{lh}}} & \\texttt{{{lv}}} & \\texttt{{{rh}}} & \\texttt{{{rv}}} \\\\"
-                )
-            else:
-                lines.append(f"\\texttt{{{lh}}} & \\texttt{{{lv}}} &  &  \\\\")
-        lines.append("\\bottomrule")
-        lines.append("\\end{tabular}\\par}")
-        lines.append("\\vspace{4pt}")
+    lines.append("\\begin{NoHyper}")
+    lines.append("\\begin{longtable}[c]{@{}ll@{\\hspace{1.4em}}ll@{}}")
+    lines.append("\\toprule")
+    lines.append("\\textbf{Hist} & \\textbf{Accept probs} & \\textbf{Hist} & \\textbf{Accept probs} \\\\")
+    lines.append("\\midrule")
+    lines.append("\\endfirsthead")
+    lines.append(f"\\multicolumn{{4}}{{@{{}}l@{{}}}}{{\\textit{{\\texttt{{{policy_tag}}} (continued)}}}}\\\\[2pt]")
+    lines.append("\\toprule")
+    lines.append("\\textbf{Hist} & \\textbf{Accept probs} & \\textbf{Hist} & \\textbf{Accept probs} \\\\")
+    lines.append("\\midrule")
+    lines.append("\\endhead")
+    lines.append("\\midrule")
+    lines.append("\\multicolumn{4}{@{}r@{}}{\\textit{Continued on next page}} \\\\")
+    lines.append("\\endfoot")
+    lines.append("\\bottomrule")
+    lines.append("\\endlastfoot")
+    row_lines: list[str] = []
+    for idx in range(0, len(rows), 2):
+        lh, lv = rows[idx]
+        if idx + 1 < len(rows):
+            rh, rv = rows[idx + 1]
+            row_lines.append(
+                f"\\texttt{{{lh}}} & \\texttt{{{lv}}} & \\texttt{{{rh}}} & \\texttt{{{rv}}}"
+            )
+        else:
+            row_lines.append(f"\\texttt{{{lh}}} & \\texttt{{{lv}}} &  & ")
+    for r_i, r_str in enumerate(row_lines):
+        lines.append(f"{r_str} \\\\" if r_i + 1 < len(row_lines) else r_str)
+    lines.append("\\end{longtable}")
+    lines.append("\\addtocounter{table}{-1}")
+    lines.append("\\end{NoHyper}")
     lines.append("\\endgroup")
     lines.append("")
     return lines
@@ -243,7 +249,7 @@ def generate_appendix_h_tex() -> str:
 
     out.extend(
         [
-            "\\subsection{Explicit Policies for Theorem~\\ref{thm:blowup-c4} ($\\mathrm{BlowUp}_s(\\mathrm{CycArc}(4, 2))$)}",
+            "\\subsection{Explicit Policies for Theorem~\\ref{thm:blowup-c4} (\\texorpdfstring{$\\mathrm{BlowUp}_s(\\mathrm{CycArc}(4, 2))$}{BlowUp-s(CycArc(4, 2))})}",
             "\\label{app:policies-blowup}",
             "",
             "\\paragraph{Oblivious OCRS primal policy (\\texttt{BLOWUP-OCRS}; selectability $\\frac{8}{23}$ for all $s \\ge 1$).}",
@@ -268,7 +274,7 @@ def generate_appendix_h_tex() -> str:
                 "The remaining $21$ cones in $\\Delta_8$ follow by $D_4$ symmetry."
             ),
             "",
-            "\\begin{table}[h!]",
+            "\\begin{table}[htbp]",
             "\\centering",
             "\\scriptsize",
             "\\setlength{\\tabcolsep}{3.5pt}",
@@ -298,9 +304,10 @@ def generate_appendix_h_tex() -> str:
         ]
     )
 
-    # Decoding legend for Theorems 4.3, 4.4, 4.5
+    # Decoding legend for Theorems 4.4, 4.5, 4.6
     out.extend(
         [
+            "\\FloatBarrier",
             "\\subsection{Compact Encoding for Theorems~\\ref{thm:ks4}--\\ref{thm:k23m}}",
             "\\label{app:policies-encoding}",
             (
@@ -320,8 +327,9 @@ def generate_appendix_h_tex() -> str:
     ks4 = pillars["KS4"]
     out.extend(
         [
-            "\\subsection{Explicit Policies for Theorem~\\ref{thm:ks4} ($\\F_{\\mathrm{KS4}}$, $n = 4$)}",
+            "\\subsection{Explicit Policies for Theorem~\\ref{thm:ks4} (\\texorpdfstring{$\\F_{\\mathrm{KS4}}$, $n = 4$}{F-KS4, n = 4})}",
             "\\label{app:policies-ks4}",
+            "This subsection lists the exact rational oblivious OCRS primal policy and both half-simplex ex-ante PI policies $\\pi_A, \\pi_B$ for $\\F_{\\mathrm{KS4}}$.",
             "",
         ]
     )
@@ -335,16 +343,17 @@ def generate_appendix_h_tex() -> str:
             (_encode_history(h), ", ".join(f"{e}:{_fmt_frac(p)}" for e, p in mp.items()))
             for h, mp in rn1.items()
         ]
-        out.extend(_format_two_col_policy_tables(tag, title, rows, rows_per_chunk=36))
+        out.extend(_format_two_col_policy_tables(tag, title, rows))
 
     # H.3: TP5
     tp5 = pillars["TP5"]
     out.extend(
         [
-            "\\subsection{Explicit Policies for Theorem~\\ref{thm:tp5} ($\\mathrm{TP}_5$, $n = 5$)}",
+            "\\Needspace{18\\baselineskip}",
+            "\\subsection{Explicit Policies for Theorem~\\ref{thm:tp5} (\\texorpdfstring{$\\mathrm{TP}_5$, $n = 5$}{TP-5, n = 5})}",
             "\\label{app:policies-tp5}",
             (
-                "For the half-simplex $S_-$ ($u_1 \\le u_2$), the policy $\\pi_-$ is obtained identically from $\\pi_+$ "
+                "For the half-simplex $S_-$ ($u_1 \\le u_2$), the policy $\\pi_-$ is obtained directly from $\\pi_+$ "
                 "by applying the exact matroid and marginal automorphism $(0 \\leftrightarrow 3,\\, 1 \\leftrightarrow 2,\\, 4 \\leftrightarrow 4)$ "
                 "to all element indices."
             ),
@@ -360,16 +369,17 @@ def generate_appendix_h_tex() -> str:
             (_encode_history(h), ", ".join(f"{e}:{_fmt_frac(p)}" for e, p in mp.items()))
             for h, mp in rn1.items()
         ]
-        out.extend(_format_two_col_policy_tables(tag, title, rows, rows_per_chunk=42))
+        out.extend(_format_two_col_policy_tables(tag, title, rows))
 
     # H.4: K_{2,3}-e
     k23 = pillars["K23M"]
     out.extend(
         [
-            "\\subsection{Explicit Policies for Theorem~\\ref{thm:k23m} ($K_{2,3}-e$, $n = 5$)}",
+            "\\Needspace{18\\baselineskip}",
+            "\\subsection{Explicit Policies for Theorem~\\ref{thm:k23m} (\\texorpdfstring{$K_{2,3}-e$, $n = 5$}{K(2,3)-e, n = 5})}",
             "\\label{app:policies-k23m}",
             (
-                "For the half-simplex $S_-$ ($u_0 \\le u_1$), the policy $\\pi_-$ is obtained identically from $\\pi_+$ "
+                "For the half-simplex $S_-$ ($u_0 \\le u_1$), the policy $\\pi_-$ is obtained directly from $\\pi_+$ "
                 "by applying the exact graph and marginal automorphism $(0 \\leftrightarrow 1,\\, 3 \\leftrightarrow 4,\\, 2 \\leftrightarrow 2)$ "
                 "to all edge indices."
             ),
@@ -385,7 +395,7 @@ def generate_appendix_h_tex() -> str:
             (_encode_history(h), ", ".join(f"{e}:{_fmt_frac(p)}" for e, p in mp.items()))
             for h, mp in rn1.items()
         ]
-        out.extend(_format_two_col_policy_tables(tag, title, rows, rows_per_chunk=42))
+        out.extend(_format_two_col_policy_tables(tag, title, rows))
 
     out.append(END_MARKER)
     return "\n".join(out)
@@ -504,11 +514,13 @@ def _parse_policy_tables_from_tex(tex_text: str) -> dict[str, Any]:
         ("K23M-PI-PLUS", 5),
     )
     parsed_pillars: dict[str, dict[tuple[tuple[int, int, int], ...], dict[int, Fraction]]] = {}
-    para_pat = re.compile(r"\\paragraph\{[^\n]*\(\\texttt\{([A-Z0-9-]+)\}[;,]")
+    para_pat = re.compile(r"\\(?:policyhead|paragraph)\{[^\n]*\(\\texttt\{([A-Z0-9-]+)\}[;,]")
     matches = list(para_pat.finditer(cleaned))
     tag_spans: dict[str, str] = {}
     for idx, m in enumerate(matches):
         tname = m.group(1)
+        if tname in tag_spans:
+            _fail(f"Duplicate policy section tag {tname!r} in LaTeX source.")
         start = m.end()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(cleaned)
         sec_cut = re.search(r"\\(?:subsection|section|bibliographystyle|end\{document\})", cleaned[start:end])
@@ -516,7 +528,38 @@ def _parse_policy_tables_from_tex(tex_text: str) -> dict[str, Any]:
             end = start + sec_cut.start()
         tag_spans[tname] = cleaned[start:end]
 
-    tab_pat = re.compile(r"\\begin\{tabular\}\{[^}]+\}(.*?)\\end\{tabular\}", re.DOTALL)
+    def _iter_table_envs(block_text: str) -> list[tuple[str, str]]:
+        """Extract (env_name, body) for tabular/longtable with balanced-brace column specs."""
+        out_envs: list[tuple[str, str]] = []
+        begin_re = re.compile(r"\\begin\{(tabular|longtable)\}(?:\[[^\]]*\])?\s*\{")
+        pos = 0
+        while pos < len(block_text):
+            m_b = begin_re.search(block_text, pos)
+            if not m_b:
+                break
+            env_name = m_b.group(1)
+            # Scan balanced braces for the column specification argument
+            depth = 1
+            j = m_b.end()
+            while j < len(block_text) and depth > 0:
+                if block_text[j] == "\\" and j + 1 < len(block_text):
+                    j += 2
+                    continue
+                if block_text[j] == "{":
+                    depth += 1
+                elif block_text[j] == "}":
+                    depth -= 1
+                j += 1
+            if depth != 0:
+                _fail(f"Unbalanced column-spec braces in \\begin{{{env_name}}}.")
+            end_tok = f"\\end{{{env_name}}}"
+            end_pos = block_text.find(end_tok, j)
+            if end_pos == -1:
+                _fail(f"Unclosed \\begin{{{env_name}}} environment.")
+            out_envs.append((env_name, block_text[j:end_pos]))
+            pos = end_pos + len(end_tok)
+        return out_envs
+
     cell_tt_pat = re.compile(r"^\s*\\texttt\{([^}]+)\}\s*$")
 
     def _parse_cell_pair(
@@ -559,15 +602,21 @@ def _parse_policy_tables_from_tex(tex_text: str) -> dict[str, Any]:
         if tname not in tag_spans:
             _fail(f"Missing policy section tag {tname!r} in LaTeX source.")
         block = tag_spans[tname]
-        tabulars = tab_pat.findall(block)
+        tabulars = _iter_table_envs(block)
         if not tabulars:
-            _fail(f"No tabular environment found for policy {tname!r}.")
+            _fail(f"No tabular/longtable environment found for policy {tname!r}.")
         pol: dict[tuple[tuple[int, int, int], ...], dict[int, Fraction]] = {}
-        for tab_body in tabulars:
-            m_mid = re.search(r"\\midrule(.*?)\\bottomrule", tab_body, re.DOTALL)
-            if not m_mid:
-                _fail(f"Missing \\midrule...\\bottomrule inside tabular for {tname!r}.")
-            body_text = m_mid.group(1)
+        for env_name, tab_body in tabulars:
+            if env_name == "longtable":
+                m_lt = re.search(r"\\endlastfoot(.*)", tab_body, re.DOTALL)
+                if not m_lt:
+                    _fail(f"Missing \\endlastfoot inside longtable for {tname!r}.")
+                body_text = m_lt.group(1)
+            else:
+                m_mid = re.search(r"\\midrule(.*?)\\bottomrule", tab_body, re.DOTALL)
+                if not m_mid:
+                    _fail(f"Missing \\midrule...\\bottomrule inside tabular for {tname!r}.")
+                body_text = m_mid.group(1)
             for raw_row in body_text.split("\\\\"):
                 row_s = raw_row.strip()
                 if not row_s:
@@ -813,11 +862,11 @@ def update_tex_in_place(tex_path: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     require_no_optimize()
-    parser = argparse.ArgumentParser(description="Export and round-trip verify Appendix H rational policy tables.")
+    parser = argparse.ArgumentParser(description="Export and round-trip verify Appendix B rational policy tables.")
     parser.add_argument("--tex", type=Path, default=DEFAULT_MAIN_TEX, help="Target LaTeX file (default: paper/main.tex).")
-    parser.add_argument("--update-tex", action="store_true", help="Update the auto-generated Appendix H block in --tex.")
-    parser.add_argument("--verify-tex", action="store_true", help="Parse Appendix H back from --tex and verify exact simulation.")
-    parser.add_argument("--print-tex", action="store_true", help="Print generated Appendix H LaTeX fragment to stdout.")
+    parser.add_argument("--update-tex", action="store_true", help="Update the auto-generated Appendix B block in --tex.")
+    parser.add_argument("--verify-tex", action="store_true", help="Parse Appendix B back from --tex and verify exact simulation.")
+    parser.add_argument("--print-tex", action="store_true", help="Print generated Appendix B LaTeX fragment to stdout.")
     args = parser.parse_args(argv)
 
     try:

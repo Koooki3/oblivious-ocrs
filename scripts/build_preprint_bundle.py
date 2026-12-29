@@ -233,7 +233,7 @@ def derive_preprint_tex(
     email: str = DEFAULT_AUTHOR_EMAIL,
     repo_url: str = DEFAULT_REPO_URL,
 ) -> str:
-    """Derive comment-stripped signed preprint LaTeX source from read-only `paper/main.tex`."""
+    """Derive comment-stripped, venue-fingerprint-free working-paper LaTeX from read-only `paper/main.tex`."""
     cleaned = strip_tex_comments(main_text)
     signed_author = (
         f"\\author{{{author_name}"
@@ -242,6 +242,22 @@ def derive_preprint_tex(
     )
     out = replace_latex_command_arg(cleaned, "author", signed_author, max_count=1)
     out = DATE_BLOCK_RE.sub(r"\\date{}", out, count=1)
+
+    # Populate clean working-paper PDF metadata
+    meta_rep = (
+        "  urlcolor=ai4Blue,\n"
+        "  pdftitle={Order-Oblivious Online Contention Resolution vs. Ex-Ante Prophet Inequalities: "
+        "Exact Separations, Connected Amplification, and Structural Boundaries},\n"
+        f"  pdfauthor={{{author_name}}}\n"
+        "}"
+    )
+    if "  urlcolor=ai4Blue\n}" not in out:
+        raise RuntimeError("Could not locate `\\hypersetup` urlcolor anchor in paper/main.tex.")
+    out = out.replace("  urlcolor=ai4Blue\n}", meta_rep, 1)
+
+    # Remove any separate-cover `\clearpage` after abstract and forced pre-References `\clearpage` (idempotent)
+    out = re.sub(r"(\\end\{abstract\}\s*\n)\s*\\clearpage\s*\n", r"\1", out, count=1)
+    out = re.sub(r"(?m)^\\clearpage\s*\n(?=\\bibliographystyle\{)", "\n", out, count=1)
     return out
 
 

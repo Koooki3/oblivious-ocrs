@@ -77,11 +77,9 @@ jobs:
       - name: Run Lean 4.35 zero-dependency cold build and 31-declaration axiom audit
         run: python scripts/audit_lean_axioms.py
 
-      - name: Dry-run and build isolated SODA 2028 double-blind and Zenodo/SSRN signed preprint bundles
+      - name: Dry-run and build isolated venue-neutral preprint bundle
         run: |
-          python scripts/build_soda_submission.py --dry-run
           python scripts/build_preprint_bundle.py --dry-run
-          python scripts/build_soda_submission.py --check --out-dir "$RUNNER_TEMP/soda28_preview"
           python scripts/build_preprint_bundle.py --check --out-dir "$RUNNER_TEMP/preprint_preview"
 
       - name: Run full zero-mock pytest regression suite

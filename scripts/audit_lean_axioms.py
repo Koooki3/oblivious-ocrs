@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Tracked reproducible Lean 4.35 cold-build, axiom whitelist, and static hygiene auditor.
 
-Self-contained and runnable both inside the parent research monorepo (cross-checking
-against `mri.lean_gate.audit_lean_directory`) and inside a standalone reproducibility
-bundle (using the identical built-in pure-stdlib Lean hygiene scanner).
+Fully standalone pure-stdlib implementation with zero external or parent monorepo
+dependencies (uses the built-in static Lean hygiene scanner across all `.lean` files).
 
 Verifies for `lean/` (zero Mathlib dependencies):
   1. Static hygiene scan across all `.lean` files outside `.lake/` (zero `sorry`,
@@ -34,7 +33,6 @@ import time
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PARENT_ROOT: Path | None = REPO_ROOT.parents[1] if len(REPO_ROOT.parents) > 1 else None
 
 PURE_STANDARD = frozenset({"propext", "Quot.sound"})
 CLASSICAL_STANDARD = frozenset({"propext", "Classical.choice", "Quot.sound"})
@@ -177,33 +175,10 @@ def scan_lean_directory_builtin(lean_dir: Path) -> dict[str, object]:
 
 
 def run_mri_lean_gate(lean_dir: Path) -> dict[str, object]:
-    """Run built-in static hygiene check and cross-check `mri.lean_gate` when importable."""
+    """Run self-contained pure-stdlib static Lean hygiene scan (zero parent monorepo dependency)."""
     builtin_res = scan_lean_directory_builtin(lean_dir)
-    lean_gate = None
-    try:
-        from mri import lean_gate as _lg  # type: ignore[import-not-found]
-        lean_gate = _lg
-    except ImportError:
-        if PARENT_ROOT is not None:
-            mri_dir = PARENT_ROOT / "mri"
-            if (mri_dir / "lean_gate.py").is_file():
-                if str(PARENT_ROOT) not in sys.path:
-                    sys.path.insert(0, str(PARENT_ROOT))
-                from mri import lean_gate as _lg  # type: ignore[import-not-found]
-                lean_gate = _lg
-
-    if lean_gate is None:
-        builtin_res["mode"] = "standalone_builtin"
-        return builtin_res
-
-    parent_res = lean_gate.audit_lean_directory(lean_dir, check_palomar=False)
-    combined_findings = list(dict.fromkeys(list(builtin_res["findings"]) + list(parent_res.findings)))
-    return {
-        "static_clean": bool(builtin_res["static_clean"]) and bool(parent_res.static_clean),
-        "files_scanned": int(parent_res.files_scanned),
-        "findings": combined_findings,
-        "mode": "dual_builtin_and_mri_lean_gate",
-    }
+    builtin_res["mode"] = "standalone_builtin"
+    return builtin_res
 
 
 def validate_audit_entrypoint(audit_file: Path) -> None:
@@ -239,20 +214,20 @@ def resolve_lake(explicit: str | None) -> Path:
         cand = elan_bin / exe
         if cand.is_file():
             return cand.resolve()
-    # Lightweight generic workspace toolchain discovery (no hardcoded sibling names or paths)
-    if PARENT_ROOT is not None and (PARENT_ROOT / "mri" / "lean_gate.py").is_file():
-        for top in sorted(PARENT_ROOT.iterdir()):
-            if not top.is_dir():
+    # Optional generic ancestor toolchain discovery (zero hardcoded sibling or monorepo names)
+    for anc in REPO_ROOT.parents:
+        work_root = anc / "work"
+        if not work_root.is_dir():
+            continue
+        for sub in sorted(work_root.iterdir()):
+            if not sub.is_dir():
                 continue
-            for sub in sorted(top.iterdir()):
-                if not sub.is_dir():
-                    continue
-                for leaf in sorted(sub.iterdir()):
-                    if leaf.is_dir() and leaf.name.startswith("lean-4."):
-                        for exe in ("lake.exe", "lake"):
-                            cand = leaf / "bin" / exe
-                            if cand.is_file():
-                                return cand.resolve()
+            for leaf in sorted(sub.iterdir()):
+                if leaf.is_dir() and leaf.name.startswith("lean-4."):
+                    for exe in ("lake.exe", "lake"):
+                        cand = leaf / "bin" / exe
+                        if cand.is_file():
+                            return cand.resolve()
     raise FileNotFoundError(
         "Could not locate `lake` executable. Pass --lake <path>, set LAKE_BIN, or put `lake` on PATH."
     )

@@ -539,7 +539,7 @@ def test_r1_rank_plus_universal_bound_on_all_three_pillars() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 5. R2 Deliverables: Zero-Dependency Lean 4.35 Axiom Audit & SODA 2028 Bundle Checks
+# 5. Formal Verification: Zero-Dependency Lean 4.35 Axiom Audit
 # ---------------------------------------------------------------------------
 def test_r2_ast_zero_runtime_assert_in_scripts_python_files() -> None:
     violators: list[str] = []
@@ -627,133 +627,10 @@ def test_r2_lean_axiom_audit_and_mri_gate_negative_controls() -> None:
             shutil.rmtree(tmp_lean)
 
 
-def test_r2_soda_submission_bundle_and_leak_negative_controls() -> None:
-    soda_mod = _load_script_module(SCRIPTS_DIR / "build_soda_submission.py", "build_soda_submission_r2")
-    main_tex_path = REPO_ROOT / "paper" / "main.tex"
-    bib_path = REPO_ROOT / "paper" / "references.bib"
-    orig_main_sha = hashlib.sha256(main_tex_path.read_bytes()).hexdigest()
-
-    tmp_out = WORK_TMP_DIR / "_tmp_soda_bundle_test"
-    tmp_dry = WORK_TMP_DIR / "_tmp_soda_dry_run_test"
-    for p in (tmp_out, tmp_dry):
-        if p.exists():
-            shutil.rmtree(p)
-    try:
-        # Verify --dry-run does NOT create output files
-        dry_manifest = soda_mod.build_submission(tmp_dry, strict_check=True, dry_run=True)
-        if tmp_dry.exists() or not dry_manifest["validation"]["ok"]:
-            pytest.fail("build_submission(dry_run=True) should validate cleanly without writing files!")
-
-        manifest = soda_mod.build_submission(tmp_out, strict_check=True)
-        # Verify paper/main.tex untouched byte-for-byte
-        after_main_sha = hashlib.sha256(main_tex_path.read_bytes()).hexdigest()
-        if after_main_sha != orig_main_sha:
-            pytest.fail("build_submission mutated paper/main.tex!")
-        if not manifest["validation"]["ok"]:
-            pytest.fail(f"SODA submission validation failed: {manifest}")
-        if manifest["validation"]["cited_keys_count"] != manifest["validation"]["bib_entries_count"]:
-            pytest.fail(f"Not all BibTeX keys cited: {manifest['validation']}")
-
-        # Verify every SHA256SUMS.txt line against actual bytes on disk
-        sha_file = tmp_out / "SHA256SUMS.txt"
-        lines = [ln.strip() for ln in sha_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
-        if len(lines) != manifest["artifact_count"] + 2:
-            pytest.fail(f"Unexpected SHA256SUMS line count: {len(lines)}")
-        for line in lines:
-            expected_hex, rel = line.split("  ", 1)
-            if rel.startswith("submission/"):
-                disk_path = tmp_out / rel.split("/", 1)[1]
-            else:
-                disk_path = REPO_ROOT / rel
-            actual_hex = hashlib.sha256(disk_path.read_bytes()).hexdigest()
-            if actual_hex != expected_hex:
-                pytest.fail(f"SHA256 mismatch for {rel}: {actual_hex} != {expected_hex}")
-
-        # Verify anonymize_soda_tex strips nested-brace \thanks and comments
-        nested_src = (
-            "% secret author comment alice@uni.edu\n"
-            + main_tex_path.read_text(encoding="utf-8").replace(
-                "\\title{Order-Oblivious",
-                "\\title{\\thanks{Funded by \\texttt{NSF-123}}Order-Oblivious",
-            )
-        )
-        cleaned_nested = soda_mod.anonymize_soda_tex(nested_src)
-        res_nested = soda_mod.validate_tex_and_bib(cleaned_nested, bib_path.read_text(encoding="utf-8"))
-        if not res_nested["ok"]:
-            pytest.fail(f"anonymize_soda_tex failed to strip nested \\thanks and comment: {res_nested['errors']}")
-
-        # Negative controls on validate_tex_and_bib with exact expected error-tag assertions
-        good_tex = soda_mod.anonymize_soda_tex(main_tex_path.read_text(encoding="utf-8"))
-        good_bib = bib_path.read_text(encoding="utf-8")
-        tex_mutations = (
-            ("windows_drive_path", "windows_drive_path", good_tex + "\nD:\\secret\\leak\n"),
-            ("windows_forward_drive_path", "windows_drive_path", good_tex + "\nD:/private/workspace/secret\n"),
-            ("comment_leak", "email_leak", "% Author: alice@example.edu\n" + good_tex),
-            ("email_leak", "email_leak", good_tex.replace("Open problems.", "Contact alice@example.edu.")),
-            ("repo_url_leak", "repo_or_url_leak", good_tex.replace("Open problems.", "See https://github.com/alice/repo.")),
-            ("work_dir_path", "work_dir_path", good_tex.replace("Appendix~\\ref{app:verification}", "work/raw_dump.json")),
-            ("todo_marker", "todo_marker", good_tex.replace("Open problems.", "Open problems. TODO finish.")),
-            ("proof_sketch", "proof_sketch", good_tex.replace("Proof overview", "Proof sketch")),
-            ("ordos063_bleed_id", "ordos063_bleed", good_tex.replace("ORd\\H{o}s Problem~64", "ORDOS-063")),
-            ("ordos063_bleed_tex_macro", "ordos063_bleed", good_tex.replace("ORd\\H{o}s Problem~64", "ORd\\H{o}s Problem~62")),
-            ("residual_thanks", "residual_thanks", good_tex.replace("\\title{", "\\title{\\thanks{Funded by \\texttt{NSF}}")),
-            ("author_leak", "Double-blind anonymity violated", good_tex.replace("\\author{Anonymous Submission}", "\\author{Jane Doe}")),
-            ("missing_ref", "Unresolved LaTeX references", good_tex.replace("Theorem~\\ref{thm:ks4}", "Theorem~\\ref{thm:does_not_exist}")),
-            ("missing_cite", "Unresolved citations", good_tex.replace("\\cite{LeeS2018}", "\\cite{GhostAuthor2099}")),
-            ("unbalanced_brace", "Unbalanced braces", good_tex + "\n{\n"),
-            ("non_ascii_pdflatex", "Non-ASCII characters", good_tex.replace("---", "\u2014", 1)),
-        )
-        for label, expected_substr, mutated_tex in tex_mutations:
-            res = soda_mod.validate_tex_and_bib(mutated_tex, good_bib)
-            joined = " | ".join(res["errors"])
-            if res["ok"] or expected_substr not in joined:
-                pytest.fail(
-                    f"validate_tex_and_bib failed exact check for `{label}` "
-                    f"(expected {expected_substr!r}, got ok={res['ok']}, errors={res['errors']!r})!"
-                )
-
-        # Negative control on BibTeX @inproceedings keeping booktitle= while adding forbidden journal=
-        bad_bib_journal = good_bib.replace(
-            "booktitle = {Proceedings of the 26th Annual European Symposium on Algorithms (ESA)},",
-            "booktitle = {Proceedings of the 26th Annual European Symposium on Algorithms (ESA)},\n  journal   = {Bad Venue},",
-        )
-        res_bib_j = soda_mod.validate_tex_and_bib(good_tex, bad_bib_journal)
-        if res_bib_j["ok"] or "must not use `journal=`" not in " | ".join(res_bib_j["errors"]):
-            pytest.fail(f"Failed exact @inproceedings journal= rejection: {res_bib_j['errors']}")
-
-        # Negative control on @misc missing howpublished/note under plain.bst
-        bad_bib_misc = good_bib.replace("  howpublished  = {arXiv:2612.10729},\n", "")
-        res_bib_m = soda_mod.validate_tex_and_bib(good_tex, bad_bib_misc)
-        if res_bib_m["ok"] or "missing `howpublished` or `note`" not in " | ".join(res_bib_m["errors"]):
-            pytest.fail(f"Failed exact @misc plain.bst locator check: {res_bib_m['errors']}")
-
-        # Negative control on path leakage inside references.bib
-        bad_bib_leak = good_bib + "\n% D:/private/notes.bib\n"
-        res_bib_l = soda_mod.validate_tex_and_bib(good_tex, bad_bib_leak)
-        if res_bib_l["ok"] or "bib_windows_drive_path" not in " | ".join(res_bib_l["errors"]):
-            pytest.fail(f"Failed exact references.bib path leak rejection: {res_bib_l['errors']}")
-
-        # Negative control: Python -O and PYTHONOPTIMIZE=1 must fail closed
-        script = SCRIPTS_DIR / "build_soda_submission.py"
-        p_flag = subprocess.run([sys.executable, "-O", str(script), "--check"], capture_output=True, text=True)
-        if p_flag.returncode == 0:
-            pytest.fail("build_soda_submission.py MUST fail closed under Python -O!")
-        env = dict(os.environ)
-        env["PYTHONOPTIMIZE"] = "1"
-        p_env = subprocess.run([sys.executable, str(script), "--check"], capture_output=True, text=True, env=env)
-        if p_env.returncode == 0:
-            pytest.fail("build_soda_submission.py MUST fail closed under PYTHONOPTIMIZE=1!")
-    finally:
-        for p in (tmp_out, tmp_dry):
-            if p.exists():
-                shutil.rmtree(p)
-
-
 # ---------------------------------------------------------------------------
-# 6. Public v1.0 Prep: Signed Zenodo/SSRN Preprint Isolation, Open-Source Metadata, & MRI Audit
+# 6. Public Release Prep: Signed Preprint Isolation, Open-Source Metadata, & Audit
 # ---------------------------------------------------------------------------
-def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
-    soda_mod = _load_script_module(SCRIPTS_DIR / "build_soda_submission.py", "build_soda_submission_r3")
+def test_r3_preprint_bundle_isolation_and_negative_controls() -> None:
     pre_mod = _load_script_module(SCRIPTS_DIR / "build_preprint_bundle.py", "build_preprint_bundle_r3")
     main_tex_path = REPO_ROOT / "paper" / "main.tex"
     bib_path = REPO_ROOT / "paper" / "references.bib"
@@ -762,8 +639,7 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
     tmp_pre = WORK_TMP_DIR / "_tmp_preprint_bundle_test"
     tmp_pre_2 = WORK_TMP_DIR / "_tmp_preprint_bundle_test_2"
     tmp_dry = WORK_TMP_DIR / "_tmp_preprint_dry_run_test"
-    tmp_soda = WORK_TMP_DIR / "_tmp_soda_isolation_test"
-    for p in (tmp_pre, tmp_pre_2, tmp_dry, tmp_soda):
+    for p in (tmp_pre, tmp_pre_2, tmp_dry):
         if p.exists():
             shutil.rmtree(p)
 
@@ -773,7 +649,7 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
         if tmp_dry.exists() or not dry_manifest["validation"]["ok"]:
             pytest.fail("build_preprint_bundle(dry_run=True) should validate cleanly without writing files!")
 
-        # 2. Full signed Zenodo/SSRN preprint bundle build + determinism + main.tex immutability
+        # 2. Full signed venue-neutral preprint bundle build + determinism + main.tex immutability
         m1 = pre_mod.build_preprint_bundle(tmp_pre, strict_check=True)
         m2 = pre_mod.build_preprint_bundle(tmp_pre_2, strict_check=True)
         if hashlib.sha256(main_tex_path.read_bytes()).hexdigest() != orig_main_sha:
@@ -808,27 +684,10 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
             if actual_hex != expected_hex:
                 pytest.fail(f"Preprint SHA256 mismatch for {rel}: {actual_hex} != {expected_hex}")
 
-        # 3. Cross-isolation: signed preprint tex MUST fail SODA double-blind validation!
         signed_tex = (tmp_pre / "main.tex").read_text(encoding="utf-8")
         good_bib = bib_path.read_text(encoding="utf-8")
-        cross_res = soda_mod.validate_tex_and_bib(
-            signed_tex,
-            good_bib,
-            extra_forbidden_terms=(pre_mod.DEFAULT_AUTHOR_NAME, "Koooki3"),
-        )
-        cross_joined = " | ".join(cross_res["errors"])
-        for must_catch in (
-            "Double-blind anonymity violated",
-            "email_leak",
-            "repo_or_url_leak",
-            "residual_thanks",
-            pre_mod.DEFAULT_AUTHOR_NAME,
-            "Koooki3",
-        ):
-            if cross_res["ok"] or must_catch not in cross_joined:
-                pytest.fail(f"SODA validator failed to reject signed preprint token {must_catch!r}: {cross_res['errors']}")
 
-        # 4. If TeX is available, verify BOTH main.pdf and venue-named soda2028.pdf directly
+        # 3. If TeX is available, verify main.pdf directly
         if m1["pdf_compile"].get("status") == "PASS":
             if not (tmp_pre / "main.pdf").is_file():
                 pytest.fail("Preprint main.pdf missing despite pdf_compile PASS!")
@@ -841,39 +700,7 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
                 if mval < 72.0:
                     pytest.fail(f"Preprint main.pdf {side} margin {mval}pt < 72.0pt")
 
-        soda_manifest = soda_mod.build_submission(tmp_soda, strict_check=True)
-        if soda_manifest["pdf_compile"].get("status") == "PASS":
-            soda2028_pdf = tmp_soda / "soda2028.pdf"
-            soda28_pdf = tmp_soda / "soda28.pdf"
-            if not soda2028_pdf.is_file() or soda2028_pdf.read_bytes() != soda28_pdf.read_bytes():
-                pytest.fail("Expected venue-named soda2028.pdf matching verified soda28.pdf bytes!")
-            if not soda_manifest["pdf_compile"].get("has_separate_cover_page"):
-                pytest.fail(f"SODA PDF missing separate Title+Abstract cover page: {soda_manifest['pdf_compile']}")
-            body_pages_excl = soda_manifest["pdf_compile"].get("body_pages_excl_cover")
-            if body_pages_excl is not None and body_pages_excl > 10:
-                pytest.fail(f"SODA PDF body exceeds 10 pages: {soda_manifest['pdf_compile']}")
-            if soda_manifest["pdf_compile"]["max_overfull_hbox_pt"] != 0.0:
-                pytest.fail(f"SODA PDF has nonzero overfull hbox: {soda_manifest['pdf_compile']}")
-            soda_margins = soda_manifest["pdf_compile"].get("min_margins_pt") or {}
-            for side, mval in soda_margins.items():
-                if mval < 72.0:
-                    pytest.fail(f"SODA PDF {side} margin {mval}pt < 72.0pt")
-            try:
-                import pymupdf  # type: ignore[import-untyped]
-
-                doc = pymupdf.open(str(soda2028_pdf))
-                soda_text = "\n".join(page.get_text("text") for page in doc)
-                soda_meta = " ".join(str(v) for v in (doc.metadata or {}).values())
-                doc.close()
-                for allowed_pat in soda_mod.ALLOWED_PUBLIC_BENCHMARK_URL_PATTERNS:
-                    soda_text = allowed_pat.sub("<PUBLIC_BENCHMARK_REGISTRY>", soda_text)
-                for forbidden in ("Zihao", "koooki3", "github.com", "work/", "D:\\", "D:/"):
-                    if forbidden.lower() in soda_text.lower() or forbidden.lower() in soda_meta.lower():
-                        pytest.fail(f"SODA compiled soda2028.pdf leaked forbidden token {forbidden!r}!")
-            except ImportError:
-                pass
-
-        # 5. Negative controls on validate_preprint_tex_and_bib (including M-3 hardening)
+        # 4. Negative controls on validate_preprint_tex_and_bib
         empty_author_body_mention = pre_mod.replace_latex_command_arg(signed_tex, "author", r"\author{}", max_count=1) + (
             f"\n% body note {pre_mod.DEFAULT_AUTHOR_NAME} {pre_mod.DEFAULT_AFFILIATION} "
             f"{pre_mod.DEFAULT_AUTHOR_EMAIL} {pre_mod.DEFAULT_REPO_URL}\n"
@@ -900,7 +727,7 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
             if res["ok"] or expected_substr not in joined:
                 pytest.fail(f"validate_preprint_tex_and_bib failed `{label}`: got {res['errors']!r}")
 
-        # 6. Negative controls on audit_preprint_tarball (B-2: disallow paths, symlinks, duplicates, non-ASCII, bib email)
+        # 5. Negative controls on audit_preprint_tarball
         def _write_custom_tar(path: Path, entries: list[tuple[str, bytes | None, str | None]]) -> None:
             raw_buf = io.BytesIO()
             with gzip.GzipFile(filename="", mode="wb", fileobj=raw_buf, mtime=0) as gz:
@@ -952,8 +779,6 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
         leak_doc.set_metadata({"author": "Zihao Wang", "title": "D:/private/leak"})
         leak_pdf_bytes = leak_doc.tobytes()
         leak_doc.close()
-        if not soda_mod.audit_embedded_pdf_bytes(leak_pdf_bytes, "figures/leak.pdf"):
-            pytest.fail("SODA PDF auditor failed to detect leaked metadata in embedded figure PDF!")
         bad_pdf_tar = tmp_pre / "_bad_pdf_meta.tar.gz"
         _write_custom_tar(
             bad_pdf_tar,
@@ -1003,7 +828,7 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
         with pytest.raises(RuntimeError, match="Non-ASCII characters"):
             pre_mod.audit_preprint_tarball(bad_tar_bbl)
 
-        # 7. Negative control: Python -O and PYTHONOPTIMIZE=1 must fail closed
+        # 6. Negative control: Python -O and PYTHONOPTIMIZE=1 must fail closed
         script = SCRIPTS_DIR / "build_preprint_bundle.py"
         p_flag = subprocess.run([sys.executable, "-O", str(script), "--dry-run"], capture_output=True, text=True)
         if p_flag.returncode == 0:
@@ -1014,7 +839,7 @@ def test_r3_preprint_bundle_cross_isolation_and_negative_controls() -> None:
         if p_env.returncode == 0:
             pytest.fail("build_preprint_bundle.py MUST fail closed under PYTHONOPTIMIZE=1!")
     finally:
-        for p in (tmp_pre, tmp_pre_2, tmp_dry, tmp_soda):
+        for p in (tmp_pre, tmp_pre_2, tmp_dry):
             if p.exists():
                 shutil.rmtree(p)
 
@@ -1035,15 +860,14 @@ def test_r3_open_source_metadata_standalone_links_and_mri_subproject_audit() -> 
     for tok in (
         "verify_certificates.py",
         "audit_lean_axioms.py",
-        "build_soda_submission.py",
         "build_preprint_bundle.py",
         "pytest",
     ):
         if tok not in ci_txt:
             pytest.fail(f".github/workflows/ci.yml missing required check {tok!r}")
 
-    if (REPO_ROOT / ".ewk.json").is_file() and not (REPO_ROOT / "docs" / "RELEASE_AND_SODA28_CHECKLIST.md").is_file():
-        pytest.fail("Missing docs/RELEASE_AND_SODA28_CHECKLIST.md in internal workspace")
+    if (REPO_ROOT / ".ewk.json").is_file() and not (REPO_ROOT / "docs" / "PAPER_TO_LEAN_MAP.md").is_file():
+        pytest.fail("Missing docs/PAPER_TO_LEAN_MAP.md")
 
     # 2. Standalone clone hygiene (B-1): EVERY markdown doc in root + docs/ must have zero `../../`
     #    parent links, zero broken relative links, and zero hardcoded local drive paths; every
@@ -1164,6 +988,25 @@ def test_r4_appendix_h_roundtrip_and_negative_controls() -> None:
         )
         with pytest.raises(RuntimeError, match="Printed automorphism mismatch"):
             exp_mod.verify_appendix_h_in_tex(bad_auto)
+
+        bad_no_endlastfoot = tmp_dir / "tampered_endlastfoot.tex"
+        bad_no_endlastfoot.write_text(orig_txt.replace(r"\endlastfoot", "", 1), encoding="utf-8", newline="\n")
+        with pytest.raises(RuntimeError, match="endlastfoot"):
+            exp_mod.verify_appendix_h_in_tex(bad_no_endlastfoot)
+
+        bad_dup_tag = tmp_dir / "tampered_dup_tag.tex"
+        bad_dup_tag.write_text(
+            orig_txt.replace(
+                r"\policyhead{Oblivious OCRS primal policy, selectability $\frac{39}{55}$ (\texttt{KS4-OCRS};",
+                r"\policyhead{Duplicate (\texttt{KS4-OCRS}; 1 item)}" + "\n"
+                + r"\policyhead{Oblivious OCRS primal policy, selectability $\frac{39}{55}$ (\texttt{KS4-OCRS};",
+                1,
+            ),
+            encoding="utf-8",
+            newline="\n",
+        )
+        with pytest.raises(RuntimeError, match="Duplicate policy section tag"):
+            exp_mod.verify_appendix_h_in_tex(bad_dup_tag)
     finally:
         if tmp_dir.exists():
             shutil.rmtree(tmp_dir)

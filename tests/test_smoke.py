@@ -5,4 +5,4 @@ import oblivious_ocrs
 
 
 def test_package_version() -> None:
-    assert oblivious_ocrs.__version__ == "1.0.1"
+    assert oblivious_ocrs.__version__ == "1.1.0"

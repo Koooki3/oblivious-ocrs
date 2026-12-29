@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Order-Oblivious Online Contention Resolution vs. Ex-Ante Prophet Inequalities: Exact Separations, Connected Amplification, and Structural Boundaries"
 message: "If you use this codebase, exact rational certificates, Lean 4.35 formalization, or manuscript in your research, please cite it using the metadata below."
 type: software
-version: "1.0.1"
-date-released: "2026-12-26"
+version: "1.1.0"
+date-released: "2026-12-29"
 authors:
   - family-names: Wang
     given-names: Zihao
@@ -34,7 +34,7 @@ preferred-citation:
       affiliation: Independent Researcher
       orcid: "https://orcid.org/0009-0005-2314-5629"
   year: 2026
-  version: "1.0.1"
+  version: "1.1.0"
   license: CC-BY-4.0
-  url: "https://github.com/Koooki3/oblivious-ocrs/releases/tag/v1.0.1"
-  notes: "GitHub revision v1.0.1 (Definition 3.1 support-minimum precision, Open Problem 1 exact vs. restricted-subset separation clarity, precompiled vector figures, and exposition polish; all 5 exact rational certificates and 31 Lean 4.35 declarations unchanged). Archived v1.0.0 Zenodo DOI 10.5281/zenodo.25617722 and SSRN 7863340."
+  url: "https://github.com/Koooki3/oblivious-ocrs/releases/tag/v1.1.0"
+  notes: "GitHub revision v1.1.0 (complete self-contained proofs in Sections 3-7, continuous longtable Appendix B policy tables, refined vector Figure 1, verified primary-source DOIs across all 23 bibliography entries, and venue-neutral working-paper packaging; all 5 exact rational certificates and 31 Lean 4.35 declarations unchanged). Archived v1.0.0 Zenodo DOI 10.5281/zenodo.25617722 and SSRN 7863340."
